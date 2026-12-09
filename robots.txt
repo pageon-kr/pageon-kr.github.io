@@ -2,3 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /byeolnan/
 Disallow: /themarblanc/
+Disallow: /gyeoldam/
+Disallow: /rnskinlab/
+Disallow: /pilateslogic/
+Disallow: /aurainterior/
