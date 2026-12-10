@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="페이지온 관리">
+<meta name="theme-color" content="#0b0a08">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<title>페이지온 매장 관리</title>
+<style>
+:root {
+  --bg: #0b0a08;
+  --panel: #15120e;
+  --panel2: #1c1813;
+  --line: rgba(244,239,230,0.1);
+  --line2: rgba(244,239,230,0.2);
+  --text: #f4efe6;
+  --muted: #a69c8e;
+  --dim: #736a5e;
+  --ember: #ff5b1f;
+  --ember-bg: rgba(255,91,31,0.14);
+  --green: #38c172;
+  --green-bg: rgba(56,193,114,0.14);
+  --blue: #5aa9ff;
+  --blue-bg: rgba(90,169,255,0.14);
+  --amber: #f5a623;
+  --amber-bg: rgba(245,166,35,0.14);
+  --sans: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+button, input, select, textarea { font-family: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* Lock screen */
+.lock {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.lock.hidden { display: none; }
+.lock__mark {
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--ember);
+  color: var(--ember);
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+}
+.lock__title { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+.lock__sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; text-align: center; }
+.lock__form { display: flex; gap: 8px; width: 100%; max-width: 260px; }
+.lock__input {
+  flex: 1;
+  background: var(--panel);
+  border: 1px solid var(--line2);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 18px;
+  text-align: center;
+  letter-spacing: 0.3em;
+  outline: none;
+}
+.lock__input:focus { border-color: var(--ember); }
+.lock__btn {
+  background: var(--ember);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lock__err { color: var(--ember); font-size: 12.5px; margin-top: 10px; min-height: 18px; }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 14px 16px 0; }
+.hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+.hd__brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.hd__mark {
+  width: 30px; height: 30px;
+  border: 1.5px solid var(--ember);
+  color: var(--ember);
+  font-family: var(--mono); font-size: 12px; font-weight: 700;
+  display: grid; place-items: center; flex: none;
+}
+.hd__title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.hd__sub { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+.hd__acts { display: flex; gap: 6px; flex: none; }
+.btn-sub {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn-add {
+  background: var(--ember);
+  color: #fff;
+  border: 0;
+  padding: 8px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+@media (max-width: 560px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  min-width: 0;
+}
+.stat__k { font-size: 11px; color: var(--muted); display: block; }
+.stat__v {
+  font-family: var(--mono); font-size: 20px; font-weight: 700;
+  margin-top: 4px; display: block; font-variant-numeric: tabular-nums;
+}
+.stat__v.is-ember { color: var(--ember); }
+
+.slotbar {
+  margin-top: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.slotbar__txt { font-size: 12.5px; color: var(--muted); }
+.slotbar__txt b { color: var(--text); }
+.slotbar__dots { display: flex; gap: 4px; flex: none; }
+.slotbar__dot { width: 8px; height: 14px; border-radius: 2px; background: var(--line2); }
+.slotbar__dot.on { background: var(--ember); }
+
+.controls { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.search {
+  width: 100%; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; padding: 10px 13px; font-size: 14px; outline: none;
+}
+.search:focus { border-color: var(--ember); }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  background: var(--panel); border: 1px solid var(--line); color: var(--muted);
+  border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600;
+  white-space: nowrap; cursor: pointer; flex: none;
+}
+.tab.active { background: var(--ember); border-color: var(--ember); color: #fff; }
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+.card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; min-width: 0;
+}
+.card:hover { border-color: var(--line2); }
+.card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card__name { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.card__meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap; flex: none; }
+.b-target { background: var(--amber-bg); color: var(--amber); }
+.b-sample { background: var(--blue-bg); color: var(--blue); }
+.b-sent, .b-talk { background: var(--ember-bg); color: var(--ember); }
+.b-contract, .b-open { background: var(--green-bg); color: var(--green); }
+.b-hold { background: var(--panel2); color: var(--dim); }
+
+.card__gap {
+  font-size: 13px; color: var(--muted);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.card__memo {
+  font-size: 12px; color: var(--ember); background: var(--ember-bg);
+  padding: 5px 8px; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.card__foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-top: 8px; border-top: 1px solid var(--line); font-size: 12px; color: var(--dim); font-family: var(--mono);
+}
+.card__actions { display: flex; gap: 6px; }
+.chip-link {
+  font-family: var(--sans); font-size: 11.5px; font-weight: 600;
+  padding: 4px 8px; border-radius: 6px; background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+}
+.empty { text-align: center; padding: 48px 16px; color: var(--muted); font-size: 14px; }
+
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+  display: none; align-items: flex-end; justify-content: center; z-index: 50;
+}
+.overlay.open { display: flex; }
+@media (min-width: 680px) { .overlay { align-items: center; padding: 20px; } }
+.sheet {
+  width: 100%; max-width: 620px; max-height: 90dvh; overflow-y: auto;
+  background: var(--panel); border: 1px solid var(--line2); border-radius: 16px 16px 0 0;
+  padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
+}
+@media (min-width: 680px) { .sheet { border-radius: 16px; padding-bottom: 22px; } }
+.sheet__hd {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--line);
+}
+.sheet__title { font-size: 19px; font-weight: 800; }
+.sheet__sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.btn-close {
+  background: var(--panel2); border: 1px solid var(--line);
+  width: 32px; height: 32px; border-radius: 8px; font-size: 16px; cursor: pointer; flex: none;
+}
+
+.sec { margin-top: 16px; }
+.sec__lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 7px; display: block; }
+.quick-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.qbtn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 8px;
+  font-size: 13px; font-weight: 600; background: var(--panel2); border: 1px solid var(--line); cursor: pointer;
+}
+.qbtn.primary { background: var(--ember); border-color: var(--ember); color: #fff; }
+.stage-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.stage-btn {
+  padding: 6px 10px; border-radius: 7px; font-size: 12.5px; font-weight: 600;
+  background: var(--panel2); border: 1px solid var(--line); color: var(--muted); cursor: pointer;
+}
+.stage-btn.active { background: var(--ember); border-color: var(--ember); color: #fff; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.field {
+  width: 100%; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 8px; padding: 9px 11px; font-size: 13.5px; outline: none;
+}
+.field:focus { border-color: var(--ember); }
+textarea.field { min-height: 76px; resize: vertical; line-height: 1.5; }
+.checks { display: flex; gap: 14px; margin-top: 8px; font-size: 13px; }
+.checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.checks input { width: 16px; height: 16px; accent-color: var(--ember); }
+.msg-box {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; font-size: 12.5px; line-height: 1.6; color: var(--muted);
+  white-space: pre-wrap; max-height: 160px; overflow-y: auto; user-select: text; -webkit-user-select: text;
+}
+.sheet__foot { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.save-btn {
+  flex: 1; min-width: 140px; text-align: center; padding: 11px 14px; border-radius: 9px;
+  background: var(--ember); color: #fff; font-size: 14px; font-weight: 700; border: 0; cursor: pointer;
+}
+.del-btn {
+  padding: 11px 14px; border-radius: 9px; background: var(--panel2); border: 1px solid var(--line);
+  color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.toast {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(16px); background: var(--text); color: var(--bg);
+  padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 300;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="lock" id="lockScreen">
+  <div class="lock__mark">PO</div>
+  <div class="lock__title">페이지온 매장 관리</div>
+  <div class="lock__sub">비밀번호 4자리를 입력하세요 (초기 PIN: 0720)</div>
+  <form class="lock__form" id="lockForm">
+    <input class="lock__input" id="lockPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+    <button class="lock__btn" type="submit">열기</button>
+  </form>
+  <div class="lock__err" id="lockErr"></div>
+</div>
+
+<div class="wrap">
+  <header class="hd">
+    <div class="hd__brand">
+      <div class="hd__mark">PO</div>
+      <div>
+        <div class="hd__title">페이지온 매장 관리</div>
+        <div class="hd__sub">PAGEON OPS · 2026</div>
+      </div>
+    </div>
+    <div class="hd__acts">
+      <button class="btn-sub" id="btnExport">백업</button>
+      <button class="btn-sub" id="btnLock">잠금</button>
+      <button class="btn-add" id="btnAdd">+ 추가</button>
+    </div>
+  </header>
+
+  <section class="stats" id="stats"></section>
+  <section class="slotbar" id="slotbar"></section>
+
+  <section class="controls">
+    <input class="search" id="search" type="search" placeholder="매장명, 업종, 지역, 전화번호 검색...">
+    <div class="tabs" id="tabs"></div>
+  </section>
+
+  <main class="grid" id="grid"></main>
+</div>
+
+<div class="overlay" id="detailModal">
+  <div class="sheet" id="detailSheet"></div>
+</div>
+
+<div class="overlay" id="addModal">
+  <div class="sheet">
+    <div class="sheet__hd">
+      <div>
+        <div class="sheet__title">새 가게 추가</div>
+        <div class="sheet__sub">영업 타겟이나 신규 의뢰 매장을 등록합니다</div>
+      </div>
+      <button class="btn-close" id="closeAdd">✕</button>
+    </div>
+    <div class="sec">
+      <label class="sec__lbl">상호명 *</label>
+      <input class="field" id="addName" placeholder="예: 운정 봄날피부과">
+    </div>
+    <div class="sec row2">
+      <div>
+        <label class="sec__lbl">업종</label>
+        <input class="field" id="addCat" placeholder="예: 피부관리 / 인테리어">
+      </div>
+      <div>
+        <label class="sec__lbl">지역</label>
+        <input class="field" id="addArea" placeholder="예: 파주 운정">
+      </div>
+    </div>
+    <div class="sec row2">
+      <div>
+        <label class="sec__lbl">전화번호</label>
+        <input class="field" id="addPhone" placeholder="010-0000-0000">
+      </div>
+      <div>
+        <label class="sec__lbl">연락 채널</label>
+        <input class="field" id="addChannel" placeholder="문자 / 톡톡 / 전화">
+      </div>
+    </div>
+    <div class="sec">
+      <label class="sec__lbl">시안 또는 홈페이지 링크</label>
+      <input class="field" id="addUrl" placeholder="https://pageon-kr.github.io/...">
+    </div>
+    <div class="sec">
+      <label class="sec__lbl">메모 · 빈틈</label>
+      <textarea class="field" id="addMemo" placeholder="가격표 누락, 시안 요청 사항 등"></textarea>
+    </div>
+    <div class="sheet__foot">
+      <button class="save-btn" id="saveAdd">저장하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PIN_CODE = "0720";
+const AUTH_KEY = "pageon_ops_auth_until";
+
+function checkLock() {
+  const until = Number(localStorage.getItem(AUTH_KEY) || "0");
+  if (Date.now() < until) {
+    document.getElementById("lockScreen").classList.add("hidden");
+  } else {
+    document.getElementById("lockScreen").classList.remove("hidden");
+  }
+}
+
+document.getElementById("lockForm").onsubmit = e => {
+  e.preventDefault();
+  const val = document.getElementById("lockPin").value.trim();
+  if (val === PIN_CODE) {
+    localStorage.setItem(AUTH_KEY, String(Date.now() + 7 * 24 * 60 * 60 * 1000));
+    document.getElementById("lockPin").value = "";
+    document.getElementById("lockErr").textContent = "";
+    document.getElementById("lockScreen").classList.add("hidden");
+  } else {
+    document.getElementById("lockErr").textContent = "비밀번호가 맞지 않습니다.";
+  }
+};
+
+document.getElementById("btnLock").onclick = () => {
+  localStorage.removeItem(AUTH_KEY);
+  checkLock();
+};
+
+const STAGES = [
+  { id: "target", label: "타겟 발굴", badge: "b-target" },
+  { id: "sample", label: "시안 완료", badge: "b-sample" },
+  { id: "sent", label: "영업 연락", badge: "b-sent" },
+  { id: "talk", label: "상담 중", badge: "b-talk" },
+  { id: "contract", label: "계약 완료", badge: "b-contract" },
+  { id: "open", label: "제작·오픈", badge: "b-open" },
+  { id: "hold", label: "보류", badge: "b-hold" }
+];
+
+const PKGS = [
+  { id: "none", label: "미정", price: 0 },
+  { id: "landing", label: "랜딩 1P (199,000원)", price: 199000 },
+  { id: "biz5", label: "기업 5P (390,000원)", price: 390000 },
+  { id: "biz10", label: "기업 10P (690,000원)", price: 690000 }
+];
+
+const DEFAULT_SHOPS = [
+  {
+    id: "gyeoldam",
+    name: "결담에스테틱 파주운정점",
+    cat: "웨딩 에스테틱",
+    area: "파주 운정",
+    phone: "0507-1322-0083",
+    channel: "안심번호 · 네이버 톡톡",
+    stage: "sample",
+    pkg: "none",
+    sampleUrl: "https://pageon-kr.github.io/gyeoldam/",
+    gap: "리뷰 322건·별점 4.98인데 플레이스 가격표 대부분 '변동', 웨딩 코스 회차·간격 안내 페이지 없음",
+    memo: "선시안 + 정가 취소선 + 폰트/정렬 패치 완료",
+    script: "사장님, 안녕하세요. 파주에서 홈페이지 만드는 페이지온입니다.\n결담에스테틱 파주운정점 보고, 결제 없이 먼저 만들어 봤습니다. 보시고 판단하시면 됩니다.\n\n시안 보기: https://pageon-kr.github.io/gyeoldam/\n홈페이지: https://pageon-kr.github.io/\n카톡 상담: https://open.kakao.com/o/srpzeH0i\n\n리뷰 322건에 4.98이시더라고요. 그런데 지금 플레이스 가격표는 대부분 '변동'으로 뜨고, 웨딩 코스가 몇 회·어떤 간격으로 들어가는지 적힌 곳이 없습니다.\n그래서 시안에 웨딩 체험 구성(180,000원→126,000원)과 공개된 코스 금액, 리뷰 키워드를 한 장에 넣었습니다.\n\n마음에 안 드시면 링크만 내리면 됩니다. 지금 단계에서 나가시는 돈은 없습니다.\n표에 없는 추가금 0원, 도메인·호스팅·소스·계정 100% 사장님 명의, 72시간 초안·7일 오픈. 랜딩 1페이지 첫 10건 199,000원(부가세 포함)."
+  },
+  {
+    id: "rnskinlab",
+    name: "알엔스킨랩",
+    cat: "문제성 피부 관리",
+    area: "파주 동패동",
+    phone: "0507-1332-6558",
+    channel: "안심번호 · 네이버 톡톡",
+    stage: "sample",
+    pkg: "none",
+    sampleUrl: "https://pageon-kr.github.io/rnskinlab/",
+    gap: "간호사 원장 압출·진정 4단계와 공개 가격(77,000~150,000원)이 블로그 후기 여러 개에 흩어져 있음",
+    memo: "선시안 + 폰트/지표 정렬 완료",
+    script: "사장님, 안녕하세요. 파주에서 홈페이지 만드는 페이지온입니다.\n알엔스킨랩 보고, 결제 없이 먼저 만들어 봤습니다. 보시고 판단하시면 됩니다.\n\n시안 보기: https://pageon-kr.github.io/rnskinlab/\n홈페이지: https://pageon-kr.github.io/\n카톡 상담: https://open.kakao.com/o/srpzeH0i\n\n플레이스에 '간호사원장의 피부연구소'라고 적어두셨더라고요. 리뷰에도 여드름 압출·진정 후기가 계속 올라오는데 그 과정이 한 장으로 정리된 곳이 없습니다.\n그래서 시안에 상담→압출→진정→홈케어 4단계와 공개된 가격, 리뷰 키워드를 그대로 넣었습니다.\n\n마음에 안 드시면 링크만 내리면 됩니다. 나가시는 돈은 없습니다. 랜딩 1페이지 첫 10건 199,000원(부가세 포함)."
+  },
+  {
+    id: "pilateslogic",
+    name: "필라테스 로직",
+    cat: "개인레슨 필라테스",
+    area: "파주 운정",
+    phone: "010-2523-0765",
+    channel: "010 문자 · 전화 · 톡톡",
+    stage: "sample",
+    pkg: "none",
+    sampleUrl: "https://pageon-kr.github.io/pilateslogic/",
+    gap: "블로그 460편·17년 경력·물리치료사 강사진인데 검색광고 랜딩이 블로그 첫 화면뿐 (010 번호 즉시 문자 가능)",
+    memo: "010 휴대폰 번호 — 바로 문자 발송 가능",
+    script: "안녕하세요 원장님, 파주에서 홈페이지 만드는 페이지온입니다.\n필라테스 로직 블로그 보고, 결제 없이 먼저 만들어 봤습니다. 보시고 결정하시면 됩니다.\n\n시안 보기: https://pageon-kr.github.io/pilateslogic/\n홈페이지: https://pageon-kr.github.io/\n카톡 상담: https://open.kakao.com/o/srpzeH0i\n\n블로그에 글이 460편 가까이 쌓여 있고 17년 경력·물리치료사 강사진인데, 처음 검색한 분이 30초에 판단할 한 장이 없습니다.\n그래서 시안에 '30초 요약' 표, 최근 글 6편 링크, 개인·듀엣 프로그램을 넣었습니다. 수업료만 알려주시면 표로 채워 드립니다.\n\n필요 없다고 하시면 링크만 내리겠습니다. 랜딩 1페이지 첫 10건 199,000원(부가세 포함)."
+  },
+  {
+    id: "aurainterior",
+    name: "아우라인테리어",
+    cat: "아파트 부분·전체 시공",
+    area: "일산·파주",
+    phone: "010-6222-4912",
+    channel: "010 문자 · 전화 (보조 010-8337-1002)",
+    stage: "sample",
+    pkg: "none",
+    sampleUrl: "https://pageon-kr.github.io/aurainterior/",
+    gap: "살고 있는 집 부분시공 사진 20~30장씩 올리지만 블로그 글 단위로 흩어져 포트폴리오 한 장·문의 폼 없음",
+    memo: "010 휴대폰 번호 — 바로 문자 발송 가능",
+    script: "사장님, 안녕하세요. 파주·일산에서 홈페이지 만드는 페이지온입니다.\n아우라인테리어 블로그 보고, 결제 없이 먼저 만들어 봤습니다. 보시고 판단하시면 됩니다.\n\n시안 보기: https://pageon-kr.github.io/aurainterior/\n홈페이지: https://pageon-kr.github.io/\n카톡 상담: https://open.kakao.com/o/srpzeH0i\n\n'살고 있는 집 부분시공' 사진이 제일 강한 자산인데, 블로그 글을 하나씩 열어야만 볼 수 있습니다. 시안에 최근 현장 6곳과 공사 범위, 견적 문의 폼을 붙였습니다.\n\n마음에 안 드시면 링크만 내리면 됩니다. 랜딩 1페이지 첫 10건 199,000원(부가세 포함)."
+  },
+  {
+    id: "themarblanc",
+    name: "더마블랑 에스테틱",
+    cat: "피부관리실",
+    area: "파주 야당동",
+    phone: "",
+    channel: "네이버 플레이스 · 톡톡",
+    stage: "sample",
+    pkg: "none",
+    sampleUrl: "https://pageon-kr.github.io/themarblanc/",
+    gap: "페이지온 메인 작업물 쇼케이스 01 등록됨",
+    memo: "페이지온 메인 포트폴리오 대표 시안",
+    script: ""
+  },
+  {
+    id: "byeolnan",
+    name: "별난명태 본점",
+    cat: "지역 맛집",
+    area: "파주 금촌",
+    phone: "",
+    channel: "전화 · 매장형",
+    stage: "sample",
+    pkg: "none",
+    sampleUrl: "https://pageon-kr.github.io/byeolnan/",
+    gap: "페이지온 메인 작업물 쇼케이스 02 등록됨",
+    memo: "페이지온 메인 포트폴리오 대표 시안",
+    script: ""
+  },
+  {
+    id: "shineon",
+    name: "샤인온에스테틱 파주운정점",
+    cat: "피지·문제성피부",
+    area: "파주 운정",
+    phone: "0507-1408-8063",
+    channel: "안심번호 · 네이버 톡톡",
+    stage: "target",
+    pkg: "none",
+    sampleUrl: "",
+    gap: "리뷰 360건·키워드 168명인데 가격표 첫 줄 '변동', A/B/C 코스 구성이 블로그 체험단 후기에만 있음",
+    memo: "12/10 발굴 — 시안 요청하면 바로 제작 가능",
+    script: "사장님, 안녕하세요. 파주에서 홈페이지 만드는 페이지온입니다.\n샤인온에스테틱 파주운정점 플레이스 보고 연락드렸습니다.\n리뷰 360건에 후기 키워드 168명이 참여했는데, A/B/C 코스 구성이랑 첫 방문가 안내가 블로그 후기 안에만 흩어져 있더라고요.\n원하시면 결제 전에 샤인온에스테틱 전용 페이지 시안 1종을 무료로 먼저 만들어 보내드릴까요?"
+  },
+  {
+    id: "almond",
+    name: "아몬드 (야당 토탈뷰티)",
+    cat: "피부·바디·두피",
+    area: "파주 야당",
+    phone: "0507-1446-8221",
+    channel: "안심번호 · 당근 업체",
+    stage: "target",
+    pkg: "none",
+    sampleUrl: "",
+    gap: "체험단·클립은 3~11월 꾸준히 도는데 네이버 플레이스 미노출, 심야 24시·첫방문 29,000원 강점이 한 장에 없음",
+    memo: "12/10 발굴 — 네이버 검색용 랜딩 니즈 높음",
+    script: "사장님, 안녕하세요. 파주에서 홈페이지 만드는 페이지온입니다.\n야당 아몬드 토탈뷰티 보고 연락드렸습니다.\n심야 24시 운영에 첫 방문 29,000원, 체험단 후기까지 계속 올라오는데 네이버 검색 시 한눈에 보이는 대표 페이지가 없더라고요.\n결제 전에 아몬드 전용 시안 1종을 무료로 먼저 만들어 드릴 수 있는데 받아보시겠어요?"
+  },
+  {
+    id: "gogo",
+    name: "고고인테리어",
+    cat: "주거·상가 인테리어",
+    area: "파주 상지석동",
+    phone: "0507-1332-0504",
+    channel: "안심번호 · 블로그 nalu2012",
+    stage: "target",
+    pkg: "none",
+    sampleUrl: "",
+    gap: "해솔마을 25평·네일샵 등 시공 공정 사례가 많으나 블로그 글 단위로만 쌓여 포트폴리오 한 장·문의 폼 부재",
+    memo: "12/10 발굴",
+    script: "사장님, 안녕하세요. 파주에서 홈페이지 만드는 페이지온입니다.\n고고인테리어 블로그 시공사례 보고 연락드렸습니다.\n해솔마을 25평이나 상가 시공 사례가 잘 올라와 있는데 한눈에 보는 포트폴리오 페이지가 없어서 아쉽더라고요. 원하시면 결제 전에 고고인테리어 전용 시안 1종 무료로 먼저 만들어 드릴까요?"
+  },
+  {
+    id: "pilatesu",
+    name: "필라테스 유 운정본점",
+    cat: "부티크 필라테스",
+    area: "파주 목동동",
+    phone: "0507-1481-2342",
+    channel: "안심번호 · 네이버 톡톡 · 당근",
+    stage: "target",
+    pkg: "none",
+    sampleUrl: "",
+    gap: "2021년부터 동일 원장·블로그 160글·회원권 10→11회 이벤트 중이나 프로필 링크가 블로그 하나뿐",
+    memo: "12/10 발굴",
+    script: "안녕하세요 원장님, 파주에서 홈페이지 만드는 페이지온입니다.\n필라테스 유 운정본점 블로그 보고 연락드렸습니다.\n2021년부터 쌓인 글이랑 회원권 이벤트가 블로그에만 흩어져 있어서, 원하시면 결제 전에 30초 요약+문의 폼이 들어간 무료 시안 1종 먼저 만들어 보내드릴까요?"
+  }
+];
+
+const KEY_PREFIX = "pageon_ops_shop_";
+const CUSTOM_LIST_KEY = "pageon_ops_custom_ids";
+
+function readCustomIds() {
+  try { return JSON.parse(localStorage.getItem(CUSTOM_LIST_KEY) || "[]"); } catch { return []; }
+}
+function readShopOverride(id) {
+  try {
+    const raw = localStorage.getItem(KEY_PREFIX + id);
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+function saveShopOverride(id, data) {
+  localStorage.setItem(KEY_PREFIX + id, JSON.stringify(data));
+}
+function getAllShops() {
+  const list = DEFAULT_SHOPS.map(base => {
+    const ov = readShopOverride(base.id);
+    return ov ? { ...base, ...ov, id: base.id } : { ...base };
+  });
+  readCustomIds().forEach(cid => {
+    const ov = readShopOverride(cid);
+    if (ov && !ov._deleted) list.unshift({ ...ov, id: cid, _custom: true });
+  });
+  return list.filter(s => !s._deleted);
+}
+
+let activeFilter = "all";
+let searchTerm = "";
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+}
+function stageInfo(id) { return STAGES.find(s => s.id === id) || STAGES[0]; }
+function pkgInfo(id) { return PKGS.find(p => p.id === id) || PKGS[0]; }
+function formatWon(n) { return n ? n.toLocaleString("ko-KR") + "원" : "0원"; }
+function esc(str) {
+  return String(str || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+}
+
+function render() {
+  const shops = getAllShops();
+  const sampleCnt = shops.filter(s => s.stage === "sample" || s.sampleUrl).length;
+  const activeCnt = shops.filter(s => ["sent", "talk", "contract", "open"].includes(s.stage)).length;
+  const contractShops = shops.filter(s => ["contract", "open"].includes(s.stage));
+  const totalSales = contractShops.reduce((acc, s) => acc + pkgInfo(s.pkg).price, 0);
+  const usedSlots = contractShops.length;
+
+  document.getElementById("stats").innerHTML = `
+    <div class="stat"><span class="stat__k">전체 매장</span><span class="stat__v">${shops.length}</span></div>
+    <div class="stat"><span class="stat__k">시안 보유</span><span class="stat__v">${sampleCnt}</span></div>
+    <div class="stat"><span class="stat__k">영업·계약 중</span><span class="stat__v is-ember">${activeCnt}</span></div>
+    <div class="stat"><span class="stat__k">확정 매출</span><span class="stat__v">${formatWon(totalSales)}</span></div>
+  `;
+
+  let dots = "";
+  for (let i = 0; i < 10; i++) dots += `<span class="slotbar__dot ${i < usedSlots ? "on" : ""}"></span>`;
+  document.getElementById("slotbar").innerHTML = `
+    <div class="slotbar__txt">첫 10건 한정가 계약 <b>${usedSlots} / 10건</b> (남은 자리 ${Math.max(0, 10 - usedSlots)}건)</div>
+    <div class="slotbar__dots">${dots}</div>
+  `;
+
+  const counts = { all: shops.length };
+  STAGES.forEach(st => { counts[st.id] = shops.filter(s => s.stage === st.id).length; });
+  const tabItems = [{ id: "all", label: `전체 ${counts.all}` }]
+    .concat(STAGES.filter(st => counts[st.id] > 0 || st.id === activeFilter).map(st => ({ id: st.id, label: `${st.label} ${counts[st.id]}` })));
+
+  document.getElementById("tabs").innerHTML = tabItems.map(t =>
+    `<button class="tab ${activeFilter === t.id ? "active" : ""}" data-tab="${t.id}">${t.label}</button>`
+  ).join("");
+
+  const q = searchTerm.trim().toLowerCase();
+  const filtered = shops.filter(s => {
+    if (activeFilter !== "all" && s.stage !== activeFilter) return false;
+    if (!q) return true;
+    return [s.name, s.cat, s.area, s.phone, s.memo, s.gap].join(" ").toLowerCase().includes(q);
+  });
+
+  const grid = document.getElementById("grid");
+  if (!filtered.length) { grid.innerHTML = `<div class="empty">조건에 맞는 매장이 없습니다.</div>`; return; }
+
+  grid.innerHTML = filtered.map(s => {
+    const st = stageInfo(s.stage);
+    const pk = pkgInfo(s.pkg);
+    const num = (s.phone || "").replace(/[^0-9]/g, "");
+    return `
+      <article class="card" data-id="${s.id}">
+        <div class="card__top">
+          <div style="min-width:0">
+            <div class="card__name">${esc(s.name)}</div>
+            <div class="card__meta">${esc(s.cat)} · ${esc(s.area)}${pk.price ? " · " + formatWon(pk.price) : ""}</div>
+          </div>
+          <span class="badge ${st.badge}">${st.label}</span>
+        </div>
+        <div class="card__gap">${esc(s.gap || s.channel || "")}</div>
+        ${s.memo ? `<div class="card__memo">${esc(s.memo)}</div>` : ""}
+        <div class="card__foot">
+          <span>${esc(s.phone || s.channel || "연락처 없음")}</span>
+          <div class="card__actions">
+            ${s.sampleUrl ? `<a class="chip-link" href="${esc(s.sampleUrl)}" target="_blank" onclick="event.stopPropagation()">시안</a>` : ""}
+            ${num ? `<a class="chip-link" href="tel:${num}" onclick="event.stopPropagation()">전화</a>` : ""}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function openDetail(id) {
+  const shop = getAllShops().find(s => s.id === id);
+  if (!shop) return;
+  const num = (shop.phone || "").replace(/[^0-9]/g, "");
+  const isMobile010 = num.startsWith("010");
+  const smsBody = shop.script ? encodeURIComponent(shop.script) : "";
+  const stageBtns = STAGES.map(st =>
+    `<button class="stage-btn ${shop.stage === st.id ? "active" : ""}" data-stage="${st.id}">${st.label}</button>`
+  ).join("");
+  const pkgOpts = PKGS.map(p =>
+    `<option value="${p.id}" ${shop.pkg === p.id ? "selected" : ""}>${p.label}</option>`
+  ).join("");
+
+  document.getElementById("detailSheet").innerHTML = `
+    <div class="sheet__hd">
+      <div>
+        <div class="sheet__title">${esc(shop.name)}</div>
+        <div class="sheet__sub">${esc(shop.cat)} · ${esc(shop.area)} · ${esc(shop.channel || "")}</div>
+      </div>
+      <button class="btn-close" id="closeDetail">✕</button>
+    </div>
+
+    <div class="sec quick-links">
+      ${shop.sampleUrl ? `<a class="qbtn primary" href="${esc(shop.sampleUrl)}" target="_blank">🌐 시안/페이지 열기</a>` : ""}
+      ${num ? `<a class="qbtn" href="tel:${num}">📞 전화</a>` : ""}
+      ${isMobile010 ? `<a class="qbtn" href="sms:${num}${smsBody ? "&body=" + smsBody : ""}">💬 문자 앱 열기</a>` : ""}
+      ${shop.script ? `<button class="qbtn" id="copyScriptBtn">📋 문구 복사</button>` : ""}
+    </div>
+
+    <div class="sec">
+      <span class="sec__lbl">진행 단계</span>
+      <div class="stage-grid" id="stageGrid">${stageBtns}</div>
+    </div>
+
+    <div class="sec row2">
+      <div>
+        <label class="sec__lbl">선택 패키지</label>
+        <select class="field" id="dPkg">${pkgOpts}</select>
+      </div>
+      <div>
+        <label class="sec__lbl">시안 / 오픈 링크</label>
+        <input class="field" id="dUrl" value="${esc(shop.sampleUrl || "")}" placeholder="https://...">
+      </div>
+    </div>
+
+    <div class="sec checks">
+      <label><input type="checkbox" id="dDep" ${shop.depositPaid ? "checked" : ""}> 계약금 50% 입금</label>
+      <label><input type="checkbox" id="dBal" ${shop.balancePaid ? "checked" : ""}> 잔금 50% 완료</label>
+    </div>
+
+    <div class="sec">
+      <label class="sec__lbl">수정 요청 · 메모</label>
+      <textarea class="field" id="dMemo" placeholder="고객 피드백, 수정 사항, 다음 연락 일정...">${esc(shop.memo || "")}</textarea>
+    </div>
+
+    ${shop.script ? `
+      <div class="sec">
+        <span class="sec__lbl">바로 보낼 영업 문자</span>
+        <div class="msg-box">${esc(shop.script)}</div>
+      </div>
+    ` : ""}
+
+    <div class="sheet__foot">
+      <button class="save-btn" id="dSaveBtn">저장하기</button>
+      ${shop._custom ? `<button class="del-btn" id="dDelBtn" style="color:var(--ember)">삭제</button>` : ""}
+    </div>
+  `;
+
+  document.getElementById("detailModal").classList.add("open");
+  document.getElementById("closeDetail").onclick = () => document.getElementById("detailModal").classList.remove("open");
+  document.getElementById("stageGrid").onclick = e => {
+    const btn = e.target.closest("[data-stage]");
+    if (!btn) return;
+    updateShopField(id, { stage: btn.dataset.stage });
+    openDetail(id);
+    showToast("단계를 바꿨어요");
+  };
+  document.getElementById("dSaveBtn").onclick = () => {
+    updateShopField(id, {
+      pkg: document.getElementById("dPkg").value,
+      sampleUrl: document.getElementById("dUrl").value.trim(),
+      depositPaid: document.getElementById("dDep").checked,
+      balancePaid: document.getElementById("dBal").checked,
+      memo: document.getElementById("dMemo").value.trim()
+    });
+    document.getElementById("detailModal").classList.remove("open");
+    showToast("저장했어요");
+  };
+  if (document.getElementById("copyScriptBtn")) {
+    document.getElementById("copyScriptBtn").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(shop.script);
+        showToast("영업 문자를 복사했어요!");
+      } catch {
+        showToast("문구를 길게 눌러 복사해 주세요");
+      }
+    };
+  }
+  if (document.getElementById("dDelBtn")) {
+    document.getElementById("dDelBtn").onclick = () => {
+      updateShopField(id, { _deleted: true });
+      document.getElementById("detailModal").classList.remove("open");
+      showToast("삭제했어요");
+    };
+  }
+}
+
+function updateShopField(id, patch) {
+  const base = DEFAULT_SHOPS.find(s => s.id === id) || readShopOverride(id) || {};
+  const prev = readShopOverride(id) || {};
+  const next = { ...prev, ...patch };
+  if (base._custom || !DEFAULT_SHOPS.some(s => s.id === id)) {
+    saveShopOverride(id, { ...base, ...next });
+  } else {
+    saveShopOverride(id, next);
+  }
+  render();
+}
+
+document.getElementById("tabs").onclick = e => {
+  const btn = e.target.closest("[data-tab]");
+  if (!btn) return;
+  activeFilter = btn.dataset.tab;
+  render();
+};
+document.getElementById("search").oninput = e => { searchTerm = e.target.value; render(); };
+document.getElementById("grid").onclick = e => {
+  const card = e.target.closest("[data-id]");
+  if (card) openDetail(card.dataset.id);
+};
+document.getElementById("detailModal").onclick = e => {
+  if (e.target.id === "detailModal") e.target.classList.remove("open");
+};
+document.getElementById("btnAdd").onclick = () => document.getElementById("addModal").classList.add("open");
+document.getElementById("closeAdd").onclick = () => document.getElementById("addModal").classList.remove("open");
+document.getElementById("addModal").onclick = e => {
+  if (e.target.id === "addModal") e.target.classList.remove("open");
+};
+document.getElementById("saveAdd").onclick = () => {
+  const name = document.getElementById("addName").value.trim();
+  if (!name) { showToast("상호명을 입력해 주세요"); return; }
+  const cid = "custom_" + Date.now();
+  const sampleUrl = document.getElementById("addUrl").value.trim();
+  const shop = {
+    id: cid, name,
+    cat: document.getElementById("addCat").value.trim() || "기타",
+    area: document.getElementById("addArea").value.trim() || "파주·일산",
+    phone: document.getElementById("addPhone").value.trim(),
+    channel: document.getElementById("addChannel").value.trim() || "전화·문자",
+    stage: sampleUrl ? "sample" : "target",
+    pkg: "none", sampleUrl,
+    gap: document.getElementById("addMemo").value.trim(),
+    memo: document.getElementById("addMemo").value.trim(),
+    script: "", _custom: true
+  };
+  saveShopOverride(cid, shop);
+  const ids = readCustomIds();
+  ids.push(cid);
+  localStorage.setItem(CUSTOM_LIST_KEY, JSON.stringify(ids));
+  ["addName","addCat","addArea","addPhone","addChannel","addUrl","addMemo"].forEach(i => document.getElementById(i).value = "");
+  document.getElementById("addModal").classList.remove("open");
+  render();
+  showToast("새 가게를 추가했어요");
+};
+
+document.getElementById("btnExport").onclick = () => {
+  const data = JSON.stringify(getAllShops(), null, 2);
+  const blob = new Blob([data], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "pageon-shops-backup.json";
+  a.click();
+  showToast("백업 파일을 저장했어요");
+};
+
+checkLock();
+render();
+</script>
+</body>
+</html>
