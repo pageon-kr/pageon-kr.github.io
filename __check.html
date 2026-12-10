@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>viewport check</title>
+<style>
+  html,body{margin:0;background:#222;color:#ddd;font:12px/1.5 -apple-system,sans-serif}
+  #frame{display:block;border:0;background:#000;margin:0}
+</style>
+</head>
+<body>
+<iframe id="frame" width="1440" height="900" src="https://pageon-kr.github.io/"></iframe>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var w = parseInt(q.get('vw')||'1440',10);
+  var h = parseInt(q.get('vh')||'900',10);
+  var hash = q.get('hash') || '';
+  var f = document.getElementById('frame');
+  f.width = w; f.height = h;
+  f.src = 'https://pageon-kr.github.io/' + (hash ? '#' + hash : '');
+})();
+</script>
+</body>
+</html>
