@@ -21,7 +21,7 @@
   var y = parseInt(q.get('y')||'0',10);
   var f = document.getElementById('frame');
   f.width = w; f.height = h;
-  f.src = 'https://pageon-kr.github.io/';
+  f.src = 'https://pageon-kr.github.io/?cb=' + Date.now();
   f.addEventListener('load', function(){
     setTimeout(function(){
       try {
