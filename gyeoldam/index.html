@@ -294,7 +294,9 @@ h1 em{font-style:normal;color:var(--accent-ink)}
 .ptbl .cname small{display:block;font-family:var(--sans);font-size:12px;font-weight:400;
   color:var(--muted);margin-top:4px;letter-spacing:0}
 .ptbl td.desc{font-size:13.5px;color:var(--ink2);line-height:1.7;width:34%}
-.ptbl s{color:#9A8B7F;font-size:13.5px;display:block;margin-bottom:2px}
+.krow__i small s,.ptbl s{position:relative;display:inline-block;text-decoration:none;color:#9A8B7F}
+.krow__i small s::after,.ptbl s::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:1.5px;background:var(--ac);transform:translateY(-50%);pointer-events:none}
+.ptbl s{font-size:13.5px;margin-bottom:2px}
 .ptbl .won{font-family:var(--sans);font-size:19px;font-weight:600;letter-spacing:-0.01em;display:block;
   font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 .ptbl tr.is-hi{background:var(--tint)}
@@ -511,7 +513,7 @@ h1 em{font-style:normal;color:var(--accent-ink)}
       <div class="krow__i">
         <dt>웨딩 체험</dt>
         <dd>126,000원
-          <small>정가 180,000원에서 30% 쿠폰</small></dd>
+          <small>정가 <s>180,000원</s> → 30% 쿠폰</small></dd>
       </div>
     </dl>
 
@@ -556,13 +558,13 @@ h1 em{font-style:normal;color:var(--accent-ink)}
           <tr>
             <th scope="row"><span class="cname">3V 테라피<small>얼굴선과 붓기를 함께</small></span></th>
             <td class="desc">플레이스 가격표에 범위로 표기된 코스입니다. 세부 구성은 상담에서 확인합니다.</td>
-            <td class="num" data-label="정가">105,000~150,000원</td>
+            <td class="num" data-label="정가"><s>105,000~150,000원</s></td>
             <td class="num" data-label="30% 쿠폰가"><span class="won">73,500~105,000원</span></td>
           </tr>
           <tr>
             <th scope="row"><span class="cname">RSPT<small>승모근과 목라인</small></span></th>
             <td class="desc">목선이 고민이면 얼굴선과 함께 봅니다. 본식 날짜에서 역산해 회차를 정합니다.</td>
-            <td class="num" data-label="정가">126,000~180,000원</td>
+            <td class="num" data-label="정가"><s>126,000~180,000원</s></td>
             <td class="num" data-label="30% 쿠폰가"><span class="won">88,200~126,000원</span></td>
           </tr>
           <tr>
