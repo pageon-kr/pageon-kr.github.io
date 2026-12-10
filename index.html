@@ -2296,13 +2296,17 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
   function play(){
     if (mReduce.matches || !inView) return;
     loadSource();
+    /* 앞서 막혔던 기기면 다시 보이게 두고 한 번 더 시도한다(포스터가 같은 그림이라 깜박임은 없다) */
+    if (hero && hero.classList.contains('is-video-off')) videoOn();
     var p;
     try{ p = v.play(); }catch(e){ videoOff(); return; }
     if (p && p.catch) p.catch(function(){ videoOff(); });
     clearTimeout(timer);
+    /* 프로미스를 주지 않는 브라우저용 안전장치. 데이터가 준비된 뒤에도 멈춰 있을 때만 내린다. */
     timer = setTimeout(function(){
-      if (!mReduce.matches && v.paused) videoOff();
-    }, 1500);
+      if (mReduce.matches || !inView || document.hidden) return;
+      if (v.paused && v.readyState >= 2) videoOff();
+    }, 3000);
   }
 
   function posterOnly(){
@@ -2313,7 +2317,7 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
     try{ v.load(); }catch(e){}
   }
 
-  v.addEventListener('playing', function(){ videoOn(); });
+  v.addEventListener('playing', function(){ clearTimeout(timer); videoOn(); });
   v.addEventListener('error', function(){ videoOff(); });
 
   if (mReduce.matches) posterOnly(); else play();
