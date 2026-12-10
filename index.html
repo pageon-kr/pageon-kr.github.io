@@ -240,8 +240,9 @@ h1,h2,h3{color:var(--cream);font-weight:900;letter-spacing:-0.01em;line-height:1
 .offer{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,91,31,.07),rgba(255,91,31,0) 62%),var(--panel);padding:22px 24px 20px;overflow:hidden}
 .offer::before{content:"";position:absolute;left:0;right:22%;top:0;height:1px;background:var(--ember)}
 .offer__tag{display:block;color:var(--ember3);font-size:10px;letter-spacing:.16em}
-.offer__was{display:flex;align-items:center;gap:10px;margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--dim)}
-.offer__was s{text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:rgba(255,91,31,.7);font-variant-numeric:tabular-nums}
+.offer__was{display:flex;align-items:center;gap:10px;margin-top:14px;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--muted)}
+.offer__was s{position:relative;display:inline-block;text-decoration:none;color:#b8ab9c;font-variant-numeric:tabular-nums}
+.offer__was s::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:1.75px;background:var(--ember);transform:translateY(-50%);pointer-events:none}
 .cut{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--ember2)}
 .offer__now{display:flex;align-items:baseline;gap:4px;margin-top:6px;font-size:clamp(42px,4.4vw,62px);font-weight:900;letter-spacing:-0.01em;line-height:1;color:var(--ember);text-shadow:0 0 40px rgba(255,91,31,.35);font-variant-numeric:tabular-nums}
 .offer__now span{font-size:.42em;font-weight:800;letter-spacing:-0.01em;color:var(--ember2)}
@@ -318,7 +319,8 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
 .no::before{content:"—";margin-right:5px;color:rgba(255,255,255,.22)}
 .pricecell{white-space:nowrap}
 .pricecell .p{display:block;font-size:15px;font-weight:800;color:var(--ember);letter-spacing:-0.01em;font-variant-numeric:tabular-nums}
-.pricecell .w{display:block;font-family:var(--mono);font-size:10.5px;color:#9b8e80;text-decoration:line-through;text-decoration-color:rgba(255,91,31,.6);margin-top:4px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.pricecell .w{position:relative;display:table;font-family:var(--mono);font-size:11px;color:#b8ab9c;text-decoration:none;margin-top:4px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.pricecell .w::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:1.5px;background:var(--ember);transform:translateY(-50%);pointer-events:none}
 
 .cmp{min-width:680px}
 .cmp thead th:nth-child(4),.cmp td:nth-child(4){background:rgba(255,91,31,.055);border-left:1px solid rgba(255,91,31,.22)}
@@ -374,8 +376,9 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
 .pk__top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
 .pk__top .tag{color:var(--ember2);letter-spacing:.14em}
 .pk h3{margin-top:18px;font-size:21px;font-weight:900;letter-spacing:-0.01em;line-height:1.25}
-.pk__was{display:flex;align-items:center;gap:8px;margin-top:20px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--dim)}
-.pk__was s{text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(255,91,31,.6);font-variant-numeric:tabular-nums}
+.pk__was{display:flex;align-items:center;gap:8px;margin-top:20px;font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--muted)}
+.pk__was s{position:relative;display:inline-block;text-decoration:none;color:#b8ab9c;font-variant-numeric:tabular-nums}
+.pk__was s::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:1.75px;background:var(--ember);transform:translateY(-50%);pointer-events:none}
 .pk__price{display:flex;align-items:baseline;gap:3px;margin-top:2px;font-size:clamp(38px,4.8vw,60px);font-weight:900;letter-spacing:-0.01em;line-height:1;color:var(--ember);font-variant-numeric:tabular-nums;text-shadow:0 0 34px rgba(255,91,31,.34)}
 .pk__price span{font-size:.4em;font-weight:800;color:var(--ember2);letter-spacing:-0.01em}
 .pk__sub{margin-top:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);line-height:1.7}
