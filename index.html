@@ -142,8 +142,8 @@ h1,h2,h3{color:var(--cream);font-weight:900;letter-spacing:-0.01em;line-height:1
 .btn--block{width:100%}
 
 /* ══ 05 · 히어로 ═════════════════════════════════════════════ */
-.hero{position:relative;isolation:isolate;overflow:hidden;padding:38px 0 0;border-bottom:1px solid var(--line);touch-action:pan-y;-webkit-tap-highlight-color:transparent}
-.hero__glow{
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:38px 0 0;border-bottom:1px solid var(--line);touch-action:pan-y;-webkit-tap-highlight-color:transparent;background:#0b0a08}
+.hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;z-index:0;pointer-events:none;user-select:none;background:#0b0a08;opacity:.95}.hero__glow{
   position:absolute;left:46%;top:-340px;width:1560px;height:1040px;transform:translateX(-50%);z-index:0;
   pointer-events:none;
   background:
@@ -151,13 +151,14 @@ h1,h2,h3{color:var(--cream);font-weight:900;letter-spacing:-0.01em;line-height:1
     radial-gradient(56% 44% at 28% 4%,rgba(255,140,60,.11),transparent 70%);
   filter:blur(8px);
 }
-.hero__field{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.92}
-.embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85;z-index:1}
+.hero__field{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.34;mix-blend-mode:screen}
+.embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55;z-index:1}
 .hero__veil{
   position:absolute;inset:0;z-index:2;pointer-events:none;
   background:
-    radial-gradient(82% 66% at 24% 44%,rgba(11,10,8,.86),rgba(11,10,8,.46) 56%,rgba(11,10,8,.05) 88%),
-    linear-gradient(180deg,rgba(11,10,8,.78),rgba(11,10,8,.16) 18%,transparent 56%,rgba(11,10,8,.82));
+    radial-gradient(58% 54% at 20% 52%,rgba(11,10,8,.82),rgba(11,10,8,.3) 62%,rgba(11,10,8,0) 84%),
+    linear-gradient(90deg,rgba(11,10,8,.94) 0%,rgba(11,10,8,.84) 26%,rgba(11,10,8,.56) 44%,rgba(11,10,8,.28) 57%,rgba(11,10,8,.22) 73%,rgba(11,10,8,.5) 100%),
+    linear-gradient(180deg,rgba(11,10,8,.92) 0%,rgba(11,10,8,.3) 12%,rgba(11,10,8,.02) 38%,rgba(11,10,8,.14) 62%,rgba(11,10,8,.8) 92%,rgba(11,10,8,.96) 100%);
 }
 .hero__in{position:relative;z-index:3}
 @keyframes heroRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
@@ -661,6 +662,11 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
   .show__stage{height:220px}
 }
 
+@media (max-width:900px){
+  .hero__video{height:clamp(280px,62vw,470px);object-position:50% 50%;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 66%,rgba(0,0,0,.42) 87%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 66%,rgba(0,0,0,.42) 87%,transparent 100%)}
+  .hero__veil{background:linear-gradient(180deg,rgba(11,10,8,.84) 0%,rgba(11,10,8,.6) 26%,rgba(11,10,8,.72) 52%,rgba(11,10,8,.9) 74%,rgba(11,10,8,.96) 100%)}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .hero h1 .line,.hero__lead,.hero__cta,.show__head,.show__stage,.show__tabs,.show__meta{animation-delay:0s !important}
@@ -725,6 +731,9 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
 
 <main id="main">
 <section class="hero" id="top">
+  <video class="hero__video" id="herovideo" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+    <source src="assets/hero-bg.mp4" type="video/mp4">
+  </video>
   <div class="hero__glow" aria-hidden="true"></div>
   <canvas class="hero__field" id="herofield" aria-hidden="true"></canvas>
   <canvas class="embers" id="embers" aria-hidden="true"></canvas>
@@ -2207,6 +2216,58 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
 
   apply(0);
   start();
+})();
+</script>
+
+<script>
+/* ── 히어로 배경 영상 ─────────────────────────────────────────
+   음소거 자동재생 + 루프. prefers-reduced-motion이면 영상을 내리고
+   포스터 한 장만 남긴다(영상 자체를 로드하지 않는다).
+   히어로가 화면 밖으로 나가면 멈춰 배터리와 데이터를 아긴다. */
+(function(){
+  "use strict";
+  var v = document.getElementById('herovideo');
+  if (!v) return;
+  var mReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var hero = document.querySelector('.hero');
+  var inView = true;
+
+  v.muted = true;
+  v.setAttribute('muted', '');
+  v.playsInline = true;
+
+  function play(){
+    if (mReduce.matches || !inView) return;
+    var p = v.play();
+    if (p && p.catch) p.catch(function(){});
+  }
+  function stop(){ try{ v.pause(); }catch(e){} }
+
+  function posterOnly(){
+    stop();
+    var s = v.querySelector('source');
+    if (s) v.removeChild(s);
+    v.removeAttribute('src');
+    try{ v.load(); }catch(e){}
+  }
+
+  if (mReduce.matches) posterOnly();
+  else play();
+
+  if (mReduce.addEventListener) mReduce.addEventListener('change', function(){
+    if (mReduce.matches) posterOnly(); else play();
+  });
+
+  if ('IntersectionObserver' in window && hero){
+    new IntersectionObserver(function(entries){
+      inView = entries[0].isIntersecting;
+      if (inView) play(); else stop();
+    }, {threshold: 0.02}).observe(hero);
+  }
+
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) stop(); else play();
+  });
 })();
 </script>
 </body>
