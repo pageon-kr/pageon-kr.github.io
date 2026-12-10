@@ -143,7 +143,19 @@ h1,h2,h3{color:var(--cream);font-weight:900;letter-spacing:-0.01em;line-height:1
 
 /* ══ 05 · 히어로 ═════════════════════════════════════════════ */
 .hero{position:relative;isolation:isolate;overflow:hidden;padding:38px 0 0;border-bottom:1px solid var(--line);touch-action:pan-y;-webkit-tap-highlight-color:transparent;background:#0b0a08}
-.hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;z-index:0;pointer-events:none;user-select:none;background:#0b0a08;opacity:.95}
+.hero__poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;z-index:0;pointer-events:none;user-select:none;-webkit-user-select:none;background:#0b0a08}
+.hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;z-index:0;pointer-events:none;user-select:none;background:#0b0a08}
+/* iOS 저전력 모드에서는 자동재생이 막히고 영상 위에 기본 재생 버튼(▶)이 뜬다. 그 컨트롤을 전부 숨긴다. */
+.hero__video::-webkit-media-controls,
+.hero__video::-webkit-media-controls-enclosure,
+.hero__video::-webkit-media-controls-panel,
+.hero__video::-webkit-media-controls-start-playback-button,
+.hero__video::-webkit-media-controls-play-button,
+.hero__video::-webkit-media-controls-overlay-play-button,
+.hero__video::-webkit-media-controls-overlay-enclosure{-webkit-appearance:none!important;appearance:none!important;display:none!important;opacity:0!important;width:0!important;height:0!important;pointer-events:none!important}
+.hero__video::-webkit-media-text-track-container{display:none!important}
+/* 재생이 실제로 막힌 기기에서는 영상을 내리고 포스터 한 장만 남긴다 */
+.hero.is-video-off .hero__video{display:none!important}
 .hero__glow{
   position:absolute;left:46%;top:-340px;width:1560px;height:1040px;transform:translateX(-50%);z-index:0;
   pointer-events:none;
@@ -395,6 +407,11 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
 .notes li{position:relative;padding-left:18px;font-size:12.5px;line-height:1.7;color:var(--dim)}
 .notes li::before{content:"//";position:absolute;left:0;top:0;font-family:var(--mono);font-size:9px;color:var(--ember);letter-spacing:0}
 .notes li b{color:var(--cream2);font-weight:600}
+.maint{margin-top:30px;border:1px solid var(--line2);background:linear-gradient(90deg,rgba(255,91,31,.07),rgba(255,91,31,.015));padding:20px 22px;display:flex;flex-wrap:wrap;gap:12px 34px;align-items:baseline}
+.maint__k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ember);white-space:nowrap}
+.maint__v{display:flex;flex-wrap:wrap;gap:8px 30px;align-items:baseline}
+.maint__v span{font-size:12.5px;color:var(--dim);white-space:nowrap}
+.maint__v b{color:var(--cream);font-weight:700}
 
 /* ══ 11 · 포함 / 불포함 ══════════════════════════════════════ */
 .inc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:start}
@@ -604,6 +621,8 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
   .pk-grid{grid-template-columns:1fr;gap:14px}
   .pk{padding:24px 22px}
   .notes{grid-template-columns:1fr}
+  .maint{flex-direction:column;gap:10px;padding:16px 18px}
+  .maint__v{gap:6px 18px}
   .hrow{grid-template-columns:1fr;gap:10px;padding:24px 0}
   .apply__grid{grid-template-columns:1fr;gap:38px}
   .work{grid-template-columns:1fr;gap:26px;padding:44px 0}
@@ -664,7 +683,7 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
 }
 
 @media (max-width:900px){
-  .hero__video{height:clamp(280px,62vw,470px);object-position:50% 50%;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 66%,rgba(0,0,0,.42) 87%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 66%,rgba(0,0,0,.42) 87%,transparent 100%)}
+  .hero__video,.hero__poster{height:clamp(280px,62vw,470px);object-position:50% 50%;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 66%,rgba(0,0,0,.42) 87%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 66%,rgba(0,0,0,.42) 87%,transparent 100%)}
   .hero__veil{background:linear-gradient(180deg,rgba(11,10,8,.84) 0%,rgba(11,10,8,.6) 26%,rgba(11,10,8,.72) 52%,rgba(11,10,8,.9) 74%,rgba(11,10,8,.96) 100%)}
 }
 
@@ -732,7 +751,8 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
 
 <main id="main">
 <section class="hero" id="top">
-  <video class="hero__video" id="herovideo" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+  <img class="hero__poster" src="assets/hero-poster.jpg" alt="" aria-hidden="true" decoding="async">
+  <video class="hero__video" id="herovideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero-poster.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture>
     <source src="assets/hero-bg.mp4" type="video/mp4">
   </video>
   <div class="hero__glow" aria-hidden="true"></div>
@@ -830,7 +850,7 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
       <li class="row">
         <span class="row__n">01</span>
         <div class="row__h"><h3>금액</h3><p>견적 30만 원, 청구서 60만 원</p></div>
-        <div class="row__b"><p>계약 뒤에 “이건 별도”가 붙습니다. 페이지 추가, 다국어, 관리자 페이지. 그때는 이미 늦었습니다.</p></div>
+        <div class="row__b"><p>계약 뒤에 “이건 별도”가 붙습니다. 다국어, 게시판, 예약 시스템. 그때는 이미 늦었습니다.</p></div>
       </li>
       <li class="row">
         <span class="row__n">02</span>
@@ -897,7 +917,7 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
 
     <div class="g3">
       <div class="gmini"><span class="gmini__k">A</span><div><h4>오픈 전 수정 무제한</h4><p>횟수 제한 없이 고칩니다</p></div></div>
-      <div class="gmini"><span class="gmini__k">B</span><div><h4>오픈 후 12개월 월 2회 무료</h4><p>1회 = 교체 10건 또는 작업 1시간</p></div></div>
+      <div class="gmini"><span class="gmini__k">B</span><div><h4>관리비 월 10,000원</h4><p>매달 수정 1회 포함, 추가 1회 10,000원</p></div></div>
       <div class="gmini"><span class="gmini__k">C</span><div><h4>제작 오류는 기간 없이 무상 수리</h4><p>깨진 링크, 폼 오류, 모바일 메뉴</p></div></div>
     </div>
   </div>
@@ -949,12 +969,12 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
           <tr><th scope="row">소스코드 (원본+배포본)</th><td class="yes">포함</td><td class="yes">포함</td><td class="yes">포함</td></tr>
           <tr><th scope="row">도메인과 호스팅 사장님 명의</th><td class="yes">포함</td><td class="yes">포함</td><td class="yes">포함</td></tr>
           <tr><th scope="row">SSL(https)</th><td class="yes">포함</td><td class="yes">포함</td><td class="yes">포함</td></tr>
-          <tr><th scope="row">수정</th><td class="yes">오픈 전 무제한<br>오픈 후 12개월 월 2회</td><td class="yes">오픈 전 무제한<br>오픈 후 12개월 월 2회</td><td class="yes">오픈 전 무제한<br>오픈 후 12개월 월 2회</td></tr>
+          <tr><th scope="row">수정</th><td class="yes">오픈 전 무제한<br>오픈 후 월 1회 무료<br>(관리비 월 10,000원)</td><td class="yes">오픈 전 무제한<br>오픈 후 월 1회 무료<br>(관리비 월 10,000원)</td><td class="yes">오픈 전 무제한<br>오픈 후 월 1회 무료<br>(관리비 월 10,000원)</td></tr>
           <tr><th scope="row">납기</th><td class="yes">72시간 초안<br>7일 오픈</td><td class="yes">72시간 초안<br>7일 오픈</td><td class="yes">72시간 초안<br>7일 오픈</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="steps__foot">랜딩의 관리자 페이지 X는 숨긴 조건이 아니라 표에 적힌 조건입니다. 랜딩 고객은 문의를 이메일로 받고, 글자와 사진 수정은 12개월 무료 수정(월 2회)으로 처리합니다. 페이지와 섹션, 수정 1회의 기준은 계약서 별첨 1의 용어 정의를 따릅니다.</p>
+    <p class="steps__foot">랜딩의 관리자 페이지 X는 숨긴 조건이 아니라 표에 적힌 조건입니다. 랜딩 고객은 문의를 이메일로 받고, 글자와 사진 수정은 매달 1회 무료 수정으로 처리합니다. 오픈 후 첫 1개월은 관리비 0원이고, 2개월째부터 월 10,000원입니다. 페이지와 섹션, 수정 1회의 기준은 계약서 별첨 1의 용어 정의를 따릅니다.</p>
   </div>
 </section>
 
@@ -1086,7 +1106,7 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
         <p class="step__note">관리 방법 30분 안내 포함</p>
       </li>
     </ol>
-    <p class="steps__foot">자료 4종은 로고 파일(없으면 글자 로고로 대체), 사용할 이미지, 회사와 서비스 소개 문구, 도메인, 호스팅 계정입니다. 이 네 가지가 모인 날부터 납기를 계산하고, 진행 상황은 매일 실제 주소로 보내드립니다.</p>
+    <p class="steps__foot">자료 4종은 로고 파일(로고는 제작하지 않습니다. 있으면 그대로 쓰고, 없으면 상호명을 글자로 배치합니다), 사용할 이미지, 회사와 서비스 소개 문구, 도메인, 호스팅 계정입니다. 이 네 가지가 모인 날부터 납기를 계산하고, 진행 상황은 매일 실제 주소로 보내드립니다.</p>
   </div>
 </section>
 
@@ -1124,7 +1144,7 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
         <dl>
           <div><dt>분량</dt><dd>페이지 <b>1개</b>, 섹션 <b>8개</b>까지</dd></div>
           <div><dt>이런 분</dt><dd>예약과 문의를 받는 원페이지</dd></div>
-          <div><dt>포함</dt><dd>문의 폼, 카톡과 전화 버튼<br>관리자 페이지 없음 (문의 메일 + 무료 수정으로 대체)</dd></div>
+          <div><dt>포함</dt><dd>문의 폼, 카톡과 전화 버튼<br>관리자 페이지 없음 (문의 메일 + 매달 1회 무료 수정)</dd></div>
         </dl>
         <div class="pk__cta"><a class="btn btn--hot btn--block" href="#apply">이 패키지로 시안 받기</a></div>
       </article>
@@ -1158,10 +1178,24 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
       </article>
     </div>
 
+    <div class="maint">
+      <p class="maint__k">// 관리 조건</p>
+      <div class="maint__v">
+        <span>제작·오픈 과정 수정 <b>무료</b></span>
+        <span>오픈 후 첫 1개월 <b>관리비 0원</b></span>
+        <span>2개월째부터 <b>월 10,000원</b></span>
+        <span>매달 수정 <b>1회 무료</b></span>
+        <span>추가 수정 <b>1회 10,000원</b></span>
+        <span>해지 <b>언제든</b></span>
+      </div>
+    </div>
+
     <ul class="notes">
       <li><b>부가세 포함 총액</b>입니다. 세금계산서를 발행해도 총액에서 나누어 적을 뿐, 더 받지 않습니다.</li>
       <li><b>도메인과 호스팅은 실비</b>입니다. 도메인 연 15,000~40,000원, 호스팅 월 1,350~6,300원. 사장님 명의로 직접 결제합니다.</li>
       <li><b>첫 10건이 끝나면 정가</b>로 돌아갑니다. 기간을 늘리거나 ‘마지막 기회’로 다시 열지 않습니다.</li>
+      <li><b>관리비는 의무가 아닙니다.</b> 오픈 후 첫 1개월은 받지 않고, 2개월째부터 월 10,000원(부가세 포함)으로 매달 수정 1회가 무료로 포함됩니다. 1회는 텍스트·이미지·링크 교체 10건 이내 또는 작업 1시간 이내입니다. 월 단위로 언제든 해지할 수 있고, 해지해도 사이트와 소유권·운영에는 영향이 없습니다.</li>
+      <li><b>제작 오류는 기간 없이 무상 수리</b>입니다. 깨진 링크, 폼 오류, 모바일 메뉴처럼 페이지온이 만든 부분의 결함은 관리비와 무관하게 고칩니다.</li>
       <li><b>크몽 결제 시</b> 구매자 부담 수수료 4.5%(부가세 포함)가 별도로 붙습니다. 예: 199,000원 → 207,955원 / 390,000원 → 407,550원 / 690,000원 → 721,050원. 이 금액은 페이지온 수익이 아니라 플랫폼 수수료이며, 결제 화면에 표시되는 금액이 최종 금액입니다. 직접 계약은 계약금 50%, 잔금 50%로 진행합니다.</li>
     </ul>
   </div>
@@ -1198,18 +1232,16 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
       <div>
         <div class="inc__hd"><h3>미포함</h3><p class="mono">필요하면 금액을 먼저 알립니다</p></div>
         <ul>
-          <li class="ex__row"><span class="k">추가 페이지<i>템플릿 재사용 / 신규 디자인</i></span><span class="v">60,000 / 90,000원</span></li>
           <li class="ex__row"><span class="k">추가 섹션<i>1개 기준</i></span><span class="v">20,000원</span></li>
           <li class="ex__row"><span class="k">다국어<i>언어 1개, 번역 원고 제공 기준</i></span><span class="v">150,000원</span></li>
           <li class="ex__row"><span class="k">게시판<i>공지형 / 갤러리형</i></span><span class="v">200,000 / 250,000원</span></li>
           <li class="ex__row"><span class="k">회원가입과 로그인</span><span class="v">400,000원</span></li>
           <li class="ex__row"><span class="k">예약 시스템</span><span class="v">500,000원부터</span></li>
           <li class="ex__row"><span class="k">결제 연동</span><span class="v">400,000원</span></li>
-          <li class="ex__row"><span class="k">로고 제작</span><span class="v">100,000원</span></li>
           <li class="ex__row"><span class="k">카피라이팅<i>1페이지 기준</i></span><span class="v">50,000원</span></li>
           <li class="ex__row"><span class="k">이미지 보정<i>10장 기준</i></span><span class="v">50,000원</span></li>
           <li class="ex__row"><span class="k">유료 SSL, 기업 메일, 기존 사이트 콘텐츠 이전, 오픈 후 디자인 전면 교체</span><span class="v">착수 전 안내</span></li>
-          <li class="ex__row"><span class="k">12개월 이후 유지보수<i>선택 / 긴급 수정 1건</i></span><span class="v">월 30,000원 / 30,000원</span></li>
+          <li class="ex__row"><span class="k">추가 수정<i>매달 무료 1회를 넘긴 건, 1회 기준</i></span><span class="v">10,000원</span></li>
         </ul>
         <p class="ex__foot">착수 전 서면 동의 없는 추가 작업은 청구하지 않습니다. 반대로 동의를 받은 건은 완료 후 7일 안에 청구합니다. 작업이 끝난 뒤에 금액을 통보하지 않습니다.</p>
       </div>
@@ -1363,7 +1395,7 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
       </details>
       <details>
         <summary><span class="q">Q2</span>정말 7일 안에 되나요?<span class="g" aria-hidden="true">+</span></summary>
-        <div class="a">자료 4종(로고, 이미지, 소개 문구, 도메인, 호스팅 계정)이 다 모인 날부터 72시간 안에 초안, 7일 안에 오픈입니다. 사장님 자료나 피드백이 늦어진 기간은 계산에서 뺍니다. 페이지온 사정으로 늦으면 계약 금액의 5%씩, 최대 20%를 환급합니다(계약서 제3조).</div>
+        <div class="a">자료 4종(로고 파일, 이미지, 소개 문구, 도메인, 호스팅 계정)이 다 모인 날부터 72시간 안에 초안, 7일 안에 오픈입니다. 로고는 제작하지 않으니 갖고 계신 파일을 주시면 되고, 없으면 상호명을 글자로 배치합니다. 사장님 자료나 피드백이 늦어진 기간은 계산에서 뺍니다. 페이지온 사정으로 늦으면 계약 금액의 5%씩, 최대 20%를 환급합니다(계약서 제3조).</div>
       </details>
       <details>
         <summary><span class="q">Q3</span>소스코드를 받을 수 있나요?<span class="g" aria-hidden="true">+</span></summary>
@@ -1379,7 +1411,11 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
       </details>
       <details>
         <summary><span class="q">Q6</span>수정은 몇 번까지 되나요?<span class="g" aria-hidden="true">+</span></summary>
-        <div class="a">오픈 전 수정은 무제한(횟수 제한 없음)이고 무료입니다. 오픈 후 12개월 동안은 월 2회 무료이고, 1회 당 텍스트, 이미지, 링크 교체 10건 이내 또는 작업 1시간 이내입니다. 확정된 디자인을 전면 교체하거나 페이지를 추가하는 경우는 별도 단가로 진행하며, 착수 전에 금액을 알려드립니다. 제작 오류(깨진 링크, 폼 오류, 모바일 메뉴)는 12개월이 지나도 무상으로 고칩니다.</div>
+        <div class="a">오픈 전 수정은 무제한(횟수 제한 없음)이고 무료입니다. 오픈 후에는 매달 1회가 무료이고, 1회는 텍스트·이미지·링크 교체 10건 이내 또는 작업 1시간 이내입니다. 무료 1회를 넘긴 추가 수정은 1회 10,000원이며, 착수 전에 금액을 알려드립니다. 제작 오류(깨진 링크, 폼 오류, 모바일 메뉴)는 기간과 횟수에 상관없이 무상으로 고칩니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q7</span>관리비는 언제부터, 얼마인가요?<span class="g" aria-hidden="true">+</span></summary>
+        <div class="a">오픈 후 첫 1개월은 받지 않습니다. 2개월째부터 월 10,000원(부가세 포함)이고, 그 금액에 매달 수정 1회가 들어 있습니다. 월 단위로 언제든 해지할 수 있고 위약금은 없습니다. 해지해도 사이트·도메인·소스·소유권은 그대로 사장님 것이고, 제작 오류 수리는 계속 무상입니다.</div>
       </details>
     </div>
     <div class="faq__foot">
@@ -2221,42 +2257,69 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
 </script>
 
 <script>
-/* ── 히어로 배경 영상 ─────────────────────────────────────────
-   음소거 자동재생 + 루프. prefers-reduced-motion이면 영상을 내리고
-   포스터 한 장만 남긴다(영상 자체를 로드하지 않는다).
-   히어로가 화면 밖으로 나가면 멈춰 배터리와 데이터를 아긴다. */
+/* ── 히어로 배경 영상 ─────────────────────────────────────
+   하나. 음소거 자동재생 + 루프. 히어로가 화면 밖으로 나가면 멈춘다.
+   둘. iOS 저전력 모드처럼 자동재생이 막히면 play()가 거부된다. 그때는
+       영상 레이어를 display:none으로 내려 iOS 기본 재생 버튼(▶)이 뜰
+       자리 자체를 없애고, 뒤에 깔린 포스터 이미지만 남긴다.
+   셋. prefers-reduced-motion이면 영상 소스를 내리고 포스터만 쓴다. */
 (function(){
   "use strict";
   var v = document.getElementById('herovideo');
   if (!v) return;
-  var mReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var hero = document.querySelector('.hero');
+  var mReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var inView = true;
+  var timer = null;
+  var srcEl = v.querySelector('source');
+  var srcHTML = srcEl ? srcEl.outerHTML : '';
 
   v.muted = true;
   v.setAttribute('muted', '');
   v.playsInline = true;
+  v.setAttribute('playsinline', '');
+  v.setAttribute('webkit-playsinline', '');
 
-  function play(){
-    if (mReduce.matches || !inView) return;
-    var p = v.play();
-    if (p && p.catch) p.catch(function(){});
+  function videoOn(){ if (hero) hero.classList.remove('is-video-off'); }
+  function videoOff(){
+    if (hero) hero.classList.add('is-video-off');
+    try{ v.pause(); }catch(e){}
   }
   function stop(){ try{ v.pause(); }catch(e){} }
 
+  function loadSource(){
+    if (!srcHTML || v.querySelector('source')) return;
+    v.insertAdjacentHTML('beforeend', srcHTML);
+    try{ v.load(); }catch(e){}
+  }
+
+  function play(){
+    if (mReduce.matches || !inView) return;
+    loadSource();
+    var p;
+    try{ p = v.play(); }catch(e){ videoOff(); return; }
+    if (p && p.catch) p.catch(function(){ videoOff(); });
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      if (!mReduce.matches && v.paused) videoOff();
+    }, 1500);
+  }
+
   function posterOnly(){
     stop();
-    var s = v.querySelector('source');
-    if (s) v.removeChild(s);
+    videoOff();
+    if (srcEl && srcEl.parentNode) srcEl.parentNode.removeChild(srcEl);
     v.removeAttribute('src');
     try{ v.load(); }catch(e){}
   }
 
-  if (mReduce.matches) posterOnly();
-  else play();
+  v.addEventListener('playing', function(){ videoOn(); });
+  v.addEventListener('error', function(){ videoOff(); });
+
+  if (mReduce.matches) posterOnly(); else play();
 
   if (mReduce.addEventListener) mReduce.addEventListener('change', function(){
-    if (mReduce.matches) posterOnly(); else play();
+    if (mReduce.matches) posterOnly(); else { videoOn(); play(); }
   });
 
   if ('IntersectionObserver' in window && hero){
