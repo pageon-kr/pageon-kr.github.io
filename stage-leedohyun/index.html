@@ -402,7 +402,7 @@ html.js .rv.on{opacity:1;transform:none}
 @media (max-width:620px){
   :root{--hd:58px;--pad:16px}
   body{font-size:15px}
-  .hero__in{padding-top:40px;padding-bottom:14px;min-height:calc(100svh - var(--hd) + 20px);justify-content:flex-start}
+  .hero__in{padding-top:40px;padding-bottom:14px;min-height:calc(100svh - var(--hd) - 66px);justify-content:flex-start}
   .hero h1{font-size:clamp(28px,8vw,34px);line-height:1.1}
   .hero__lede{font-size:14.5px;margin-top:14px;line-height:1.7}
   .hero__acts{margin-top:18px}
@@ -417,12 +417,15 @@ html.js .rv.on{opacity:1;transform:none}
   .hud__ctl button{min-height:32px}
   .hud__hint{display:none}
   .hstat{grid-template-columns:1fr;padding:11px 0 12px}
-  .hero__bar .wrap{grid-template-columns:1fr 1fr}
-  .hstat{border-right:1px solid var(--line)}
-  .hstat:nth-child(2n){border-right:0}
-  .hstat:not(:first-child){padding-left:12px}
-  .hstat:nth-child(odd){padding-left:0}
-  .hstat:nth-child(n+3){border-top:1px solid var(--line)}
+  .hero__bar .wrap{grid-template-columns:repeat(4,1fr)}
+  .hstat{padding:10px 6px 11px;border-right:1px solid var(--line);border-top:0}
+  .hstat:nth-child(odd),.hstat:not(:first-child){padding-left:6px}
+  .hstat:nth-child(2n){border-right:1px solid var(--line)}
+  .hstat:last-child{border-right:0}
+  .hstat:nth-child(n+3){border-top:0}
+  .hstat b{font-size:11.5px;letter-spacing:0}
+  .hstat b em{font-size:11.5px;margin-right:2px}
+  .hstat span{font-size:7.5px;letter-spacing:.06em;white-space:nowrap}
   .asm{height:300vh}
   .asm__top{flex-direction:column;gap:12px;padding-top:calc(var(--hd) + 10px)}
   .asm__lead{padding-top:0}
@@ -1177,8 +1180,8 @@ html.js .rv.on{opacity:1;transform:none}
       var ox = wide ? W * 0.33 : 0;
       var spanL = ox + W * (wide ? 0.05 : 0.05);
       var spanR = W - W * 0.03;
-      var floorY = H * (wide ? 0.885 : 0.70);
-      var rigY = lerp(H * (wide ? 0.70 : 0.80), H * (wide ? 0.245 : 0.42), S.trim);
+      var floorY = H * (wide ? 0.885 : 0.64);
+      var rigY = lerp(H * (wide ? 0.70 : 0.72), H * (wide ? 0.245 : 0.36), S.trim);
       var vib = Math.sin(t * 0.021) * S.vib * 3.4;
       var th = clamp(W * 0.038, 16, 44);
       var sway = Math.sin(t * 0.00042) * 1.6;
