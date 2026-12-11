@@ -14,27 +14,34 @@
   var gy = parseInt(q.get('y') || '0', 10);
   var mount = document.getElementById('mount');
   if (!list.length) list = [''];
+  var frames = [];
   list.forEach(function(item){
     var parts = item.split(':');
-    var s = parts[0];
-    var y = parts.length > 1 ? parseInt(parts[1], 10) : gy;
     var f = document.createElement('iframe');
     f.setAttribute('aria-hidden', 'true');
     f.tabIndex = -1;
     f.style.width = w + 'px';
     f.style.height = h + 'px';
-    f.title = s || 'top';
-    f.onload = function(){
-      try {
-        var d = f.contentDocument;
-        if (s) {
-          var el = d.getElementById(s);
-          if (el) el.scrollIntoView();
-        }
-        if (y) f.contentWindow.scrollBy(0, y);
-      } catch (e) {}
-    };
+    f.title = parts[0] || 'top';
+    f.dataset.s = parts[0];
+    f.dataset.y = String(parts.length > 1 ? parseInt(parts[1], 10) : gy);
     f.src = 'index.html';
     mount.appendChild(f);
+    frames.push(f);
+  });
+  function place(f){
+    try {
+      var d = f.contentDocument, cw = f.contentWindow;
+      var s = f.dataset.s, y = parseInt(f.dataset.y, 10) || 0;
+      var el = s ? d.getElementById(s) : null;
+      var top = 0, n = el;
+      while (n) { top += n.offsetTop; n = n.offsetParent; }
+      cw.scrollTo(0, Math.max(0, top + y));
+    } catch (e) {}
+  }
+  function placeAll(){ frames.forEach(place); }
+  window.addEventListener('load', function(){
+    setTimeout(placeAll, 500);
+    setTimeout(placeAll, 1400);
   });
 </script>
