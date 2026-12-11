@@ -32,7 +32,7 @@
   "alternateName": "PageOn",
   "description": "결제 전 무료 시안으로 먼저 보여주는 홈페이지 제작. 범위와 가격, 납기, 소유를 계약서에 숫자로 고정합니다.",
   "url": "https://pageon-kr.github.io/",
-  "areaServed": ["파주시", "고양시 일산", "경기도"],
+  "areaServed": "대한민국",
   "priceRange": "₩199,000 - ₩990,000",
   "makesOffer": [
     {"@type": "Offer", "name": "랜딩 1페이지", "price": "199000", "priceCurrency": "KRW"},
@@ -337,12 +337,32 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
 .pricecell .w::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:1.5px;background:var(--ember);transform:translateY(-50%);pointer-events:none}
 
 .cmp{min-width:680px}
-.cmp thead th:nth-child(4),.cmp td:nth-child(4){background:rgba(255,91,31,.055);border-left:1px solid rgba(255,91,31,.22)}
+.cmp td{padding-top:17px;padding-bottom:17px}
+.cmp thead th:nth-child(4){background:rgba(255,91,31,.1);border-left:1px solid rgba(255,91,31,.3);color:var(--cream)}
 .cmp thead th:nth-child(4) span{color:var(--ember2)}
-.cmp td:nth-child(4){color:var(--cream2);font-weight:600}
+.cmp td:nth-child(4){background:rgba(255,91,31,.06);border-left:1px solid rgba(255,91,31,.3);color:var(--cream);font-weight:600}
 .cmp td:first-child{color:var(--cream);font-weight:600}
-.mark{font-family:var(--mono);font-size:11px;letter-spacing:.02em;margin-right:6px;color:var(--dim)}
-.mark.o{color:var(--ember)}
+.cmp tbody tr:hover td{background-color:rgba(255,255,255,.022)}
+.cmp tbody tr:hover td:nth-child(4){background-color:rgba(255,91,31,.1)}
+.mark{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 3px;margin-right:7px;font-family:var(--mono);font-size:10.5px;line-height:1;vertical-align:-3px;color:var(--dim);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.02)}
+.mark.o{color:#170b03;background:var(--ember);border-color:var(--ember);font-weight:700;box-shadow:0 0 18px -6px rgba(255,91,31,.9)}
+.mark.t{color:var(--ember3);border-color:rgba(255,91,31,.42);background:rgba(255,91,31,.09)}
+.mark.n{color:var(--dim);border-color:rgba(255,255,255,.09)}
+.cmp__legend{display:flex;flex-wrap:wrap;gap:7px 20px;margin-top:14px;font-size:11.5px;color:var(--dim)}
+@media (max-width:720px){
+  .cmp{min-width:0;display:block;border-top:1px solid var(--line2)}
+  .cmp thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .cmp tbody{display:block}
+  .cmp tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:15px 0 15px;border-bottom:1px solid var(--line)}
+  .cmp tbody tr:hover td{background-color:transparent}
+  .cmp td{display:block;min-width:0;padding:0 8px 0 0;border:0;background:transparent;font-size:11.5px;line-height:1.5;color:var(--body)}
+  .cmp td:first-child{grid-column:1/-1;padding:0 0 11px;font-size:13.5px;font-weight:700;line-height:1.5;color:var(--cream)}
+  .cmp td[data-p]::before{content:attr(data-p);display:block;margin-bottom:6px;font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+  .cmp td:nth-child(4){padding-left:9px;border-left:1px solid rgba(255,91,31,.28)}
+  .cmp tbody tr:hover td:nth-child(4){background-color:rgba(255,91,31,.06)}
+  .cmp tbody tr:hover td:nth-child(4){background-color:rgba(255,91,31,.06)}
+  .mark{min-width:17px;height:17px;margin-right:5px;font-size:9.5px}
+}
 
 /* ══ 08 · 작업물 ═════════════════════════════════════════════ */
 .work{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:0 56px;align-items:center;padding:64px 0;border-bottom:1px solid var(--line)}
@@ -754,8 +774,12 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
 .est__k{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,214,190,.62)}
 .est__h{margin-top:11px;font-size:clamp(19px,2.5vw,29px);font-weight:900;line-height:1.3;letter-spacing:-0.012em;color:#fff6ee;text-shadow:0 2px 22px rgba(0,0,0,.55)}
 .est__h em{font-style:normal;color:var(--ember3);text-shadow:0 0 26px rgba(255,91,31,.5)}
-.est__p{margin-top:11px;font-size:11.5px;line-height:1.65;color:rgba(245,239,233,.72);letter-spacing:-0.01em}
-.est__price{margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:rgba(245,239,233,.5)}
+.est__progs{display:flex;flex-wrap:wrap;gap:4px;margin-top:11px}
+.est__progs button{height:24px;padding:0 9px;border:1px solid rgba(255,255,255,.22);font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:rgba(245,239,233,.62);transition:color .2s,border-color .2s,background .2s}
+.est__progs button:hover{color:#fff;border-color:rgba(255,255,255,.45)}
+.est__progs button[aria-selected="true"]{color:#170b03;background:var(--ember3);border-color:var(--ember3);font-weight:700}
+.est__p{margin-top:9px;font-size:11.5px;line-height:1.6;color:rgba(245,239,233,.72);letter-spacing:-0.01em}
+.est__price{margin-top:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:rgba(245,239,233,.5)}
 .est__price s{position:relative;text-decoration:none;color:#ab9f91;margin-right:7px}
 .est__price s::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:1.4px;background:var(--ember);transform:translateY(-50%)}
 .est__price b{font-family:var(--sans);font-size:14px;font-weight:800;color:var(--ember3);letter-spacing:-0.01em}
@@ -785,6 +809,10 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
 .d2__stats{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px}
 .d2__stats b{display:block;font-family:var(--mono);font-size:clamp(15px,1.9vw,21px);font-weight:700;line-height:1.1;color:#fff;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
 .d2__stats span{display:block;margin-top:3px;font-size:8px;letter-spacing:.02em;color:rgba(245,239,233,.5)}
+.d2__cta{margin-top:13px;height:28px;padding:0 12px;border:1px solid rgba(255,91,31,.62);font-size:9.5px;font-weight:700;letter-spacing:-0.01em;color:var(--ember3);background:rgba(255,91,31,.1);transition:background .2s,color .2s,border-color .2s}
+.d2__cta:hover{background:var(--ember);border-color:var(--ember);color:#170b03}
+.d2__cta.is-done{background:var(--ember3);border-color:var(--ember3);color:#170b03}
+.d2__done{max-width:26ch;margin-top:8px;font-size:8.5px;line-height:1.55;color:rgba(245,239,233,.62);letter-spacing:-0.01em}
 .d2__panel{min-width:0;background:rgba(9,8,7,.66);border:1px solid rgba(255,255,255,.15);padding:9px 10px 10px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .d2__tabs{display:flex;gap:4px;padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,.12)}
 .d2__tabs button{font-family:var(--mono);font-size:8px;letter-spacing:.04em;color:rgba(245,239,233,.52);padding:3px 6px;border:1px solid transparent;transition:color .2s,border-color .2s,background .2s;white-space:nowrap}
@@ -794,6 +822,7 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
 .d2__sched li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:7px;align-items:baseline;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:9.5px;line-height:1.4;color:rgba(245,239,233,.8);letter-spacing:-0.01em}
 .d2__sched li:last-child{border-bottom:0}
 .d2__sched b{font-family:var(--mono);font-size:9px;font-weight:400;color:#fff;letter-spacing:.02em}
+.d2__sched span em{font-style:normal;color:rgba(245,239,233,.46)}
 .d2__sched i{font-family:var(--mono);font-size:8px;font-style:normal;color:rgba(245,239,233,.42);white-space:nowrap}
 .d2__sched li.is-full i{color:var(--ember2)}
 .d2__sched li.is-full span{color:rgba(245,239,233,.45)}
@@ -801,22 +830,27 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
 /* 03 인테리어 */
 .demo__view--int{--x:50%;cursor:ew-resize;touch-action:pan-y}
 .d3__before{position:absolute;inset:0;z-index:2;clip-path:inset(0 calc(100% - var(--x)) 0 0);will-change:clip-path}
-.d3__before .demo__img{filter:grayscale(1) contrast(1.08) brightness(.88)}
-.d3__grid{position:absolute;inset:0;mix-blend-mode:screen;opacity:.42;
-  background-image:linear-gradient(rgba(255,255,255,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.11) 1px,transparent 1px);
-  background-size:32px 32px}
-.d3__note{position:absolute;left:10px;top:9px;font-family:var(--mono);font-size:7.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72)}
-.d3__ui{position:absolute;z-index:3;right:15px;top:13px;max-width:48%;text-align:right;pointer-events:none}
+.d3__before .demo__img{filter:saturate(.9) contrast(1.04)}
+.d3__ui{position:absolute;z-index:3;left:auto;right:14px;top:auto;bottom:11px;max-width:56%;text-align:right;pointer-events:none}
 .d3__k{font-family:var(--mono);font-size:7.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,236,222,.72)}
 .d3__h{margin-top:7px;font-size:clamp(15px,2vw,23px);font-weight:900;line-height:1.3;letter-spacing:-0.012em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.75)}
-.d3__lab{position:absolute;bottom:9px;z-index:4;font-family:var(--mono);font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;padding:3px 7px;line-height:1.5;pointer-events:none}
-.d3__lab--l{left:10px;color:#efe9df;background:rgba(9,8,7,.62);border:1px solid rgba(255,255,255,.2)}
+.d3__lab{position:absolute;top:9px;bottom:auto;z-index:4;font-family:var(--mono);font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 7px;line-height:1.5;pointer-events:none}
+.d3__lab--l{left:10px;color:#efe9df;background:rgba(9,8,7,.78);border:1px solid rgba(255,255,255,.3)}
 .d3__lab--r{right:10px;color:#170b03;background:var(--ember);border:1px solid var(--ember)}
 .d3__handle{position:absolute;top:0;bottom:0;left:calc(var(--x) - 1px);z-index:5;width:2px;background:rgba(255,255,255,.92);touch-action:none;cursor:ew-resize;box-shadow:0 0 18px rgba(0,0,0,.6)}
 .d3__handle::before{content:"";position:absolute;left:50%;top:50%;width:32px;height:32px;transform:translate(-50%,-50%);background:rgba(9,8,7,.72);border:1px solid rgba(255,255,255,.8)}
 .d3__handle::after{content:"↔";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;line-height:1;color:#fff}
 .d3__handle:focus-visible{outline:2px solid var(--ember3);outline-offset:4px}
-.d3__stripk{margin-top:9px;font-family:var(--mono);font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.d3__ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:7px 14px;margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
+.d3__tabs{display:flex;flex-wrap:wrap;gap:4px}
+.d3__tabs button{height:24px;padding:0 9px;border:1px solid var(--line2);font-family:var(--mono);font-size:8.5px;letter-spacing:.02em;color:var(--dim);white-space:nowrap;transition:color .2s,border-color .2s,background .2s}
+.d3__tabs button:hover{color:var(--cream)}
+.d3__tabs button[aria-selected="true"]{color:var(--ember3);border-color:rgba(255,91,31,.5);background:rgba(255,91,31,.1)}
+.d3__read{display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px;margin-left:auto;min-width:0}
+.d3__pal{display:flex;flex:none;border:1px solid var(--line2)}
+.d3__pal i{display:block;width:9px;height:15px;background:var(--c)}
+.d3__spec{font-family:var(--mono);font-size:8.5px;letter-spacing:.02em;color:var(--muted);white-space:nowrap}
+.d3__stripk{margin-top:11px;font-family:var(--mono);font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .d3__strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
 .d3__th{position:relative;margin:0;overflow:hidden;border:1px solid var(--line);background:#0b0a08;aspect-ratio:4/3;--z:1.3;--o:50% 50%}
 .d3__th:nth-child(1){--z:1.95;--o:0% 80%}
@@ -852,6 +886,10 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
   .est__k{font-size:7.5px}
   .est__price{margin-top:9px}
   .est__btn{height:34px;margin-top:11px}
+  .est__progs{margin-top:8px;gap:3px}
+  .est__progs button{height:22px;padding:0 7px;font-size:8px;letter-spacing:.06em}
+  .d2__cta{margin-top:9px;height:26px;font-size:9px}
+  .d2__done{font-size:8px;margin-top:6px}
   .d2{padding:13px;gap:0 12px;grid-template-columns:1fr;align-content:end;gap:10px}
   .d2__h{font-size:18px}
   .d2__stats{margin-top:9px;gap:4px 13px}
@@ -860,11 +898,15 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
   .d2__sched li{font-size:9px;padding:4px 0}
   .d2__sched li:nth-child(3){display:none}
   .demo__view--est:has(.est__slots:not([hidden])) .est__p{display:none}
-  .d3__ui{right:10px;top:10px;max-width:52%}
+  .d3__ui{right:10px;top:auto;bottom:9px;max-width:60%}
   .d3__h{font-size:15px;margin-top:5px}
   .d3__k{font-size:7px}
-  .d3__note{font-size:7px;left:8px;top:8px}
-  .d3__lab{font-size:7px;bottom:7px}
+  .d3__lab{font-size:7px;top:7px}
+  .d3__ctrl{gap:6px 10px;margin-top:8px;padding-top:8px}
+  .d3__tabs button{height:22px;padding:0 7px;font-size:8px}
+  .d3__read{margin-left:0}
+  .d3__spec{font-size:8px;white-space:normal;line-height:1.5}
+  .d3__pal i{width:8px;height:13px}
   .d3__strip{gap:4px}
   .d3__th span{font-size:6.5px;padding:10px 4px 4px}
   .d3__handle::before{width:28px;height:28px}
@@ -957,7 +999,7 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
   <div class="hero__veil" aria-hidden="true"></div>
   <div class="wrap hero__in">
     <div class="hero__meta">
-      <p class="eyebrow"><span class="n">// 00</span><span class="t">홈페이지 제작, 파주와 일산</span></p>
+      <p class="eyebrow"><span class="n">// 00</span><span class="t">홈페이지 제작, 전국 비대면</span></p>
       <p class="hero__meta-r"><span>PAGEON</span><span>홈페이지 제작</span><span>EST. 2026</span></p>
     </div>
 
@@ -1193,14 +1235,15 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
           </tr>
         </thead>
         <tbody>
-          <tr><td>가격, 시술, 메뉴를 끝까지 보여줄 수 있나</td><td><span class="mark">△</span>항목 제한</td><td><span class="mark">△</span>게시물 단위</td><td><span class="mark o">O</span>원하는 만큼</td></tr>
-          <tr><td>상담과 예약으로 바로 이어지나</td><td><span class="mark">△</span>전화, 톡톡</td><td><span class="mark">—</span>DM</td><td><span class="mark o">O</span>폼과 버튼</td></tr>
-          <tr><td>플랫폼 정책이 바뀌어도 남나</td><td><span class="mark">—</span>노출 규칙 종속</td><td><span class="mark">—</span>계정 정지 위험</td><td><span class="mark o">O</span>사장님 명의</td></tr>
-          <tr><td>누가 얼마나 봤는지 알 수 있나</td><td><span class="mark">△</span>제한적</td><td><span class="mark">△</span>도달 위주</td><td><span class="mark o">O</span>GA4로 직접</td></tr>
-          <tr><td>광고를 끊어도 계속 쓰나</td><td><span class="mark">—</span>광고비 종속</td><td><span class="mark">—</span>노출 변화</td><td><span class="mark o">O</span>유지비 월 4천 원대</td></tr>
+          <tr><td>가격, 시술, 메뉴를 끝까지 보여줄 수 있나</td><td data-p="네이버 플레이스"><span class="mark t">△</span>항목 제한</td><td data-p="인스타그램"><span class="mark t">△</span>게시물 단위</td><td data-p="내 홈페이지"><span class="mark o">O</span>원하는 만큼</td></tr>
+          <tr><td>상담과 예약으로 바로 이어지나</td><td data-p="네이버 플레이스"><span class="mark t">△</span>전화, 톡톡</td><td data-p="인스타그램"><span class="mark n">—</span>DM</td><td data-p="내 홈페이지"><span class="mark o">O</span>폼과 버튼</td></tr>
+          <tr><td>플랫폼 정책이 바뀌어도 남나</td><td data-p="네이버 플레이스"><span class="mark n">—</span>노출 규칙 종속</td><td data-p="인스타그램"><span class="mark n">—</span>계정 정지 위험</td><td data-p="내 홈페이지"><span class="mark o">O</span>사장님 명의</td></tr>
+          <tr><td>누가 얼마나 봤는지 알 수 있나</td><td data-p="네이버 플레이스"><span class="mark t">△</span>제한적</td><td data-p="인스타그램"><span class="mark t">△</span>도달 위주</td><td data-p="내 홈페이지"><span class="mark o">O</span>GA4로 직접</td></tr>
+          <tr><td>광고를 끊어도 계속 쓰나</td><td data-p="네이버 플레이스"><span class="mark n">—</span>광고비 종속</td><td data-p="인스타그램"><span class="mark n">—</span>노출 변화</td><td data-p="내 홈페이지"><span class="mark o">O</span>유지비 월 4천 원대</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="cmp__legend"><span><b class="mark o">O</b>그대로 됩니다</span><span><b class="mark t">△</b>되는 데 제한이 있습니다</span><span><b class="mark n">—</b>안 됩니다</span></p>
 
     <p class="steps__foot">셋 중 하나를 고르는 문제가 아닙니다. 플레이스는 ‘찾는 사람’을 데려오고, 인스타는 ‘아는 사람’을 유지합니다. 홈페이지는 그 사람이 가격과 후기를 보고 상담을 결정하는 곳입니다.<br>그래서 페이지온은 검색 상위 노출을 보장하지 않는다고 먼저 말씀드립니다. 네이버와 구글 등록과 기본 세팅까지가 제가 할 수 있는 일입니다.</p>
     <div class="acts"><a class="btn btn--ghost" href="#apply">내 가게로 먼저 보기</a></div>
@@ -1226,11 +1269,12 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
         <div class="lab__copy">
           <p class="lab__tag"><span class="lab__no">01</span><span>Esthetic / Beauty</span><span class="lab__concept">컨셉 화면</span></p>
           <h3 class="lab__h">차분한 빛,<br>한 번에 끝나는 예약</h3>
-          <p class="lab__b">어두운 웜톤에 빛 한 겹을 얹으면 사진이 ‘관리받는 시간’으로 읽힙니다. 손이 닿는 곳으로 빛이 따라오고, 가격과 예약 버튼은 첫 화면 안에서 끝냅니다.</p>
+          <p class="lab__b">어두운 웜톤에 빛 한 겹을 얹으면 사진이 ‘관리받는 시간’으로 읽힙니다. 시술을 누르면 시간과 특가가 같이 바뀌고, 가격과 예약 버튼은 첫 화면 안에서 끝납니다.</p>
           <dl class="lab__fx">
             <div><dt>커서 글로우</dt><dd>마우스가 지나간 자리로 빛이 따라옵니다</dd></div>
             <div><dt>부드러운 리빌</dt><dd>화면에 들어오면 한 줄씩 천천히 올라옵니다</dd></div>
-            <div><dt>원클릭 예약</dt><dd>남은 시간을 누르면 바로 접수됩니다</dd></div>
+            <div><dt>시술 프로그램</dt><dd>리프팅, 윤곽, 수분을 누르면 소요 시간과 특가가 바뀝니다</dd></div>
+            <div><dt>원클릭 예약</dt><dd>남은 시간을 누르면 그 시술로 바로 접수됩니다</dd></div>
           </dl>
           <p class="lab__fit"><b>어울리는 곳</b>피부관리실, 네일, 왁싱, 웨딩 스파</p>
           <a class="lab__cta" href="#apply">이 업종으로 무료 시안 받기 →</a>
@@ -1243,10 +1287,15 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
               <span class="demo__glow" aria-hidden="true"></span>
               <span class="demo__shade" aria-hidden="true"></span>
               <div class="est">
-                <p class="est__k">Skin clinic, 파주 운정</p>
+                <p class="est__k">Skin clinic, 피부관리</p>
                 <p class="est__h">피부가 쉬는<br><em>한 시간</em></p>
-                <p class="est__p">상담 20분, 관리 50분.<br>첫 방문은 30% 할인으로 시작합니다.</p>
-                <p class="est__price"><s>120,000원</s> <b>84,000원</b></p>
+                <div class="est__progs" role="tablist" aria-label="시술 프로그램">
+                  <button type="button" role="tab" aria-selected="true" data-est-prog="lifting">리프팅</button>
+                  <button type="button" role="tab" aria-selected="false" data-est-prog="contour">윤곽</button>
+                  <button type="button" role="tab" aria-selected="false" data-est-prog="hydro">수분</button>
+                </div>
+                <p class="est__p" data-est-desc>상담 20분, 관리 50분 / 총 70분<br>첫 방문은 30% 할인으로 시작합니다.</p>
+                <p class="est__price"><s data-est-was>120,000원</s> <b data-est-now>84,000원</b></p>
                 <button class="est__btn" type="button" data-est-open>예약하기</button>
                 <div class="est__slots" data-est-slots hidden>
                   <p class="est__slots-k">오늘 남은 시간 <span>3</span></p>
@@ -1268,11 +1317,13 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
         <div class="lab__copy">
           <p class="lab__tag"><span class="lab__no">02</span><span>Pilates / Fitness</span><span class="lab__concept">컨셉 화면</span></p>
           <h3 class="lab__h">움직임은 숫자로,<br>신청은 한 번에</h3>
-          <p class="lab__b">스포트라이트가 지나가면 어두운 사진에서 몸의 선만 남습니다. 경력과 수업 수는 숫자로 세어 올라가고, 시간표는 눌러서 요일별로 봅니다.</p>
+          <p class="lab__b">스포트라이트가 지나가면 어두운 사진에서 몸의 선만 남습니다. 경력과 수업 수는 숫자로 세어 올라가고, 시간표는 누른 요일로 바뀌면서 강사와 남은 자리를 같이 보여줍니다. 체험은 버튼 한 번으로 접수됩니다.</p>
           <dl class="lab__fx">
             <div><dt>스포트라이트</dt><dd>마우스 자리만 밝아지고 나머지는 가라앉습니다</dd></div>
             <div><dt>카운트업</dt><dd>화면에 들어오면 숫자가 0에서 올라갑니다</dd></div>
             <div><dt>시간표 탭</dt><dd>월·수·금 / 화·목 / 토로 바로 바뀝니다</dd></div>
+            <div><dt>강사와 잔여</dt><dd>시간마다 담당 강사와 남은 자리를 같이 적습니다</dd></div>
+            <div><dt>1:1 체험</dt><dd>버튼 한 번으로 체험 시간이 접수되고, 접수된 시간이 그 자리에 남습니다</dd></div>
           </dl>
           <p class="lab__fit"><b>어울리는 곳</b>필라테스, PT, 요가, 크로스핏</p>
           <a class="lab__cta" href="#apply">이 업종으로 무료 시안 받기 →</a>
@@ -1292,6 +1343,8 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
                     <li><b data-count="1280">0</b><span>수업 회차</span></li>
                     <li><b data-count="4">0</b><span>명 정원</span></li>
                   </ul>
+                  <button class="d2__cta" type="button" data-pil-trial>1:1 체험 신청</button>
+                  <p class="d2__done" data-pil-done hidden>9/13(토) 11:00, 박준 코치 1:1 체험으로 접수. (예시 화면)</p>
                 </div>
                 <div class="d2__panel">
                   <div class="d2__tabs" role="tablist" aria-label="요일별 시간표">
@@ -1311,11 +1364,12 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
       <article class="lab__row" id="style-03">
         <div class="lab__copy">
           <p class="lab__tag"><span class="lab__no">03</span><span>Interior / Space</span><span class="lab__concept">컨셉 화면</span></p>
-          <h3 class="lab__h">검토용 프루프와<br>완성을 밀어 비교</h3>
-          <p class="lab__b">같은 공간을 검토용 프루프와 완성 화면 두 겹으로 겹쳐 두고, 가운데 손잡이를 밀어 비교합니다. 설명보다 먼저 ‘무엇이 달라지는지’가 보이는 구성입니다.</p>
+          <h3 class="lab__h">시공 전과 후를<br>손으로 밀어 비교</h3>
+          <p class="lab__b">같은 자리에서 찍은 시공 전 콘크리트와 시공 후 완성 사진을 두 겹으로 겹쳐 두고, 가운데 손잡이를 밀어 비교합니다. 20평대, 30평대, 상업공간을 누르면 그 공간의 공사 기간과 자재, 견적이 바뀝니다. 설명보다 먼저 ‘무엇이 달라지는지’가 보이는 구성입니다.</p>
           <dl class="lab__fx">
             <div><dt>비교 슬라이더</dt><dd>손잡이를 끌거나 아무 곳이나 눌러 이동</dd></div>
-            <div><dt>그리드 호버</dt><dd>아래 세 장면에 올리면 확대됩니다</dd></div>
+            <div><dt>공간 유형</dt><dd>평수와 업종을 누르면 그 공간의 공사 기간과 견적이 바뀝니다</dd></div>
+            <div><dt>자재 팔레트</dt><dd>그 공간에 쓴 자재 색을 네 칸으로 보여줍니다</dd></div>
             <div><dt>키보드</dt><dd>손잡이에서 ← → 키로도 움직입니다</dd></div>
           </dl>
           <p class="lab__fit"><b>어울리는 곳</b>인테리어, 리모델링, 공방, 가구</p>
@@ -1325,19 +1379,28 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
           <div class="demo demo--int">
             <div class="demo__top"><span class="demo__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="demo__name">Interior showroom / 컨셉</span><span class="demo__badge">Demo</span></div>
             <div class="demo__view demo__view--int" data-cmp>
-              <img class="demo__img" src="assets/style-interior.jpg" width="1024" height="688" alt="인테리어 컨셉 화면의 완성 사진 — 자재를 진열한 쇼룸" loading="lazy" decoding="async">
+              <img class="demo__img" src="assets/style-interior.jpg" width="1024" height="688" alt="인테리어 컨셉 화면의 시공 후 — 원목과 석재를 진열한 쇼룸" loading="lazy" decoding="async">
               <div class="d3__before" aria-hidden="true">
-                <img class="demo__img" src="assets/style-interior.jpg" width="1024" height="688" alt="" loading="lazy" decoding="async">
-                <span class="d3__grid"></span>
-                <span class="d3__note">Proof 1:20, 검토용</span>
+                <img class="demo__img" src="assets/style-interior-before.jpg" width="1024" height="688" alt="" loading="lazy" decoding="async">
               </div>
               <div class="d3__ui">
-                <p class="d3__k">Interior showroom, 시공 사례</p>
+                <p class="d3__k" data-int-k>20평대 아파트, 거실</p>
                 <p class="d3__h">재료를 고르는<br>30분</p>
               </div>
-              <span class="d3__lab d3__lab--l">Proof</span>
-              <span class="d3__lab d3__lab--r">Live</span>
-              <button class="d3__handle" type="button" role="slider" aria-label="프루프와 완성 화면 비교 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-cmp-handle></button>
+              <span class="d3__lab d3__lab--l">Before 시공 전</span>
+              <span class="d3__lab d3__lab--r">After 시공 후</span>
+              <button class="d3__handle" type="button" role="slider" aria-label="시공 전과 시공 후 비교 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-cmp-handle></button>
+            </div>
+            <div class="d3__ctrl">
+              <div class="d3__tabs" role="tablist" aria-label="공간 유형별 견적">
+                <button type="button" role="tab" aria-selected="true" data-int-type="a">20평대 아파트</button>
+                <button type="button" role="tab" aria-selected="false" data-int-type="b">30평대 아파트</button>
+                <button type="button" role="tab" aria-selected="false" data-int-type="c">상업공간 40평</button>
+              </div>
+              <div class="d3__read">
+                <span class="d3__pal" data-int-pal aria-hidden="true"><i style="--c:#c69a6b"></i><i style="--c:#e6ddcd"></i><i style="--c:#9c9488"></i><i style="--c:#3a3733"></i></span>
+                <span class="d3__spec" data-int-spec>공사 16일 / 자재 5종 / 견적 1,280만원</span>
+              </div>
             </div>
             <p class="d3__stripk">같은 공간, 세 장면 — 마우스를 올리면 확대됩니다</p>
             <div class="d3__strip">
@@ -1621,7 +1684,7 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
               </div>
               <div class="field" id="f-biz">
                 <label for="biz">업종 <span class="req" aria-hidden="true">*</span></label>
-                <input id="biz" name="biz" type="text" placeholder="예: 파주 금촌동 수제 초콜릿 공방" required>
+                <input id="biz" name="biz" type="text" placeholder="예: 수제 초콜릿 공방, 네일아트, 필라테스 스튜디오" required>
                 <p class="field__err" id="biz-err">업종을 한 줄로 적어주세요.</p>
               </div>
               <div class="field" id="f-want">
@@ -1721,7 +1784,7 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
 <section class="final" id="final">
   <div class="final__glow" aria-hidden="true"></div>
   <div class="wrap final__in">
-    <p class="eyebrow"><span class="n">//</span><span class="t">PageOn, 파주와 일산</span></p>
+    <p class="eyebrow"><span class="n">//</span><span class="t">PageOn, 전국 비대면</span></p>
     <h2>먼저 보고 <em>결정</em>하세요.<br>그게 순서입니다.</h2>
     <p>결제 전에 사장님 가게 홈페이지를 만들어 보여드리는 곳은 많지 않습니다. 이유는 간단합니다. 만들기 전에 돈부터 받는 게 편하기 때문입니다.</p>
     <div class="acts">
@@ -1741,7 +1804,7 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
           <span class="brand__mark" aria-hidden="true">PO</span>
           <span class="brand__txt"><b>페이지온</b><span>PAGEON</span></span>
         </a>
-        <p>결제 전에 보여주고, 결제 후에 조건을 바꾸지 않습니다. 파주와 일산 홈페이지 제작.</p>
+        <p>결제 전에 보여주고, 결제 후에 조건을 바꾸지 않습니다. 전국 어디든 비대면으로 제작합니다.</p>
       </div>
       <div class="footer__col">
         <h4>Sections</h4>
@@ -1771,7 +1834,7 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
       </div>
     </div>
     <div class="footer__bot">
-      <span>페이지온 (PageOn), 파주와 일산 홈페이지 제작, 대표 한동규</span>
+      <span>페이지온 (PageOn), 홈페이지 제작, 대표 한동규</span>
       <span class="mono">© 2026 PAGEON — ALL RIGHTS RESERVED</span>
       <span>가격, 범위, 납기 조건은 표준 외주 제작 계약서 별첨 1을 따릅니다.</span>
     </div>
@@ -2664,10 +2727,37 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
     }
   }
 
-  /* 1-b · 에스테틱: 원클릭 예약 */
+  /* 1-b · 에스테틱: 시술 프로그램 + 원클릭 예약 */
+  var EST = {
+    lifting:{name:'리프팅', desc:'상담 20분, 관리 50분 / 총 70분<br>첫 방문은 30% 할인으로 시작합니다.', was:'120,000원', now:'84,000원'},
+    contour:{name:'윤곽', desc:'상담 15분, 관리 40분 / 총 55분<br>첫 방문은 30% 할인으로 시작합니다.', was:'95,000원', now:'66,500원'},
+    hydro:{name:'수분', desc:'상담 15분, 관리 30분 / 총 45분<br>첫 방문은 30% 할인으로 시작합니다.', was:'75,000원', now:'52,500원'}
+  };
   var estOpen = document.querySelector('[data-est-open]');
   var estSlots = document.querySelector('[data-est-slots]');
   var estDone = document.querySelector('[data-est-done]');
+  var estDesc = document.querySelector('[data-est-desc]');
+  var estWas = document.querySelector('[data-est-was]');
+  var estNow = document.querySelector('[data-est-now]');
+  var estProgBtns = document.querySelectorAll('[data-est-prog]');
+  var estCur = 'lifting';
+
+  function paintEst(key){
+    var p = EST[key];
+    if (!p) return;
+    estCur = key;
+    if (estDesc) estDesc.innerHTML = p.desc;
+    if (estWas) estWas.textContent = p.was;
+    if (estNow) estNow.textContent = p.now;
+    each(estProgBtns, function(b){ b.setAttribute('aria-selected', b.getAttribute('data-est-prog') === key ? 'true' : 'false'); });
+    if (estDone){ estDone.hidden = true; estDone.textContent = ''; }
+    if (estSlots) estSlots.hidden = true;
+    if (estOpen){ estOpen.hidden = false; estOpen.textContent = '예약하기'; }
+  }
+  each(estProgBtns, function(btn){
+    btn.addEventListener('click', function(){ paintEst(btn.getAttribute('data-est-prog')); });
+  });
+
   if (estOpen && estSlots && estDone){
     estOpen.addEventListener('click', function(){
       estSlots.hidden = false;
@@ -2679,6 +2769,7 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
         estDone.textContent = '';
         var b = document.createElement('b');
         b.textContent = btn.getAttribute('data-slot');
+        estDone.appendChild(document.createTextNode((EST[estCur] ? EST[estCur].name : '') + ' '));
         estDone.appendChild(b);
         estDone.appendChild(document.createTextNode('으로 접수됐습니다. (예시 화면입니다)'));
         estDone.hidden = false;
@@ -2733,11 +2824,11 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
     runCount();
   }
 
-  /* 2-c · 필라테스: 시간표 탭 */
+  /* 2-c · 필라테스: 시간표 탭 (강사 / 잔여) */
   var SCHED = {
-    mon: [['07:00','그룹 리포머','3 / 6'],['10:30','개인 레슨','1 / 1'],['19:00','그룹 리포머','5 / 6']],
-    tue: [['08:00','개인 레슨','1 / 1'],['12:00','그룹 리포머','2 / 6'],['20:00','그룹 리포머','마감']],
-    sat: [['09:00','그룹 리포머','4 / 6'],['11:00','개인 레슨','1 / 1'],['13:00','그룹 리포머','마감']]
+    mon: [['07:00','그룹 리포머 <em>이서연</em>','3석'],['10:30','1:1 레슨 <em>박준</em>','1석'],['19:00','그룹 리포머 <em>이서연</em>','5석']],
+    tue: [['08:00','1:1 레슨 <em>박준</em>','1석'],['12:00','그룹 리포머 <em>이서연</em>','2석'],['20:00','그룹 리포머 <em>이서연</em>','마감']],
+    sat: [['09:00','그룹 리포머 <em>이서연</em>','4석'],['11:00','1:1 레슨 <em>박준</em>','1석'],['13:00','그룹 리포머 <em>이서연</em>','마감']]
   };
   var sched = document.querySelector('[data-sched]');
   var dayBtns = document.querySelectorAll('[data-day]');
@@ -2748,7 +2839,7 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
       var li = document.createElement('li');
       if (row[2] === '마감') li.className = 'is-full';
       var b = document.createElement('b'); b.textContent = row[0];
-      var s = document.createElement('span'); s.textContent = row[1];
+      var s = document.createElement('span'); s.innerHTML = row[1];
       var i = document.createElement('i'); i.textContent = row[2];
       li.appendChild(b); li.appendChild(s); li.appendChild(i);
       sched.appendChild(li);
@@ -2762,7 +2853,18 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
   });
   paintSched('mon');
 
-  /* 3 · 인테리어: 프루프 ↔ 완성 비교 슬라이더 */
+  /* 2-d · 필라테스: 1:1 체험 신청 */
+  var pilTrial = document.querySelector('[data-pil-trial]');
+  var pilDone = document.querySelector('[data-pil-done]');
+  if (pilTrial){
+    pilTrial.addEventListener('click', function(){
+      var on = pilTrial.classList.toggle('is-done');
+      pilTrial.textContent = on ? '신청 취소' : '1:1 체험 신청';
+      if (pilDone) pilDone.hidden = !on;
+    });
+  }
+
+  /* 3 · 인테리어: 시공 전 ↔ 시공 후 비교 슬라이더 */
   each(document.querySelectorAll('[data-cmp]'), function(box){
     var handle = box.querySelector('[data-cmp-handle]');
     if (!handle) return;
@@ -2795,6 +2897,30 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
       else if (e.key === 'ArrowRight'){ setX(v + 4); e.preventDefault(); }
       else if (e.key === 'Home'){ setX(2); e.preventDefault(); }
       else if (e.key === 'End'){ setX(98); e.preventDefault(); }
+    });
+  });
+
+  /* 3-b · 인테리어: 공간 유형 탭 */
+  var INT = {
+    a:{k:'20평대 아파트, 거실', spec:'공사 16일 / 자재 5종 / 견적 1,280만원', pal:['#c69a6b','#e6ddcd','#9c9488','#3a3733']},
+    b:{k:'30평대 아파트, 거실과 주방', spec:'공사 21일 / 자재 7종 / 견적 1,850만원', pal:['#8a5a3b','#d9cbb4','#7d8471','#24221f']},
+    c:{k:'상업공간 40평, 카페', spec:'공사 28일 / 자재 9종 / 견적 3,400만원', pal:['#b8b3aa','#cfc9b9','#9d5a44','#55585a']}
+  };
+  var intK = document.querySelector('[data-int-k]');
+  var intSpec = document.querySelector('[data-int-spec]');
+  var intPal = document.querySelector('[data-int-pal]');
+  var intBtns = document.querySelectorAll('[data-int-type]');
+  each(intBtns, function(btn){
+    btn.addEventListener('click', function(){
+      var d = INT[btn.getAttribute('data-int-type')];
+      if (!d) return;
+      each(intBtns, function(b){ b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
+      if (intK) intK.textContent = d.k;
+      if (intSpec) intSpec.textContent = d.spec;
+      if (intPal){
+        var sw = intPal.querySelectorAll('i');
+        each(sw, function(el, i){ if (d.pal[i]) el.style.setProperty('--c', d.pal[i]); });
+      }
     });
   });
 
