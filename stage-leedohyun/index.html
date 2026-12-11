@@ -1187,11 +1187,11 @@ html.js .rv.on{opacity:1;transform:none}
 
     function drawHero(t){
       var wide = W > 900;
-      var ox = wide ? W * 0.33 : 0;
-      var spanL = ox + W * (wide ? 0.05 : 0.05);
+      var ox = wide ? W * 0.355 : 0;
+      var spanL = ox + W * (wide ? 0.04 : 0.05);
       var spanR = W - W * 0.03;
       var floorY = H * (wide ? 0.885 : 0.68);
-      var rigY = lerp(H * (wide ? 0.70 : 0.70), H * (wide ? 0.245 : 0.34), S.trim);
+      var rigY = lerp(H * (wide ? 0.645 : 0.70), H * (wide ? 0.245 : 0.34), S.trim);
       var vib = Math.sin(t * 0.021) * S.vib * 3.4;
       var th = clamp(W * 0.038, 16, 44);
       var sway = Math.sin(t * 0.00042) * 1.6;
