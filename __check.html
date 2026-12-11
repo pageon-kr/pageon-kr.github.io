@@ -10,7 +10,7 @@
 </style>
 </head>
 <body>
-<iframe id="frame" width="1440" height="900" src="https://pageon-kr.github.io/"></iframe>
+<iframe id="frame" width="1440" height="900"></iframe>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
@@ -18,26 +18,32 @@
   var h = parseInt(q.get('vh')||'900',10);
   var hash = q.get('hash') || '';
   var off = parseInt(q.get('off')||'0',10);
-  var y = parseInt(q.get('y')||'0',10);
   var f = document.getElementById('frame');
   f.width = w; f.height = h;
-  f.src = 'https://pageon-kr.github.io/?cb=' + Date.now();
+  var tries = 0;
+  function place(){
+    try {
+      var d = f.contentDocument, win = f.contentWindow;
+      if (!d || d.location.href === 'about:blank' || !d.body || !d.body.innerHTML.length) return false;
+      if (!hash) { win.scrollTo(0, 0); return true; }
+      var el = d.getElementById(hash);
+      if (!el) return false;
+      win.scrollTo(0, Math.max(0, win.pageYOffset + el.getBoundingClientRect().top - off));
+      return true;
+    } catch (e){ return false; }
+  }
   f.addEventListener('load', function(){
+    var n = 0;
+    var iv = setInterval(function(){
+      n++;
+      if (place() || n > 40) clearInterval(iv);
+    }, 250);
     setTimeout(function(){
-      try {
-        var d = f.contentDocument, win = f.contentWindow;
-        if (hash){
-          var el = d.getElementById(hash);
-          if (el){
-            var r = el.getBoundingClientRect();
-            win.scrollTo(0, Math.max(0, win.pageYOffset + r.top - off));
-          }
-        } else if (y){
-          win.scrollTo(0, y);
-        }
-      } catch (e){}
-    }, 1200);
+      var iv2 = setInterval(function(){ if (place()) clearInterval(iv2); }, 500);
+      setTimeout(function(){ clearInterval(iv2); }, 6000);
+    }, 2000);
   });
+  setTimeout(function(){ f.src = 'https://pageon-kr.github.io/?cb=' + Date.now(); }, 30);
 })();
 </script>
 </body>
