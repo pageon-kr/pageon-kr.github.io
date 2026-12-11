@@ -274,9 +274,10 @@ table{border-collapse:collapse;width:100%}
 .work__note p{margin-top:10px;font-size:13.5px;line-height:1.75;color:var(--muted)}
 .work__note b{color:var(--ink2);font-weight:500}
 .wfig{position:relative;background:#04060a;overflow:hidden;min-height:300px}
-.wfig img{width:100%;height:100%;object-fit:cover;opacity:.92;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.wfig::after{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(38,110,160,.13);mix-blend-mode:color}
+.wfig img{width:100%;height:100%;object-fit:cover;opacity:.92;filter:saturate(.76) contrast(1.05) brightness(.95) hue-rotate(5deg);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .4s}
 .wfig:hover img{transform:scale(1.025);opacity:1}
-.wfig figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:10px;
+.wfig figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;justify-content:space-between;gap:10px;
   padding:11px 13px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:#c9ced6;
   background:linear-gradient(transparent,rgba(4,7,12,.9))}
 .wfig figcaption span:last-child{color:var(--acc2)}
@@ -463,6 +464,7 @@ html.js .rv.on{opacity:1;transform:none}
   .hud__hint{font-size:8.5px}
   .card h3{font-size:17px}
   .quote__l,.quote__form{padding:20px 16px}
+  .wfig figcaption{font-size:8.5px;letter-spacing:.03em;gap:6px}
   .faq summary{font-size:15px;padding:17px 2px}
   .faq p{padding-right:14px;font-size:13.8px}
 }
@@ -1171,8 +1173,9 @@ html.js .rv.on{opacity:1;transform:none}
       ctx.translate(x, y);
       ctx.rotate(ang);
       var g = ctx.createLinearGradient(0, 0, 0, len);
-      g.addColorStop(0, 'rgba(226,244,255,' + (0.46 * alpha) + ')');
-      g.addColorStop(0.32, 'rgba(110,205,250,' + (0.17 * alpha) + ')');
+      g.addColorStop(0, 'rgba(222,246,255,' + (0.30 * alpha) + ')');
+      g.addColorStop(0.16, 'rgba(140,216,252,' + (0.12 * alpha) + ')');
+      g.addColorStop(0.55, 'rgba(86,178,236,' + (0.045 * alpha) + ')');
       g.addColorStop(1, 'rgba(56,189,248,0)');
       ctx.fillStyle = g;
       ctx.beginPath();
@@ -1180,6 +1183,20 @@ html.js .rv.on{opacity:1;transform:none}
       ctx.lineTo(2.2, 0);
       ctx.lineTo(len * spread, len);
       ctx.lineTo(-len * spread, len);
+      ctx.closePath();
+      ctx.fill();
+      /* 빔 심 — 조명에서 떨어지는 뜨거운 중심광 */
+      var gc = ctx.createLinearGradient(0, 0, 0, len * 0.92);
+      gc.addColorStop(0, 'rgba(250,254,255,' + (0.52 * alpha) + ')');
+      gc.addColorStop(0.18, 'rgba(196,238,255,' + (0.19 * alpha) + ')');
+      gc.addColorStop(0.62, 'rgba(120,205,250,' + (0.05 * alpha) + ')');
+      gc.addColorStop(1, 'rgba(120,205,250,0)');
+      ctx.fillStyle = gc;
+      ctx.beginPath();
+      ctx.moveTo(-1.0, 0);
+      ctx.lineTo(1.0, 0);
+      ctx.lineTo(len * spread * 0.34, len);
+      ctx.lineTo(-len * spread * 0.34, len);
       ctx.closePath();
       ctx.fill();
       ctx.restore();
@@ -1209,8 +1226,8 @@ html.js .rv.on{opacity:1;transform:none}
 
       /* 안개 */
       var fog = ctx.createRadialGradient(spanL + (spanR - spanL) * 0.45, rigY, 10, spanL + (spanR - spanL) * 0.45, rigY, H * 0.95);
-      fog.addColorStop(0, 'rgba(90,190,245,.07)');
-      fog.addColorStop(0.55, 'rgba(50,150,225,.028)');
+      fog.addColorStop(0, 'rgba(90,190,245,.095)');
+      fog.addColorStop(0.55, 'rgba(50,150,225,.038)');
       fog.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = fog;
       ctx.fillRect(0, 0, W, H);
@@ -1288,8 +1305,8 @@ html.js .rv.on{opacity:1;transform:none}
         var hitX = fx + Math.tan(tilt) * len;
         /* floor pool */
         var pool = ctx.createRadialGradient(hitX, floorY, 1, hitX, floorY, 118);
-        pool.addColorStop(0, 'rgba(206,240,255,.40)');
-        pool.addColorStop(0.45, 'rgba(110,205,250,.14)');
+        pool.addColorStop(0, 'rgba(214,244,255,.50)');
+        pool.addColorStop(0.45, 'rgba(110,205,250,.17)');
         pool.addColorStop(1, 'rgba(56,189,248,0)');
         ctx.fillStyle = pool;
         ctx.save();
