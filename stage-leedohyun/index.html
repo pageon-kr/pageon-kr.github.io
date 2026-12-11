@@ -439,8 +439,8 @@ html.js .rv.on{opacity:1;transform:none}
   .asm__top{flex-direction:column;gap:12px;padding-top:calc(var(--hd) + 10px)}
   .asm__lead{padding-top:0}
   .asm__lead p{display:none}
-  .asm__bot{padding-bottom:12px;background:linear-gradient(transparent,rgba(7,8,11,.92) 26%)}
-  .asm__read{width:100%;justify-content:space-between;gap:6px;padding:9px 10px}
+  .asm__bot{padding-bottom:calc(62px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(7,8,11,.92) 26%)}
+  .asm__read{width:100%;justify-content:space-between;gap:6px;padding:9px 10px;background:#0a0c11}
   .asm__read div{min-width:0}
   .asm__read b{font-size:14px}
   .asm__steps{gap:4px}
@@ -1467,7 +1467,7 @@ html.js .rv.on{opacity:1;transform:none}
     function drawAsm(){
       asmQueued = false;
       var W2 = AW, H2 = AH;
-      var groundY = H2 * (W2 < 620 ? 0.76 : 0.84), topY = H2 * 0.30;
+      var groundY = H2 * (W2 < 620 ? 0.76 : 0.84), topY = H2 * (W2 < 620 ? 0.33 : 0.30);
       var tL = W2 * 0.155, tR = W2 * 0.845;
       var tW = clamp(W2 * 0.048, 26, 54);
       var th = clamp(W2 * 0.026, 14, 30);
