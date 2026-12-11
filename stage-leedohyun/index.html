@@ -1180,8 +1180,8 @@ html.js .rv.on{opacity:1;transform:none}
       var ox = wide ? W * 0.33 : 0;
       var spanL = ox + W * (wide ? 0.05 : 0.05);
       var spanR = W - W * 0.03;
-      var floorY = H * (wide ? 0.885 : 0.66);
-      var rigY = lerp(H * (wide ? 0.70 : 0.68), H * (wide ? 0.245 : 0.32), S.trim);
+      var floorY = H * (wide ? 0.885 : 0.68);
+      var rigY = lerp(H * (wide ? 0.70 : 0.70), H * (wide ? 0.245 : 0.34), S.trim);
       var vib = Math.sin(t * 0.021) * S.vib * 3.4;
       var th = clamp(W * 0.038, 16, 44);
       var sway = Math.sin(t * 0.00042) * 1.6;
@@ -1287,7 +1287,7 @@ html.js .rv.on{opacity:1;transform:none}
         ctx.scale(1, 0.30);
         ctx.beginPath(); ctx.arc(0, 0, 118, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
-        beam(fx, rigY + th / 2 + vib + 2, Math.PI / 2 + tilt, len, wide ? 0.155 : 0.20, wide ? 1 : 1.5);
+        beam(fx, rigY + th / 2 + vib + 2, Math.PI / 2 + tilt, len, wide ? 0.155 : 0.125, wide ? 1 : 1.7);
       }
       ctx.restore();
 
