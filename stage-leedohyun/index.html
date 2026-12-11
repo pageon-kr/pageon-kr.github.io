@@ -162,9 +162,9 @@ table{border-collapse:collapse;width:100%}
 .hstat b em{font-style:normal;color:var(--acc);margin-right:4px}
 .hstat span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#767c86;text-transform:uppercase}
 @media (max-width:960px){
-  .hero__in{flex-direction:column;align-items:stretch;justify-content:flex-end;min-height:auto;padding-top:min(18vh,120px)}
+  .hero__in{flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:calc(100svh - var(--hd) - 32px);padding-top:min(10vh,80px)}
   .hero__copy{max-width:none}
-  .hud{flex:0 0 auto;align-self:stretch;width:100%;margin-top:26px}
+  .hud{flex:0 0 auto;align-self:stretch;width:100%;margin-top:auto}
 }
 
 /* ── 공통 섹션 ─────────────────────────────── */
@@ -194,7 +194,7 @@ table{border-collapse:collapse;width:100%}
   background-image:linear-gradient(to right,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.05) 1px,transparent 1px);
   background-size:64px 64px;mask-image:radial-gradient(120% 90% at 50% 60%,#000 40%,transparent 92%)}
 .asm__cv{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}
-.asm__top{position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding-top:clamp(22px,4.4vh,46px);pointer-events:none}
+.asm__top{position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding-top:calc(var(--hd) + clamp(12px,2.4vh,28px));pointer-events:none}
 .asm__lead h2{font-size:clamp(24px,3.2vw,40px);line-height:1.2;letter-spacing:-0.02em;margin-top:12px}
 .asm__lead p{margin-top:10px;color:var(--muted);font-size:14px;max-width:38ch}
 .asm__read{display:flex;gap:clamp(14px,2.4vw,34px);border:1px solid var(--line);background:rgba(8,9,12,.6);padding:12px 16px}
@@ -357,8 +357,8 @@ table{border-collapse:collapse;width:100%}
   padding-top:18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--dim)}
 .ft__bot a{border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:1px;color:var(--muted)}
 .ft__bot a:hover{color:#fff}
-.sampleflag{display:inline-flex;align-items:center;gap:7px;width:fit-content;border:1px solid rgba(255,91,31,.4);color:var(--acc2);
-  padding:5px 9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em}
+.ft__brand .sampleflag{display:inline-flex;align-items:center;gap:7px;width:fit-content;margin-top:0;border:1px solid rgba(255,91,31,.4);color:var(--acc2);
+  padding:5px 9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em}
 .sampleflag i{width:4px;height:4px;background:var(--acc);border-radius:50%}
 
 /* 모바일 하단바 */
@@ -399,13 +399,20 @@ html.js .rv.on{opacity:1;transform:none}
 @media (max-width:620px){
   :root{--hd:58px;--pad:16px}
   body{font-size:15px}
-  .hero__in{padding-top:min(22vh,150px);padding-bottom:18px}
-  .hero h1{font-size:clamp(28px,8.2vw,38px);line-height:1.1}
-  .hero__lede{font-size:14.5px;margin-top:16px;line-height:1.72}
-  .hero__acts{margin-top:22px}
-  .hero__acts .btn{flex:1 1 auto;min-width:0;min-height:48px;padding:0 14px;font-size:13.5px}
-  .hud{padding:12px 12px 11px;margin-top:20px}
+  .hero__in{padding-top:46px;padding-bottom:16px;min-height:calc(100svh - var(--hd) - 140px);justify-content:flex-start}
+  .hero h1{font-size:clamp(28px,8vw,34px);line-height:1.1}
+  .hero__lede{font-size:14.5px;margin-top:14px;line-height:1.7}
+  .hero__acts{margin-top:18px}
+  .hero__note{margin-top:12px}
+  .eyebrow{font-size:9px;letter-spacing:.12em;gap:7px;white-space:nowrap;margin-bottom:16px}
+  .eyebrow i{width:12px}
+  .hero__acts .btn{flex:1 1 auto;min-width:0;min-height:46px;padding:0 12px;font-size:13px}
+  .hud{padding:10px 12px 10px;margin-top:auto}
+  .hud__row:nth-of-type(3),.hud__row:nth-of-type(4){display:none}
+  .hud__row{padding:6px 0}
   .hud__row b{font-size:13px}
+  .hud__ctl button{min-height:32px}
+  .hud__hint{margin-top:7px}
   .hstat{grid-template-columns:1fr;padding:11px 0 12px}
   .hero__bar .wrap{grid-template-columns:1fr 1fr}
   .hstat{border-right:1px solid var(--line)}
@@ -414,8 +421,10 @@ html.js .rv.on{opacity:1;transform:none}
   .hstat:nth-child(odd){padding-left:0}
   .hstat:nth-child(n+3){border-top:1px solid var(--line)}
   .asm{height:300vh}
-  .asm__top{flex-direction:column;gap:12px;padding-top:16px}
+  .asm__top{flex-direction:column;gap:12px;padding-top:calc(var(--hd) + 10px)}
+  .asm__lead{padding-top:0}
   .asm__lead p{display:none}
+  .asm__bot{padding-bottom:12px;background:linear-gradient(transparent,rgba(7,8,11,.92) 26%)}
   .asm__read{width:100%;justify-content:space-between;gap:6px;padding:9px 10px}
   .asm__read div{min-width:0}
   .asm__read b{font-size:14px}
@@ -632,8 +641,13 @@ html.js .rv.on{opacity:1;transform:none}
           <div class="sim__view" id="view-concert" role="tabpanel" aria-labelledby="tab-concert">
             <svg viewBox="0 0 640 380" role="img" aria-label="콘서트 대형 트러스 입면 도면">
               <defs>
-                <pattern id="latA" width="18" height="18" patternUnits="userSpaceOnUse">
-                  <path d="M0 0L18 18M18 0L0 18" stroke="#5b6470" stroke-width="1" fill="none"/>
+                <pattern id="latA" width="40" height="30" patternUnits="userSpaceOnUse">
+                  <path d="M0 30L20 0L40 30" stroke="#6b7481" stroke-width="1.1" fill="none"/>
+                  <path d="M0 0V30M40 0V30" stroke="#6b7481" stroke-width=".9" fill="none"/>
+                </pattern>
+                <pattern id="latAv" width="32" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(90)">
+                  <path d="M0 40L16 0L32 40" stroke="#6b7481" stroke-width="1.1" fill="none"/>
+                  <path d="M0 0V40M32 0V40" stroke="#6b7481" stroke-width=".9" fill="none"/>
                 </pattern>
                 <linearGradient id="bmA" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0" stop-color="#ff9a52" stop-opacity=".55"/>
@@ -644,9 +658,9 @@ html.js .rv.on{opacity:1;transform:none}
               <g stroke="#6f7986" fill="none" stroke-width="1">
                 <line x1="60" y1="340" x2="60" y2="96" class="ln" pathLength="1" style="--i:0" stroke-opacity=".25"/>
               </g>
-              <rect x="52" y="96" width="30" height="244" fill="url(#latA)" class="fl" style="--i:2"/>
+              <rect x="52" y="96" width="30" height="244" fill="url(#latAv)" class="fl" style="--i:2"/>
               <rect x="52" y="96" width="30" height="244" fill="none" stroke="#c6cfd9" stroke-width="2.4" class="ln" pathLength="1" style="--i:0"/>
-              <rect x="558" y="96" width="30" height="244" fill="url(#latA)" class="fl" style="--i:2"/>
+              <rect x="558" y="96" width="30" height="244" fill="url(#latAv)" class="fl" style="--i:2"/>
               <rect x="558" y="96" width="30" height="244" fill="none" stroke="#c6cfd9" stroke-width="2.4" class="ln" pathLength="1" style="--i:0"/>
               <rect x="52" y="94" width="536" height="30" fill="url(#latA)" class="fl" style="--i:3"/>
               <rect x="52" y="94" width="536" height="30" fill="none" stroke="#eef2f6" stroke-width="2.6" class="ln" pathLength="1" style="--i:1"/>
@@ -680,8 +694,9 @@ html.js .rv.on{opacity:1;transform:none}
           <div class="sim__view" id="view-conference" role="tabpanel" aria-labelledby="tab-conference" hidden>
             <svg viewBox="0 0 640 380" role="img" aria-label="컨퍼런스 백월 프레임 입면 도면">
               <defs>
-                <pattern id="latB" width="16" height="16" patternUnits="userSpaceOnUse">
-                  <path d="M0 0L16 16M16 0L0 16" stroke="#5b6470" stroke-width="1" fill="none"/>
+                <pattern id="latB" width="36" height="26" patternUnits="userSpaceOnUse">
+                  <path d="M0 26L18 0L36 26" stroke="#6b7481" stroke-width="1" fill="none"/>
+                  <path d="M0 0V26M36 0V26" stroke="#6b7481" stroke-width=".8" fill="none"/>
                 </pattern>
                 <linearGradient id="bmB" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0" stop-color="#ff9a52" stop-opacity=".5"/><stop offset="1" stop-color="#ff5b1f" stop-opacity="0"/>
@@ -711,8 +726,9 @@ html.js .rv.on{opacity:1;transform:none}
           <div class="sim__view" id="view-popup" role="tabpanel" aria-labelledby="tab-popup" hidden>
             <svg viewBox="0 0 640 380" role="img" aria-label="모듈러 전시 부스 입면 도면">
               <defs>
-                <pattern id="latC" width="14" height="14" patternUnits="userSpaceOnUse">
-                  <path d="M0 0L14 14M14 0L0 14" stroke="#5b6470" stroke-width="1" fill="none"/>
+                <pattern id="latC" width="30" height="26" patternUnits="userSpaceOnUse">
+                  <path d="M0 26L15 0L30 26" stroke="#6b7481" stroke-width="1" fill="none"/>
+                  <path d="M0 0V26M30 0V26" stroke="#6b7481" stroke-width=".8" fill="none"/>
                 </pattern>
                 <linearGradient id="bmC" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0" stop-color="#ff9a52" stop-opacity=".45"/><stop offset="1" stop-color="#ff5b1f" stop-opacity="0"/>
@@ -1158,8 +1174,8 @@ html.js .rv.on{opacity:1;transform:none}
       var ox = wide ? W * 0.33 : 0;
       var spanL = ox + W * (wide ? 0.05 : 0.05);
       var spanR = W - W * 0.03;
-      var floorY = H * 0.885;
-      var rigY = lerp(H * (wide ? 0.70 : 0.74), H * 0.245, S.trim);
+      var floorY = H * (wide ? 0.885 : 0.775);
+      var rigY = lerp(H * (wide ? 0.70 : 0.86), H * (wide ? 0.245 : 0.40), S.trim);
       var vib = Math.sin(t * 0.021) * S.vib * 3.4;
       var th = clamp(W * 0.038, 16, 44);
       var sway = Math.sin(t * 0.00042) * 1.6;
