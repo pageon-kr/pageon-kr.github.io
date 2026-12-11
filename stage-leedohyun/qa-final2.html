@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className+=' js'</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>이도현 무대제작 | 알루미늄 트러스 설계·제작·시공 (무료 시안)</title>
+<meta name="description" content="공연·페스티벌·기업행사·전시용 알루미늄 트러스와 가설 무대 구조물. 하중 계산, 구조 도면, 제작, 현장 인양·설치·철거까지. 24m 스팬 · 8,400kg 설계 하중 · 인양 안전율 8:1.">
+<meta name="theme-color" content="#08090c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이도현 무대제작 | 무대는 계산에서 시작된다">
+<meta property="og:description" content="알루미늄 트러스 설계·제작·시공. 스팬과 하중을 계산하고, 도면을 뽑고, 현장에서 세우고 내립니다.">
+<meta property="og:image" content="https://pageon-kr.github.io/stage-leedohyun/assets/hero-truss.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2308090c'/%3E%3Cpath d='M12 46V18h14v6h-8v4h7v6h-7v6h8v6z' fill='%23ff5b1f'/%3E%3Cpath d='M32 18h20v6H44v22h-6V24h-6z' fill='%23f4f5f7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:78px;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{
+  --bg:#08090c; --bg2:#0a0c10; --panel:#0c0e13; --panel2:#101319;
+  --line:rgba(255,255,255,.085); --line2:rgba(255,255,255,.16); --line3:rgba(255,255,255,.28);
+  --ink:#f3f4f6; --ink2:#c3c8d0; --muted:#8d939d; --dim:#5f6670;
+  --acc:#ff5b1f; --acc2:#ff8a4c; --amber:#ffc08a;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --hd:64px;
+  --pad:clamp(18px,4vw,44px);
+  --maxw:1280px;
+}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.68;letter-spacing:-0.005em;word-break:keep-all;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow-x:hidden}
+input,textarea,select,option,label{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none;user-drag:none;display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,h4,p,dl,dd,dt,figure,blockquote{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+table{border-collapse:collapse;width:100%}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;left:10px;top:-70px;z-index:300;background:#fff;color:#000;padding:10px 16px;font-size:14px;font-weight:600;transition:top .2s}
+.skip:focus{top:10px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.k{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.k::before{content:"";width:18px;height:1px;background:var(--acc);display:block;flex:0 0 auto}
+
+/* ── 미리보기 바 · 워터마크 ─────────────────── */
+.pv{background:#111114;color:#d8dbe1;font-size:11.5px;letter-spacing:.01em;border-bottom:1px solid rgba(255,255,255,.07)}
+.pv__in{display:flex;align-items:center;justify-content:space-between;gap:14px;height:32px}
+.pv b{font-weight:600;letter-spacing:.06em;color:#fff}
+.pv__l{display:flex;align-items:center;gap:9px;min-width:0;overflow:hidden;white-space:nowrap}
+.pv__sep{display:inline-block;width:1px;height:10px;background:currentColor;opacity:.4;flex:0 0 auto}
+.pv em{font-style:normal;opacity:.66;overflow:hidden;text-overflow:ellipsis}
+.pv a{opacity:.72;border-bottom:1px solid currentColor;padding-bottom:1px;white-space:nowrap;flex:0 0 auto}
+.pv a:hover{opacity:1;color:#fff}
+.wm{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.045;mix-blend-mode:difference;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='460' height='280'><g transform='rotate%28-24 230 140%29'><text x='230' y='140' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='15' font-weight='700' letter-spacing='4' fill='%239a9a9a'>SAMPLE %C2%B7 %EC%9D%B4%EB%8F%84%ED%98%84%EB%8B%98 %EC%A0%84%EC%9A%A9</text></g></svg>");
+  background-repeat:repeat;background-size:460px 280px}
+@media print{.wm,.pv{display:none}}
+@media (max-width:620px){.pv a{display:none}.pv em{font-size:11px}}
+
+/* ── 헤더 ─────────────────────────────────── */
+.hd{position:sticky;top:0;z-index:90;background:rgba(8,9,12,.82);backdrop-filter:blur(14px) saturate(120%);
+  -webkit-backdrop-filter:blur(14px) saturate(120%);border-bottom:1px solid var(--line)}
+.hd__in{display:flex;align-items:center;gap:26px;height:var(--hd)}
+.brand{display:flex;align-items:baseline;gap:11px;flex:0 0 auto;min-width:0}
+.brand b{font-size:16.5px;font-weight:600;letter-spacing:-0.01em;white-space:nowrap}
+.brand span{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted);white-space:nowrap}
+.hd__nav{display:flex;align-items:center;margin-left:auto}
+.hd__nav a{font-size:14px;color:var(--ink2);padding:9px 13px;white-space:nowrap;position:relative}
+.hd__nav a::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:1px;background:var(--acc);
+  transform:scaleX(0);transform-origin:left;transition:transform .28s ease}
+.hd__nav a:hover{color:#fff}
+.hd__nav a:hover::after{transform:scaleX(1)}
+.hd__cta{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+.hd__meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--dim);white-space:nowrap}
+.hd__meta i{display:inline-block;width:5px;height:5px;background:var(--acc);border-radius:50%;margin-right:6px;vertical-align:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;
+  font-size:14.5px;font-weight:600;letter-spacing:-0.01em;border:1px solid transparent;white-space:nowrap;
+  transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn svg{flex:0 0 auto}
+.btn--pri{background:var(--acc);color:#0b0805}
+.btn--pri:hover{background:#ff7239}
+.btn--ghost{border-color:var(--line2);color:var(--ink)}
+.btn--ghost:hover{border-color:var(--line3);background:rgba(255,255,255,.04)}
+.btn--sm{min-height:38px;padding:0 15px;font-size:13.5px}
+.nav-toggle{display:none;width:42px;height:42px;border:1px solid var(--line2);align-items:center;justify-content:center}
+.nav-toggle i{display:block;width:16px;height:9px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.mnav{position:fixed;inset:0;z-index:150;background:rgba(4,5,7,.72);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .24s,visibility .24s}
+.mnav.is-open{opacity:1;visibility:visible}
+.mnav__p{position:absolute;right:0;top:0;bottom:0;width:min(84vw,360px);background:var(--bg2);border-left:1px solid var(--line2);
+  padding:18px 24px 30px;transform:translateX(100%);transition:transform .28s ease;overflow:auto;display:flex;flex-direction:column}
+.mnav.is-open .mnav__p{transform:none}
+.mnav__top{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line2);margin-bottom:10px}
+.mnav__top b{font-size:15px}
+.mnav__p a{display:flex;align-items:center;justify-content:space-between;padding:15px 2px;border-bottom:1px solid var(--line);font-size:16px}
+.mnav__p a span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--dim)}
+.mnav__p .btn{margin-top:22px}
+
+/* ── 히어로 ────────────────────────────────── */
+.hero{position:relative;overflow:hidden;background:#08090c;isolation:isolate}
+.hero__cv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero__veil{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+   radial-gradient(120% 80% at 78% 42%,rgba(255,91,31,.10),transparent 58%),
+   linear-gradient(92deg,rgba(8,9,12,.97) 0%,rgba(8,9,12,.93) 26%,rgba(8,9,12,.55) 50%,rgba(8,9,12,.10) 70%,rgba(8,9,12,.30) 100%),
+   linear-gradient(180deg,rgba(8,9,12,.62) 0%,transparent 26%,transparent 64%,rgba(8,9,12,.80) 100%)}
+.hero__in{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:34px;
+  min-height:calc(100svh - var(--hd) - 32px);padding-top:clamp(46px,9vh,104px);padding-bottom:26px}
+.hero__copy{max-width:min(620px,54vw);flex:0 1 auto}
+.eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;
+  color:var(--muted);text-transform:uppercase;margin-bottom:22px}
+.eyebrow b{color:var(--acc);font-weight:600}
+.eyebrow i{width:26px;height:1px;background:var(--line3);display:block}
+.hero h1{font-size:clamp(34px,5.1vw,66px);line-height:1.07;letter-spacing:-0.022em;font-weight:700}
+.hero h1 .hl{color:var(--acc);position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:2px;background:linear-gradient(90deg,var(--acc),rgba(255,91,31,0))}
+.hero__lede{margin-top:22px;font-size:clamp(15px,1.35vw,17px);line-height:1.75;color:var(--ink2);max-width:46ch}
+.hero__lede b{color:#fff;font-weight:600}
+.hero__acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hero__note{margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--dim);display:flex;align-items:center;gap:8px}
+.hero__note::before{content:"";width:4px;height:4px;background:var(--acc);border-radius:50%}
+
+/* HUD */
+.hud{flex:0 0 306px;align-self:flex-end;border:1px solid var(--line2);background:rgba(10,12,16,.72);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px 15px 13px;position:relative}
+.hud::before{content:"";position:absolute;top:-1px;left:-1px;width:34px;height:34px;border-top:1px solid var(--acc);border-left:1px solid var(--acc)}
+.hud__hd{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.hud__hd b{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ink2)}
+.hud__live{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--acc)}
+.hud__live i{width:5px;height:5px;background:var(--acc);border-radius:50%;animation:pulse 1.9s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+.hud__row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+.hud__row:last-of-type{border-bottom:0}
+.hud__row span{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--dim)}
+.hud__row b{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.hud__row b i{font-style:normal;font-size:9.5px;color:var(--muted);margin-left:3px;letter-spacing:.06em}
+.hud__row b.up{color:var(--acc2)}
+.hud__bar{height:2px;background:rgba(255,255,255,.09);margin:9px 0 11px;position:relative;overflow:hidden}
+.hud__bar i{position:absolute;left:0;top:0;bottom:0;width:52%;background:var(--acc);transition:width .18s linear}
+.hud__ctl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:2px}
+.hud__ctl button{border:1px solid var(--line2);min-height:34px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  color:var(--ink2);transition:background .18s,color .18s,border-color .18s;display:flex;align-items:center;justify-content:center;gap:4px}
+.hud__ctl button:hover{background:rgba(255,255,255,.06);color:#fff;border-color:var(--line3)}
+.hud__ctl button:active{background:var(--acc);color:#0b0805;border-color:var(--acc)}
+.hud__ctl button[aria-pressed="true"]{background:rgba(255,91,31,.14);border-color:rgba(255,91,31,.5);color:var(--acc2)}
+.hud__hint{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--dim);margin-top:9px;display:flex;justify-content:space-between}
+
+.hero__bar{position:relative;z-index:2;border-top:1px solid var(--line);margin-top:6px}
+.hero__bar .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.hstat{padding:15px 0 17px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
+.hstat:last-child{border-right:0}
+.hstat:not(:first-child){padding-left:18px}
+.hstat b{font-family:var(--mono);font-size:clamp(13px,1.4vw,16px);font-weight:600;letter-spacing:.02em}
+.hstat b em{font-style:normal;color:var(--acc);margin-right:4px}
+.hstat span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#767c86;text-transform:uppercase}
+@media (max-width:960px){
+  .hero__veil{background:
+   radial-gradient(80% 46% at 72% 58%,rgba(255,91,31,.12),transparent 62%),
+   linear-gradient(180deg,rgba(8,9,12,.88) 0%,rgba(8,9,12,.78) 26%,rgba(8,9,12,.42) 50%,rgba(8,9,12,.24) 70%,rgba(8,9,12,.80) 100%)}
+  .hero__in{flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:calc(100svh - var(--hd) - 32px);padding-top:min(10vh,80px)}
+  .hero__copy{max-width:none}
+  .hud{flex:0 0 auto;align-self:stretch;width:100%;margin-top:auto}
+}
+
+/* ── 공통 섹션 ─────────────────────────────── */
+.sec{padding:clamp(68px,9vw,124px) 0;position:relative}
+.sec--line{border-top:1px solid var(--line)}
+.sec__head{display:grid;grid-template-columns:minmax(0,236px) minmax(0,1fr);gap:clamp(18px,3.4vw,56px);align-items:start;margin-bottom:clamp(34px,4.4vw,58px)}
+.sec__head h2{font-size:clamp(26px,3.5vw,44px);line-height:1.22;letter-spacing:-0.018em;font-weight:700}
+.sec__head h2 em{font-style:normal;color:var(--acc)}
+.sec__head p{margin-top:14px;color:var(--ink2);font-size:15.5px;line-height:1.75;max-width:60ch}
+.sec__aside{grid-column:1;padding-top:6px}
+
+/* 01 구조 */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--bg);padding:clamp(22px,2.6vw,32px);position:relative;transition:background .25s}
+.card:hover{background:var(--panel)}
+.card__n{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--acc)}
+.card h3{margin-top:16px;font-size:19px;letter-spacing:-0.015em;font-weight:600;display:flex;align-items:baseline;gap:9px}
+.card h3 span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--dim);font-weight:400}
+.card p{margin-top:11px;color:var(--muted);font-size:14.5px;line-height:1.8}
+.card__line{position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--acc);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .card__line{width:100%}
+
+/* 02 조립 (스크롤) */
+.asm{position:relative;height:330vh;border-top:1px solid var(--line);background:#07080b}
+.asm__pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column}
+.asm__grid{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(to right,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(120% 90% at 50% 60%,#000 40%,transparent 92%)}
+.asm__cv{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}
+.asm__top{position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding-top:calc(var(--hd) + clamp(12px,2.4vh,28px));pointer-events:none}
+.asm__lead h2{font-size:clamp(24px,3.2vw,40px);line-height:1.2;letter-spacing:-0.02em;margin-top:12px}
+.asm__lead p{margin-top:10px;color:var(--muted);font-size:14px;max-width:38ch}
+.asm__read{display:flex;gap:clamp(14px,2.4vw,34px);border:1px solid var(--line);background:rgba(8,9,12,.6);padding:12px 16px}
+.asm__read div{display:flex;flex-direction:column;gap:2px;min-width:64px}
+.asm__read span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--dim)}
+.asm__read b{font-family:var(--mono);font-size:clamp(15px,1.7vw,20px);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.asm__read i{font-family:var(--mono);font-size:9px;color:var(--dst,#5f6670);font-style:normal;letter-spacing:.08em}
+.asm__bot{position:relative;z-index:2;margin-top:auto;padding-bottom:clamp(18px,3vh,34px);pointer-events:none}
+.asm__steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.asm__steps li{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--dim);display:flex;flex-direction:column;gap:5px;
+  padding-left:9px;border-left:1px solid transparent;transition:color .3s,border-color .3s}
+.asm__steps li span{font-size:9px;letter-spacing:.14em;opacity:.8}
+.asm__steps li.is-on{color:#fff;border-left-color:var(--acc)}
+.asm__steps li.is-done{color:var(--muted);border-left-color:rgba(255,91,31,.35)}
+.asm__cap{margin-top:14px;font-size:clamp(13px,1.3vw,15px);color:var(--ink2);min-height:1.6em;max-width:64ch}
+.asm__cap b{color:var(--acc2);font-weight:600}
+
+/* 03 시뮬레이터 */
+.sim__tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:1px}
+.sim__tab{background:var(--bg);padding:15px 18px;text-align:left;display:flex;flex-direction:column;gap:5px;transition:background .22s;position:relative}
+.sim__tab span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--dim)}
+.sim__tab b{font-size:14.5px;font-weight:600;letter-spacing:-0.01em;color:var(--ink2)}
+.sim__tab::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--acc);transition:width .3s}
+.sim__tab:hover{background:var(--panel)}
+.sim__tab[aria-selected="true"]{background:var(--panel2)}
+.sim__tab[aria-selected="true"] b{color:#fff}
+.sim__tab[aria-selected="true"]::after{width:100%}
+.sim__body{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);border:1px solid var(--line);border-top:0;background:var(--panel)}
+.sim__fig{position:relative;padding:clamp(14px,2vw,26px);border-right:1px solid var(--line);min-height:340px;display:flex;flex-direction:column;justify-content:center}
+.sim__fig::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(to right,rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:34px 34px}
+.sim__view{position:relative;z-index:1}
+.sim__view[hidden]{display:none}
+.sim__view svg{width:100%;height:auto;display:block;overflow:visible}
+.sim__cap{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;margin-top:12px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--dim);border-top:1px solid var(--line);padding-top:9px}
+.sim__spec{padding:clamp(16px,2vw,24px) clamp(16px,2vw,26px)}
+.sim__spec h3{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:500;margin-bottom:6px}
+.sim__spec .big{font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-0.02em;margin-bottom:16px;line-height:1.3}
+.spec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.075)}
+.spec:last-child{border-bottom:0}
+.spec span{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.spec b{font-family:var(--mono);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.spec b i{font-style:normal;font-size:9.5px;color:var(--muted);margin-left:3px}
+.sim__note{margin-top:14px;font-size:12.5px;line-height:1.7;color:var(--dim);border-left:1px solid var(--acc);padding-left:11px}
+
+/* 시뮬레이터 SVG 드로잉 */
+.sim__view .ln{stroke-dasharray:1;stroke-dashoffset:1}
+.sim__view .fl{opacity:0}
+.sim__view.on .ln{animation:draw 1.15s cubic-bezier(.22,.8,.24,1) forwards;animation-delay:calc(var(--i,0)*70ms)}
+.sim__view.on .fl{animation:fdin .8s ease forwards;animation-delay:calc(360ms + var(--i,0)*60ms)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fdin{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .sim__view .ln{stroke-dashoffset:0}
+  .sim__view .fl{opacity:1}
+  .sim__view.on .ln,.sim__view.on .fl{animation:none}
+}
+
+/* 04 작업 */
+.work{display:grid;grid-template-columns:1.35fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:1px}
+.work__side{display:grid;grid-template-rows:1fr auto;gap:1px;background:var(--line)}
+.work__note{background:var(--bg);padding:clamp(18px,2.2vw,26px)}
+.work__note p{margin-top:10px;font-size:13.5px;line-height:1.75;color:var(--muted)}
+.work__note b{color:var(--ink2);font-weight:500}
+.wfig{position:relative;background:#050608;overflow:hidden;min-height:300px}
+.wfig img{width:100%;height:100%;object-fit:cover;opacity:.92;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.wfig:hover img{transform:scale(1.025);opacity:1}
+.wfig figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:10px;
+  padding:11px 13px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:#c9ced6;
+  background:linear-gradient(transparent,rgba(4,5,7,.9))}
+.wfig figcaption span:last-child{color:var(--acc2)}
+.wfig--tall{grid-row:span 2}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-top:0}
+.case{padding:clamp(18px,2.2vw,26px);background:var(--bg);transition:background .25s}
+.case:hover{background:var(--panel)}
+.case__t{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--acc)}
+.case h3{margin-top:10px;font-size:17px;letter-spacing:-0.015em;font-weight:600}
+.case p{margin-top:8px;font-size:13.5px;line-height:1.75;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:13px}
+.chips li{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--ink2);border:1px solid var(--line2);padding:4px 7px}
+
+/* 05 프로세스 */
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.proc__i{background:var(--bg);padding:clamp(20px,2.4vw,28px);position:relative}
+.proc__i::before{content:"";position:absolute;left:0;top:0;width:1px;height:0;background:var(--acc);transition:height .5s}
+.proc__i:hover::before{height:100%}
+.proc__n{font-family:var(--mono);font-size:22px;color:var(--acc);letter-spacing:-.02em;line-height:1}
+.proc__i h3{margin-top:14px;font-size:16.5px;font-weight:600;letter-spacing:-0.01em}
+.proc__i p{margin-top:8px;font-size:13.5px;line-height:1.75;color:var(--muted)}
+
+/* 06 사양표 */
+.tblwrap{border:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{min-width:640px;font-size:13.5px}
+.tbl thead th{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;color:var(--muted);text-align:left;
+  font-weight:500;padding:12px 14px;border-bottom:1px solid var(--line2);background:var(--panel);white-space:nowrap}
+.tbl td{padding:13px 14px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:baseline}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:rgba(255,255,255,.022);color:#fff}
+.tbl td:first-child{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--acc2);white-space:nowrap}
+.tbl td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tblnote{margin-top:12px;font-size:12.5px;color:var(--dim);line-height:1.7}
+
+/* 07 FAQ */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:20px 2px;
+  cursor:pointer;font-size:16px;font-weight:500;letter-spacing:-0.01em;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:0 0 auto;width:14px;height:14px;position:relative;margin-top:6px}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;background:var(--muted);transition:transform .25s,background .25s}
+.faq summary i::before{left:0;right:0;top:6px;height:1px}
+.faq summary i::after{top:0;bottom:0;left:6px;width:1px}
+.faq details[open] summary i::after{transform:scaleY(0)}
+.faq details[open] summary i::before{background:var(--acc)}
+.faq summary:hover{color:#fff}
+.faq p{padding:0 34px 22px 2px;color:var(--muted);font-size:14.5px;line-height:1.85;max-width:78ch}
+.faq p b{color:var(--ink2);font-weight:500}
+
+/* 08 문의 */
+.quote{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border:1px solid var(--line);background:var(--panel)}
+.quote__l{padding:clamp(24px,3vw,42px);border-right:1px solid var(--line);display:flex;flex-direction:column}
+.quote__l ul{margin-top:auto;padding-top:24px}
+.quote__l h2{font-size:clamp(24px,2.8vw,32px);line-height:1.28;letter-spacing:-0.02em;margin-top:12px}
+.quote__l p{margin-top:14px;color:var(--muted);font-size:14.5px;line-height:1.8}
+.quote__l ul{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.quote__l li{display:flex;gap:10px;font-size:13px;color:var(--ink2);font-family:var(--mono);letter-spacing:.02em}
+.quote__l li b{color:var(--acc);font-weight:600;flex:0 0 auto}
+.quote__note{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.75;color:var(--dim)}
+.quote__form{padding:clamp(22px,3vw,40px)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.field input,.field select,.field textarea{width:100%;background:#080a0e;border:1px solid var(--line2);color:var(--ink);
+  font-family:var(--sans);font-size:15px;padding:12px 13px;min-height:46px;border-radius:0;appearance:none;-webkit-appearance:none;
+  transition:border-color .2s,background .2s}
+.field textarea{min-height:92px;resize:vertical;line-height:1.6}
+.field input::placeholder,.field textarea::placeholder{color:#565c66}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--acc);background:#0b0e13}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238d939d' stroke-width='1.4' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;color:var(--ink)}
+.field select:invalid{color:#565c66}
+.quote__form .btn{width:100%;margin-top:4px}
+.formnote{margin-top:12px;font-size:11.5px;line-height:1.7;color:var(--dim);font-family:var(--mono);letter-spacing:.02em}
+
+/* 푸터 */
+.ft{border-top:1px solid var(--line);padding:clamp(38px,5vw,60px) 0 30px;background:#06070a}
+.ft__top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,52px)}
+.ft__brand b{font-size:19px;font-weight:600;letter-spacing:-0.01em}
+.ft__brand span{display:block;margin-top:7px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--dim)}
+.ft__brand p{margin-top:16px;font-size:13.5px;line-height:1.8;color:var(--muted);max-width:34ch}
+.ft h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--dim);font-weight:500;margin-bottom:12px}
+.ft__list li{margin-bottom:7px;font-size:13.5px;color:var(--ink2)}
+.ft__list li span{color:var(--dim);font-family:var(--mono);font-size:10px;letter-spacing:.1em;display:block;margin-top:2px}
+.ft__cta{border:1px solid var(--line2);padding:16px 16px 18px;background:rgba(255,255,255,.015)}
+.ft__cta p{font-size:13px;color:var(--muted);line-height:1.75}
+.ft__cta .btn{margin-top:12px;width:100%}
+.ft__bot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:clamp(30px,4vw,46px);
+  padding-top:18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--dim)}
+.ft__bot a{border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:1px;color:var(--muted)}
+.ft__bot a:hover{color:#fff}
+.ft__brand .sampleflag{display:inline-flex;align-items:center;gap:7px;width:fit-content;margin-top:0;border:1px solid rgba(255,91,31,.4);color:var(--acc2);
+  padding:5px 9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em}
+.sampleflag i{width:4px;height:4px;background:var(--acc);border-radius:50%}
+
+/* 모바일 하단바 */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:none;grid-template-columns:1fr 1fr;gap:1px;
+  background:var(--line2);border-top:1px solid var(--line2);padding-bottom:env(safe-area-inset-bottom)}
+.mbar a{background:#0b0d11;display:flex;align-items:center;justify-content:center;gap:7px;min-height:52px;
+  font-size:13.5px;font-weight:600;font-family:var(--mono);letter-spacing:.02em}
+.mbar a.pri{background:var(--acc);color:#0b0805}
+
+/* 등장 */
+html.js .rv{opacity:0;transform:translateY(16px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.js .rv{opacity:1;transform:none;transition:none}}
+
+/* 반응형 */
+@media (max-width:1080px){
+  .hd__nav a{padding:9px 10px;font-size:13.5px}
+  .hd__meta{display:none}
+  .sec__head{grid-template-columns:1fr}
+  .sec__aside{padding-top:0}
+  .quote{grid-template-columns:1fr}
+  .quote__l{border-right:0;border-bottom:1px solid var(--line)}
+  .work{grid-template-columns:1fr}
+  .work__side{grid-template-rows:auto auto}
+  .wfig--tall{grid-row:auto}
+  .cases{grid-template-columns:1fr}
+  .proc{grid-template-columns:1fr 1fr}
+  .grid3{grid-template-columns:1fr}
+  .sim__body{grid-template-columns:1fr}
+  .sim__fig{border-right:0;border-bottom:1px solid var(--line);min-height:0}
+}
+@media (max-width:860px){
+  .hd__nav{display:none}
+  .nav-toggle{display:flex}
+  .hd__cta .btn{display:none}
+  .brand span{display:none}
+}
+@media (max-width:620px){
+  :root{--hd:58px;--pad:16px}
+  body{font-size:15px}
+  .hero__in{padding-top:40px;padding-bottom:14px;min-height:calc(100svh - var(--hd) - 66px);justify-content:flex-start}
+  .hero h1{font-size:clamp(28px,8vw,34px);line-height:1.1}
+  .hero__lede{font-size:14.5px;margin-top:14px;line-height:1.7}
+  .hero__acts{margin-top:18px}
+  .hero__note{margin-top:12px}
+  .eyebrow{font-size:9px;letter-spacing:.12em;gap:7px;white-space:nowrap;margin-bottom:16px}
+  .eyebrow i{width:12px}
+  .hero__acts .btn{flex:1 1 auto;min-width:0;min-height:46px;padding:0 12px;font-size:13px}
+  .hud{padding:10px 12px 10px;margin-top:auto}
+  .hud__row--load,.hud__row--safe{display:none}
+  .hud__row{padding:6px 0}
+  .hud__row b{font-size:13px}
+  .hud__ctl button{min-height:32px}
+  .hud__hint{display:none}
+  .hstat{grid-template-columns:1fr;padding:11px 0 12px}
+  .hero__bar .wrap{grid-template-columns:repeat(4,1fr)}
+  .hstat{padding:10px 6px 11px;border-right:1px solid var(--line);border-top:0}
+  .hstat:nth-child(odd),.hstat:not(:first-child){padding-left:6px}
+  .hstat:nth-child(2n){border-right:1px solid var(--line)}
+  .hstat:last-child{border-right:0}
+  .hstat:nth-child(n+3){border-top:0}
+  .hstat b{font-size:11.5px;letter-spacing:0}
+  .hstat b em{font-size:11.5px;margin-right:2px}
+  .hstat span{font-size:7.5px;letter-spacing:.06em;white-space:nowrap}
+  .asm{height:300vh}
+  .asm__top{flex-direction:column;gap:12px;padding-top:calc(var(--hd) + 10px)}
+  .asm__lead{padding-top:0}
+  .asm__lead p{display:none}
+  .asm__bot{padding-bottom:12px;background:linear-gradient(transparent,rgba(7,8,11,.92) 26%)}
+  .asm__read{width:100%;justify-content:space-between;gap:6px;padding:9px 10px}
+  .asm__read div{min-width:0}
+  .asm__read b{font-size:14px}
+  .asm__steps{gap:4px}
+  .asm__steps li{font-size:9px;padding-left:6px;letter-spacing:0}
+  .asm__steps li span{font-size:8px}
+  .asm__cap{font-size:12.5px;line-height:1.55}
+  .sim__tabs{grid-template-columns:1fr}
+  .sim__view text{display:none}
+  .sim__fig{padding:10px 8px}
+  .sim__cap{font-size:8.5px;letter-spacing:.06em}
+  .sim__tab{padding:11px 13px;flex-direction:row;align-items:center;justify-content:space-between}
+  .sim__tab b{font-size:13.5px}
+  .grid3{grid-template-columns:1fr}
+  .proc{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  .ft__top{grid-template-columns:1fr}
+  .mbar{display:grid}
+  body{padding-bottom:calc(52px + env(safe-area-inset-bottom))}
+  .ft{padding-bottom:26px}
+  .hud__hint{font-size:8.5px}
+  .card h3{font-size:17px}
+  .quote__l,.quote__form{padding:20px 16px}
+  .faq summary{font-size:15px;padding:17px 2px}
+  .faq p{padding-right:14px;font-size:13.8px}
+}
+</style>
+<noscript><style>.rv{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body id="top">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="wm" aria-hidden="true"></div>
+
+<div class="pv">
+  <div class="wrap pv__in">
+    <span class="pv__l"><b>PAGEON</b><i class="pv__sep" aria-hidden="true"></i>72시간 무료 시안 <em>— 결제 전 확인용 · 이도현님 전용</em></span>
+    <a href="https://pageon-kr.github.io/" target="_blank" rel="noopener">pageon-kr.github.io</a>
+  </div>
+</div>
+
+<header class="hd" id="hd">
+  <div class="wrap hd__in">
+    <a class="brand" href="#top" aria-label="이도현 무대제작 홈">
+      <b>이도현 무대제작</b><span>STAGE / TRUSS / RIG</span>
+    </a>
+    <nav class="hd__nav" aria-label="주요 메뉴">
+      <a href="#structure">구조</a>
+      <a href="#assembly">조립</a>
+      <a href="#simulator">시뮬레이터</a>
+      <a href="#work">작업</a>
+      <a href="#spec">사양</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="hd__cta">
+      <span class="hd__meta"><i></i>2026 · PAJU / SEOUL</span>
+      <a class="btn btn--pri btn--sm" href="#quote">구조 상담</a>
+      <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" aria-hidden="true">
+  <div class="mnav__p">
+    <div class="mnav__top"><b>이도현 무대제작</b><button id="navClose" aria-label="메뉴 닫기" style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted)">CLOSE ✕</button></div>
+    <a href="#structure">구조 <span>01</span></a>
+    <a href="#assembly">조립 <span>02</span></a>
+    <a href="#simulator">시뮬레이터 <span>03</span></a>
+    <a href="#work">작업 <span>04</span></a>
+    <a href="#process">진행 <span>05</span></a>
+    <a href="#spec">사양 <span>06</span></a>
+    <a href="#faq">FAQ <span>07</span></a>
+    <a class="btn btn--pri" href="#quote">구조 상담</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <canvas class="hero__cv" id="rig" aria-hidden="true"></canvas>
+  <div class="hero__veil" aria-hidden="true"></div>
+
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <p class="eyebrow"><b>STAGE FABRICATION</b><i></i>TRUSS · RIGGING · INSTALL</p>
+      <h1>무대를 세우는 일은,<br><span class="hl">계산</span>에서 시작된다.</h1>
+      <p class="hero__lede">공연·페스티벌·기업행사·전시를 위한 <b>알루미늄 트러스</b>와 가설 무대 구조물. 하중을 계산하고, 도면을 뽑고, 현장에서 조립해 철거까지 맡습니다.</p>
+      <div class="hero__acts">
+        <a class="btn btn--pri" href="#quote">구조 상담 받기
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="#simulator">구조 시뮬레이터</a>
+      </div>
+      <p class="hero__note">경기도 파주 · 수도권 현장 대응</p>
+    </div>
+
+    <aside class="hud" aria-label="리깅 데모 컨트롤">
+      <div class="hud__hd"><b>RIG CONTROL</b><span class="hud__live"><i></i>LIVE DEMO</span></div>
+      <div class="hud__row"><span>TRIM HEIGHT</span><b id="hudmm">8,120<i>mm</i></b></div>
+      <div class="hud__bar" aria-hidden="true"><i id="hudbar"></i></div>
+      <div class="hud__row"><span>STATE</span><b id="hudstate">HOLD</b></div>
+      <div class="hud__row hud__row--load"><span>PICKUP</span><b>8 × 1,050<i>kg</i></b></div>
+      <div class="hud__row hud__row--safe"><span>SAFETY FACTOR</span><b>8 : 1</b></div>
+      <div class="hud__ctl">
+        <button id="rigUp" type="button" aria-label="트러스 올리기">RIG ↑</button>
+        <button id="rigDown" type="button" aria-label="트러스 내리기">RIG ↓</button>
+        <button id="rigFocus" type="button" aria-pressed="true" aria-label="스포트라이트 자동 스윕 전환">FOCUS</button>
+      </div>
+      <p class="hud__hint"><span>DRAG / TAP TO AIM</span><span>DEMO ONLY</span></p>
+    </aside>
+  </div>
+
+  <div class="hero__bar">
+    <div class="wrap">
+      <div class="hstat"><b><em>24</em>m</b><span>Max span</span></div>
+      <div class="hstat"><b><em>8,400</em>kg</b><span>Design load</span></div>
+      <div class="hstat"><b>AL 6082-T6</b><span>Material</span></div>
+      <div class="hstat"><b><em>72</em>h</b><span>Drawing reply</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 STRUCTURE -->
+<section class="sec sec--line" id="structure">
+  <div class="wrap">
+    <div class="sec__head">
+      <div class="sec__aside"><span class="k">01 — STRUCTURE</span></div>
+      <div>
+        <h2>트러스는 장식이 아니라 <em>구조</em>입니다.</h2>
+        <p>무대가 무너지는 이유는 대부분 하중 계산이 아니라, 계산하지 않은 하중입니다. 조명·LED·스피커·연출 인원까지 전부 올린 뒤의 무게를 기준으로 스팬과 인양 포인트를 잡습니다.</p>
+      </div>
+    </div>
+    <div class="grid3">
+      <article class="card rv">
+        <span class="card__n">PARAM / 01</span>
+        <h3>스팬 <span>SPAN</span></h3>
+        <p>트러스 길이가 길어질수록 중앙 처짐과 진동이 커집니다. 처짐 한계 L/200을 기준으로 단면과 중간 서포트 위치를 정합니다.</p>
+        <i class="card__line"></i>
+      </article>
+      <article class="card rv">
+        <span class="card__n">PARAM / 02</span>
+        <h3>하중 <span>LOAD</span></h3>
+        <p>트러스 자중, 조명·영상 장비, 인양 동하중을 더해 포인트당 허용 하중을 역산합니다. 장비 목록이 바뀌면 계산도 다시 합니다.</p>
+        <i class="card__line"></i>
+      </article>
+      <article class="card rv">
+        <span class="card__n">PARAM / 03</span>
+        <h3>인양 <span>RIGGING</span></h3>
+        <p>4점·8점 체인블록 인양, 안전율 8:1. 인양 중 수평 오차와 편하중을 현장에서 다시 확인하고, 필요하면 지선으로 고정합니다.</p>
+        <i class="card__line"></i>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 02 ASSEMBLY -->
+<section class="asm" id="assembly">
+  <div class="asm__pin">
+    <div class="asm__grid" aria-hidden="true"></div>
+    <canvas class="asm__cv" id="asmCv" aria-hidden="true"></canvas>
+
+    <div class="wrap asm__top">
+      <div class="asm__lead">
+        <span class="k">02 — ASSEMBLY</span>
+        <h2>현장에서 8시간,<br>도면에서는 3일.</h2>
+        <p>스크롤하면 조립 순서대로 구조물이 올라갑니다. 실제 시공도 이 순서로 진행합니다.</p>
+      </div>
+      <div class="asm__read" aria-hidden="true">
+        <div><span>SPAN</span><b id="asmSpan">0</b><i>mm</i></div>
+        <div><span>HEIGHT</span><b id="asmH">0</b><i>mm</i></div>
+        <div><span>MAX LOAD</span><b id="asmLoad">0</b><i>kg</i></div>
+      </div>
+    </div>
+
+    <div class="wrap asm__bot">
+      <ol class="asm__steps" id="asmSteps">
+        <li data-i="0"><span>01</span>베이스</li>
+        <li data-i="1"><span>02</span>타워</li>
+        <li data-i="2"><span>03</span>스팬</li>
+        <li data-i="3"><span>04</span>브레이싱</li>
+        <li data-i="4"><span>05</span>하중 시험</li>
+      </ol>
+      <p class="asm__cap" id="asmCap">스크롤해서 조립을 시작하세요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 SIMULATOR -->
+<section class="sec sec--line" id="simulator">
+  <div class="wrap">
+    <div class="sec__head">
+      <div class="sec__aside"><span class="k">03 — SIMULATOR</span></div>
+      <div>
+        <h2>무대 유형을 고르면, <em>사양</em>이 바뀝니다.</h2>
+        <p>세 가지 기본 유형의 표준 사양입니다. 실제 프로젝트는 스팬·하중·현장 조건으로 다시 계산합니다.</p>
+      </div>
+    </div>
+
+    <div class="sim">
+      <div class="sim__tabs" role="tablist" aria-label="무대 유형">
+        <button class="sim__tab" role="tab" id="tab-concert" aria-controls="view-concert" aria-selected="true" tabindex="0">
+          <span>TYPE / A</span><b>콘서트 대형 트러스</b>
+        </button>
+        <button class="sim__tab" role="tab" id="tab-conference" aria-controls="view-conference" aria-selected="false" tabindex="-1">
+          <span>TYPE / B</span><b>기업행사·컨퍼런스 백월</b>
+        </button>
+        <button class="sim__tab" role="tab" id="tab-popup" aria-controls="view-popup" aria-selected="false" tabindex="-1">
+          <span>TYPE / C</span><b>팝업·전시 모듈러</b>
+        </button>
+      </div>
+
+      <div class="sim__body">
+        <div class="sim__fig">
+          <div class="sim__view" id="view-concert" role="tabpanel" aria-labelledby="tab-concert">
+            <svg viewBox="0 0 640 380" role="img" aria-label="콘서트 대형 트러스 입면 도면">
+              <defs>
+                <pattern id="latA" width="40" height="30" patternUnits="userSpaceOnUse">
+                  <path d="M0 30L20 0L40 30" stroke="#6b7481" stroke-width="1.1" fill="none"/>
+                  <path d="M0 0V30M40 0V30" stroke="#6b7481" stroke-width=".9" fill="none"/>
+                </pattern>
+                <pattern id="latAv" width="32" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(90)">
+                  <path d="M0 40L16 0L32 40" stroke="#6b7481" stroke-width="1.1" fill="none"/>
+                  <path d="M0 0V40M32 0V40" stroke="#6b7481" stroke-width=".9" fill="none"/>
+                </pattern>
+                <linearGradient id="bmA" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ff9a52" stop-opacity=".55"/>
+                  <stop offset="1" stop-color="#ff5b1f" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="340" x2="640" y2="340" stroke="#2a303a" stroke-width="1"/>
+              <g stroke="#6f7986" fill="none" stroke-width="1">
+                <line x1="60" y1="340" x2="60" y2="96" class="ln" pathLength="1" style="--i:0" stroke-opacity=".25"/>
+              </g>
+              <rect x="52" y="96" width="30" height="244" fill="url(#latAv)" class="fl" style="--i:2"/>
+              <rect x="52" y="96" width="30" height="244" fill="none" stroke="#c6cfd9" stroke-width="2.4" class="ln" pathLength="1" style="--i:0"/>
+              <rect x="558" y="96" width="30" height="244" fill="url(#latAv)" class="fl" style="--i:2"/>
+              <rect x="558" y="96" width="30" height="244" fill="none" stroke="#c6cfd9" stroke-width="2.4" class="ln" pathLength="1" style="--i:0"/>
+              <rect x="52" y="94" width="536" height="30" fill="url(#latA)" class="fl" style="--i:3"/>
+              <rect x="52" y="94" width="536" height="30" fill="none" stroke="#eef2f6" stroke-width="2.6" class="ln" pathLength="1" style="--i:1"/>
+              <rect x="96" y="164" width="448" height="22" fill="url(#latA)" class="fl" style="--i:4"/>
+              <rect x="96" y="164" width="448" height="22" fill="none" stroke="#98a3b0" stroke-width="2" class="ln" pathLength="1" style="--i:2"/>
+              <g stroke="#7c8795" stroke-width="1.4" fill="none">
+                <path d="M264 186v64" class="ln" pathLength="1" style="--i:3"/>
+                <path d="M320 186v86" class="ln" pathLength="1" style="--i:3"/>
+                <path d="M376 186v64" class="ln" pathLength="1" style="--i:3"/>
+              </g>
+              <g fill="#151a21" stroke="#8b96a3" stroke-width="1.4">
+                <rect x="252" y="250" width="24" height="52" class="fl" style="--i:5"/>
+                <rect x="308" y="272" width="24" height="46" class="fl" style="--i:5"/>
+                <rect x="364" y="250" width="24" height="52" class="fl" style="--i:5"/>
+              </g>
+              <g class="fl" style="--i:4">
+                <polygon points="196,124 206,124 262,340 130,340" fill="url(#bmA)"/>
+                <polygon points="416,124 426,124 482,340 350,340" fill="url(#bmA)"/>
+                <rect x="190" y="118" width="20" height="7" fill="#c9d2db"/><rect x="410" y="118" width="20" height="7" fill="#c9d2db"/>
+              </g>
+              <rect x="150" y="312" width="340" height="28" fill="none" stroke="#8b96a3" stroke-width="1.6" class="ln" pathLength="1" style="--i:5"/>
+              <g class="fl" style="--i:6">
+                <line x1="52" y1="360" x2="588" y2="360" stroke="#ff5b1f" stroke-width="1" stroke-dasharray="3 3"/>
+                <path d="M52 356v8M588 356v8" stroke="#ff5b1f" stroke-width="1"/>
+                <text x="320" y="374" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#ff8a4c" letter-spacing="1.5">SPAN 24,000</text>
+                <text x="612" y="220" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#8d939d" letter-spacing="1.5" transform="rotate(90 612 220)">H 12,000</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="sim__view" id="view-conference" role="tabpanel" aria-labelledby="tab-conference" hidden>
+            <svg viewBox="0 0 640 380" role="img" aria-label="컨퍼런스 백월 프레임 입면 도면">
+              <defs>
+                <pattern id="latB" width="36" height="26" patternUnits="userSpaceOnUse">
+                  <path d="M0 26L18 0L36 26" stroke="#6b7481" stroke-width="1" fill="none"/>
+                  <path d="M0 0V26M36 0V26" stroke="#6b7481" stroke-width=".8" fill="none"/>
+                </pattern>
+                <linearGradient id="bmB" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ff9a52" stop-opacity=".5"/><stop offset="1" stop-color="#ff5b1f" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="340" x2="640" y2="340" stroke="#2a303a" stroke-width="1"/>
+              <rect x="100" y="84" width="440" height="26" fill="url(#latB)" class="fl" style="--i:3"/>
+              <rect x="100" y="84" width="440" height="26" fill="none" stroke="#eef2f6" stroke-width="2.4" class="ln" pathLength="1" style="--i:1"/>
+              <rect x="104" y="110" width="432" height="230" fill="url(#latB)" class="fl" style="--i:4"/>
+              <rect x="104" y="110" width="432" height="230" fill="none" stroke="#c6cfd9" stroke-width="2.4" class="ln" pathLength="1" style="--i:0"/>
+              <rect x="124" y="130" width="392" height="190" fill="#0d1117" stroke="#7c8795" stroke-width="1.2" class="fl" style="--i:5"/>
+              <g stroke="#242b35" stroke-width="1" class="fl" style="--i:6">
+                <path d="M173 130v190M222 130v190M271 130v190M320 130v190M369 130v190M418 130v190M467 130v190M124 178h392M124 226h392M124 274h392"/>
+              </g>
+              <rect x="88" y="110" width="16" height="230" fill="none" stroke="#98a3b0" stroke-width="2" class="ln" pathLength="1" style="--i:2"/>
+              <rect x="536" y="110" width="16" height="230" fill="none" stroke="#98a3b0" stroke-width="2" class="ln" pathLength="1" style="--i:2"/>
+              <rect x="112" y="312" width="416" height="28" fill="none" stroke="#8b96a3" stroke-width="1.6" class="ln" pathLength="1" style="--i:4"/>
+              <rect x="286" y="268" width="64" height="44" fill="none" stroke="#98a3b0" stroke-width="1.4" class="fl" style="--i:6"/>
+              <g class="fl" style="--i:6">
+                <polygon points="200,110 210,110 250,240 168,240" fill="url(#bmB)"/>
+                <line x1="104" y1="356" x2="536" y2="356" stroke="#ff5b1f" stroke-width="1" stroke-dasharray="3 3"/>
+                <text x="320" y="372" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#ff8a4c" letter-spacing="1.5">12,000 × 6,000</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="sim__view" id="view-popup" role="tabpanel" aria-labelledby="tab-popup" hidden>
+            <svg viewBox="0 0 640 380" role="img" aria-label="모듈러 전시 부스 입면 도면">
+              <defs>
+                <pattern id="latC" width="30" height="26" patternUnits="userSpaceOnUse">
+                  <path d="M0 26L15 0L30 26" stroke="#6b7481" stroke-width="1" fill="none"/>
+                  <path d="M0 0V26M30 0V26" stroke="#6b7481" stroke-width=".8" fill="none"/>
+                </pattern>
+                <linearGradient id="bmC" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ff9a52" stop-opacity=".45"/><stop offset="1" stop-color="#ff5b1f" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="340" x2="640" y2="340" stroke="#2a303a" stroke-width="1"/>
+              <rect x="84" y="150" width="480" height="20" fill="url(#latC)" class="fl" style="--i:3"/>
+              <rect x="84" y="150" width="480" height="20" fill="none" stroke="#eef2f6" stroke-width="2.2" class="ln" pathLength="1" style="--i:1"/>
+              <g stroke="#98a3b0" stroke-width="2" fill="none">
+                <rect x="90" y="200" width="150" height="140" class="ln" pathLength="1" style="--i:2"/>
+                <rect x="250" y="200" width="150" height="140" class="ln" pathLength="1" style="--i:2.6"/>
+                <rect x="410" y="200" width="150" height="140" class="ln" pathLength="1" style="--i:3.2"/>
+              </g>
+              <g fill="url(#latC)" class="fl" style="--i:4">
+                <rect x="90" y="200" width="150" height="140"/>
+                <rect x="250" y="200" width="150" height="140"/>
+                <rect x="410" y="200" width="150" height="140"/>
+              </g>
+              <g stroke="#7c8795" stroke-width="1.6" fill="none">
+                <path d="M90 150v50M240 150v50M250 150v50M400 150v50M410 150v50M560 150v50" class="ln" pathLength="1" style="--i:4"/>
+              </g>
+              <g class="fl" style="--i:6">
+                <polygon points="300,170 310,170 345,300 265,300" fill="url(#bmC)"/>
+                <line x1="90" y1="356" x2="560" y2="356" stroke="#ff5b1f" stroke-width="1" stroke-dasharray="3 3"/>
+                <text x="325" y="372" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#ff8a4c" letter-spacing="1.5">3 MODULE · 3,000 × 3,000</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="sim__cap"><span>ELEVATION / SCALE NTS</span><span>AL 6082-T6</span></div>
+        </div>
+
+        <div class="sim__spec">
+          <h3>STANDARD SPEC</h3>
+          <p class="big" id="specTitle">콘서트 대형 트러스</p>
+          <div class="spec"><span>Span</span><b id="sSpan">24,000<i>mm</i></b></div>
+          <div class="spec"><span>Truss top</span><b id="sHeight">12,000<i>mm</i></b></div>
+          <div class="spec"><span>Allowable load</span><b id="sLoad">8,400<i>kg</i></b></div>
+          <div class="spec"><span>Section</span><b id="sSec">520 × 520<i>mm</i></b></div>
+          <div class="spec"><span>Pickup</span><b id="sPick">8점 · 1t</b></div>
+          <div class="spec"><span>Install</span><b id="sTime">3일 / 철거 1일</b></div>
+          <div class="spec"><span>Material</span><b id="sMat">AL 6082-T6</b></div>
+          <p class="sim__note">표준 사양 예시입니다. 실제 허용 하중은 스팬·지지 조건·인양 방식에 따라 달라지며, 계약 전 구조 도면으로 확정합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 WORK -->
+<section class="sec sec--line" id="work">
+  <div class="wrap">
+    <div class="sec__head">
+      <div class="sec__aside"><span class="k">04 — WORK</span></div>
+      <div>
+        <h2>만들고, 세우고, <em>내립니다</em>.</h2>
+        <p>제작실에서 사전 조립해 간섭을 먼저 확인하고, 현장에서는 도면 순서대로 올립니다. 철거 계획까지 처음에 같이 잡습니다.</p>
+      </div>
+    </div>
+
+    <div class="work">
+      <figure class="wfig wfig--tall rv">
+        <img src="assets/hero-truss.jpg" alt="어두운 공연장 상공에 인양된 알루미늄 트러스 그리드와 스포트라이트" loading="lazy" width="1536" height="864">
+        <figcaption><span>FIG.02 — MAIN TRUSS GRID / SPOT BEAMS</span><span>REFERENCE</span></figcaption>
+      </figure>
+      <div class="work__side">
+        <figure class="wfig rv">
+          <img src="assets/workshop-welding.jpg" alt="제작실에서 알루미늄 트러스 접합부를 용접하는 현장" loading="lazy" width="1440" height="1080">
+          <figcaption><span>FIG.03 — PRE-ASSEMBLY / WELD</span><span>REFERENCE</span></figcaption>
+        </figure>
+        <div class="work__note rv">
+          <span class="k">FIELD NOTE</span>
+          <p><b>사전 조립이 현장 시간을 줄입니다.</b> 공장에서 한 번 세워보면 볼트 구멍과 배선 위치가 어긋난 채로 현장에 나가는 일을 막을 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cases">
+      <article class="case rv">
+        <p class="case__t">CASE / OUTDOOR</p>
+        <h3>아웃도어 페스티벌 스팬</h3>
+        <p>지선 고정과 풍하중 기준을 먼저 정하고, 기상 기준을 넘으면 철거하는 조건을 계약서에 넣습니다.</p>
+        <ul class="chips"><li>풍하중 대응</li><li>지선·앵커</li><li>우천 철거 계획</li></ul>
+      </article>
+      <article class="case rv">
+        <p class="case__t">CASE / CORPORATE</p>
+        <h3>컨퍼런스 백월 + LED</h3>
+        <p>백월 프레임에 LED 월과 조명 바를 얹는 구성. 전원·신호 배선 동선을 도면에 같이 표시합니다.</p>
+        <ul class="chips"><li>12시간 설치</li><li>LED 마운트</li><li>야간 철거</li></ul>
+      </article>
+      <article class="case rv">
+        <p class="case__t">CASE / EXHIBITION</p>
+        <h3>모듈러 전시 부스</h3>
+        <p>3,000mm 모듈을 반복 사용해 규격 케이스로 운송합니다. 2인 1조로 4시간 안에 조립되는 구성.</p>
+        <ul class="chips"><li>반복 사용</li><li>규격 운송</li><li>2인 조립</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 05 PROCESS -->
+<section class="sec sec--line" id="process">
+  <div class="wrap">
+    <div class="sec__head">
+      <div class="sec__aside"><span class="k">05 — PROCESS</span></div>
+      <div>
+        <h2>네 단계, <em>한 팀</em>.</h2>
+        <p>설계·제작·시공을 나눠 맡기면 책임 경계에서 문제가 생깁니다. 상담부터 철거까지 같은 팀이 진행합니다.</p>
+      </div>
+    </div>
+    <div class="proc">
+      <article class="proc__i rv"><p class="proc__n">01</p><h3>상담·실측</h3><p>현장 답사로 반입 동선, 전원, 앵커 가능 여부, 천장 리깅 포인트를 확인합니다.</p></article>
+      <article class="proc__i rv"><p class="proc__n">02</p><h3>구조 계산·도면</h3><p>하중 산정과 인양 계획을 세우고 평면·입면·측면 3면 도면을 만듭니다.</p></article>
+      <article class="proc__i rv"><p class="proc__n">03</p><h3>제작·사전 조립</h3><p>공장에서 먼저 조립해 간섭과 볼트 구멍 위치를 확인한 뒤 출고합니다.</p></article>
+      <article class="proc__i rv"><p class="proc__n">04</p><h3>운송·설치·철거</h3><p>차량·인력·장비 계획을 포함해 설치하고, 철거와 반출까지 마무리합니다.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 06 SPEC -->
+<section class="sec sec--line" id="spec">
+  <div class="wrap">
+    <div class="sec__head">
+      <div class="sec__aside"><span class="k">06 — INVENTORY</span></div>
+      <div>
+        <h2>보유 트러스 <em>규격</em>.</h2>
+        <p>표준 재고 규격입니다. 프로젝트에 따라 주문 제작하며, 기존 트러스와의 호환도 규격 확인 후 가능합니다.</p>
+      </div>
+    </div>
+    <div class="tblwrap rv">
+      <table class="tbl">
+        <thead>
+          <tr><th>CODE</th><th>단면</th><th>표준 길이</th><th>최대 스팬</th><th>허용 하중</th><th>용도</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>BT-400</td><td>400 × 400 mm</td><td class="num">3,000 mm</td><td class="num">16,000 mm</td><td class="num">900 kg</td><td>메인·서브 트러스</td></tr>
+          <tr><td>BT-520</td><td>520 × 520 mm</td><td class="num">3,000 mm</td><td class="num">18,000 mm</td><td class="num">1,400 kg</td><td>대형 스팬</td></tr>
+          <tr><td>BT-300</td><td>300 × 300 mm</td><td class="num">2,500 mm</td><td class="num">12,000 mm</td><td class="num">600 kg</td><td>백월·조명 바</td></tr>
+          <tr><td>CT-400R</td><td>Ø400 원형</td><td class="num">2,000 mm</td><td class="num">10,000 mm</td><td class="num">450 kg</td><td>원형·특수 연출</td></tr>
+          <tr><td>GS-1000</td><td>1,000 × 1,000 타워</td><td class="num">2,000 mm</td><td class="num">최대 높이 12,000 mm</td><td class="num">2,000 kg / 기둥</td><td>그라운드 서포트</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tblnote">※ 위 수치는 표준 사양 예시입니다. 실제 허용 하중은 스팬·지지 조건·인양 방식·장비 배치에 따라 달라지며, 계약 전 구조 도면으로 확정합니다.</p>
+  </div>
+</section>
+
+<!-- 07 FAQ -->
+<section class="sec sec--line" id="faq">
+  <div class="wrap">
+    <div class="sec__head">
+      <div class="sec__aside"><span class="k">07 — FAQ</span></div>
+      <div><h2>자주 받는 질문.</h2></div>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>견적과 도면은 얼마나 걸리나요?<i aria-hidden="true"></i></summary>
+        <p>현장 조건과 장비 목록이 정리되면 <b>72시간 안에 구조 도면과 견적</b>을 보내드립니다. 행사 일정이 급하면 먼저 가능한 범위와 일정을 말씀드리고, 무리한 일정은 잡지 않습니다.</p>
+      </details>
+      <details>
+        <summary>야외 행사도 가능한가요?<i aria-hidden="true"></i></summary>
+        <p>가능합니다. 다만 <b>풍하중·지반·지선 고정 조건</b>을 먼저 확인하고, 기상 기준을 넘으면 철거하는 조건을 계약서에 넣습니다. 우천 시 배수와 전기 안전 계획도 함께 세웁니다.</p>
+      </details>
+      <details>
+        <summary>기존에 쓰던 트러스와 호환되나요?<i aria-hidden="true"></i></summary>
+        <p>단면 규격과 핀·볼트 방식을 확인하면 대부분 호환됩니다. 사진과 실측 치수를 보내주시면 기존 재고에 맞춰 설계합니다.</p>
+      </details>
+      <details>
+        <summary>설치·철거 인력도 포함인가요?<i aria-hidden="true"></i></summary>
+        <p>두 가지로 나눠 견적합니다. <b>운송·설치·철거 포함</b>과 <b>구조물 제작·납품만</b>. 현장 여건상 크레인이나 추가 인력이 필요하면 미리 금액을 알려드립니다.</p>
+      </details>
+      <details>
+        <summary>당일 설치도 되나요?<i aria-hidden="true"></i></summary>
+        <p>소형 모듈러·백월은 4~12시간 안에 가능합니다. 대형 스팬은 안전상 <b>최소 하루 전 반입과 사전 조립</b>을 권합니다.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 08 QUOTE -->
+<section class="sec sec--line" id="quote">
+  <div class="wrap">
+    <div class="quote rv">
+      <div class="quote__l">
+        <span class="k">08 — CONTACT</span>
+        <h2>행사 정보를 남겨주시면<br>도면 조건부터 정리합니다.</h2>
+        <p>스팬과 높이를 모르셔도 됩니다. 장소와 행사 성격만 알려주시면 필요한 규격을 역으로 제안합니다.</p>
+        <ul>
+          <li><b>01</b> 행사·장소 확인</li>
+          <li><b>02</b> 구조 사양 제안</li>
+          <li><b>03</b> 도면·견적 회신 (72h)</li>
+        </ul>
+        <p class="quote__note">행사 일정이 급하시면 폼에 날짜를 적어주세요. 가능한 범위부터 먼저 회신드립니다.</p>
+      </div>
+      <form class="quote__form" id="quoteForm" novalidate>
+        <div class="frow">
+          <div class="field">
+            <label for="qType">행사 유형</label>
+            <select id="qType" name="type" required>
+              <option value="" selected disabled>선택</option>
+              <option>콘서트·공연</option>
+              <option>페스티벌·야외</option>
+              <option>기업행사·컨퍼런스</option>
+              <option>전시·팝업</option>
+              <option>기타</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="qDate">행사 일시</label>
+            <input id="qDate" name="date" type="date">
+          </div>
+        </div>
+        <div class="frow">
+          <div class="field">
+            <label for="qPlace">장소</label>
+            <input id="qPlace" name="place" type="text" placeholder="예) 파주 운정 컨벤션홀" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="qSize">필요 스팬 · 높이</label>
+            <input id="qSize" name="size" type="text" placeholder="예) 12m × 6m (모르면 비워두세요)" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="qMsg">행사 내용</label>
+          <textarea id="qMsg" name="msg" placeholder="장비 구성, 반입 조건, 설치 가능 시간 등"></textarea>
+        </div>
+        <div class="frow">
+          <div class="field">
+            <label for="qName">성함</label>
+            <input id="qName" name="name" type="text" placeholder="성함" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="qTel">연락처</label>
+            <input id="qTel" name="tel" type="tel" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel">
+          </div>
+        </div>
+        <button class="btn btn--pri" type="submit">상담 접수하기
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="formnote">시안 단계에서는 실제로 전송되지 않습니다. 확정 후 접수 폼·알림이 연결됩니다.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__top">
+      <div class="ft__brand">
+        <b>이도현 무대제작</b>
+        <span>STAGE FABRICATION / TRUSS / RIGGING</span>
+        <p>공연·페스티벌·기업행사·전시용 알루미늄 트러스와 가설 무대 구조물을 설계·제작·시공합니다.</p>
+        <p style="margin-top:14px"><span class="sampleflag"><i></i>이도현님 전용 시안</span></p>
+      </div>
+      <div>
+        <h4>SCOPE</h4>
+        <ul class="ft__list">
+          <li>알루미늄 트러스 설계·제작</li>
+          <li>가설 무대·그라운드 서포트</li>
+          <li>리깅·백월 프레임 시공</li>
+          <li>전시 모듈러 구조물</li>
+        </ul>
+      </div>
+      <div>
+        <h4>CONTACT</h4>
+        <div class="ft__cta">
+          <p>연락처와 카카오톡 채널은 <b style="color:var(--ink2)">확정 시 고객사 번호로 연결</b>됩니다. 이 시안에는 실제 번호가 표시되지 않습니다.</p>
+          <a class="btn btn--ghost btn--sm" href="#quote">상담 폼으로 이동</a>
+        </div>
+      </div>
+    </div>
+    <div class="ft__bot">
+      <span>© 2026 이도현 무대제작 — 72시간 무료 시안 · 상호·사업자 정보는 확정 시 반영</span>
+      <span>DESIGNED BY <a href="https://pageon-kr.github.io/" target="_blank" rel="noopener">PAGEON</a></span>
+    </div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="빠른 이동">
+  <a href="#spec">표준 사양</a>
+  <a class="pri" href="#quote">구조 상담</a>
+</nav>
+
+<script>
+(function(){
+  'use strict';
+  var doc = document, root = doc.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+  function lerp(a,b,t){ return a+(b-a)*t; }
+  function ease(t){ t=clamp(t,0,1); return 1-Math.pow(1-t,3); }
+  function easeIO(t){ t=clamp(t,0,1); return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; }
+
+  /* ── 시안 보호 ───────────────────────────── */
+  function inField(t){ return !!(t && t.closest && t.closest('input,textarea,select')); }
+  doc.addEventListener('contextmenu', function(e){
+    if (inField(e.target)) return;
+    e.preventDefault();
+  });
+  doc.addEventListener('dragstart', function(e){
+    if (inField(e.target)) return;
+    e.preventDefault();
+  });
+
+  /* ── 헤더 · 모바일 메뉴 ───────────────────── */
+  var mn = doc.getElementById('mnav'), nb = doc.getElementById('navToggle'), nc = doc.getElementById('navClose');
+  function menu(open){
+    if (!mn) return;
+    mn.classList.toggle('is-open', open);
+    mn.setAttribute('aria-hidden', open ? 'false' : 'true');
+    nb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    doc.body.style.overflow = open ? 'hidden' : '';
+  }
+  if (nb) nb.addEventListener('click', function(){ menu(!mn.classList.contains('is-open')); });
+  if (nc) nc.addEventListener('click', function(){ menu(false); });
+  if (mn) mn.addEventListener('click', function(e){
+    if (e.target === mn || e.target.closest('a')) menu(false);
+  });
+  doc.addEventListener('keydown', function(e){ if (e.key === 'Escape') menu(false); });
+
+  /* ── 등장 ───────────────────────────────── */
+  var rv = [].slice.call(doc.querySelectorAll('.rv'));
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    rv.forEach(function(el){ io.observe(el); });
+  } else {
+    rv.forEach(function(el){ el.classList.add('on'); });
+  }
+
+  /* ── 트러스 드로잉 헬퍼 ──────────────────── */
+  function trussH(c, x1, x2, y, h, alpha, warm){
+    var n = Math.max(4, Math.round((x2 - x1) / Math.max(18, h * 1.25)));
+    var step = (x2 - x1) / n;
+    c.lineCap = 'butt';
+    c.lineJoin = 'miter';
+    c.strokeStyle = warm ? 'rgba(190,186,180,' + (0.5 * alpha) + ')' : 'rgba(170,184,198,' + (0.5 * alpha) + ')';
+    c.lineWidth = Math.max(0.9, h * 0.055);
+    c.beginPath();
+    var i, j, xa, xb;
+    for (i = 0; i < n; i++) {
+      xa = x1 + i * step; xb = xa + step;
+      if (i % 2 === 0) { c.moveTo(xa, y - h / 2); c.lineTo(xb, y + h / 2); }
+      else { c.moveTo(xa, y + h / 2); c.lineTo(xb, y - h / 2); }
+    }
+    for (j = 0; j <= n; j++) { c.moveTo(x1 + j * step, y - h / 2); c.lineTo(x1 + j * step, y + h / 2); }
+    c.stroke();
+
+    var g = c.createLinearGradient(0, y - h / 2, 0, y + h / 2);
+    g.addColorStop(0, 'rgba(238,244,250,' + (0.95 * alpha) + ')');
+    g.addColorStop(0.42, 'rgba(158,170,183,' + (0.85 * alpha) + ')');
+    g.addColorStop(1, 'rgba(84,94,106,' + (0.8 * alpha) + ')');
+    c.strokeStyle = g;
+    c.lineWidth = Math.max(2, h * 0.13);
+    c.beginPath();
+    c.moveTo(x1, y - h / 2); c.lineTo(x2, y - h / 2);
+    c.moveTo(x1, y + h / 2); c.lineTo(x2, y + h / 2);
+    c.stroke();
+
+    c.fillStyle = 'rgba(226,236,246,' + (0.8 * alpha) + ')';
+    for (j = 0; j <= n; j++) {
+      var xn = x1 + j * step;
+      c.fillRect(xn - 1.5, y - h / 2 - 1.5, 3, 3);
+      c.fillRect(xn - 1.5, y + h / 2 - 1.5, 3, 3);
+    }
+  }
+  function trussV(c, x, y1, y2, w, alpha){
+    var n = Math.max(3, Math.round((y2 - y1) / Math.max(20, w * 1.35)));
+    var step = (y2 - y1) / n;
+    c.lineCap = 'butt';
+    c.strokeStyle = 'rgba(170,184,198,' + (0.5 * alpha) + ')';
+    c.lineWidth = Math.max(0.9, w * 0.06);
+    c.beginPath();
+    var i, j, ya, yb;
+    for (i = 0; i < n; i++) {
+      ya = y1 + i * step; yb = ya + step;
+      if (i % 2 === 0) { c.moveTo(x - w / 2, ya); c.lineTo(x + w / 2, yb); }
+      else { c.moveTo(x + w / 2, ya); c.lineTo(x - w / 2, yb); }
+    }
+    for (j = 0; j <= n; j++) { c.moveTo(x - w / 2, y1 + j * step); c.lineTo(x + w / 2, y1 + j * step); }
+    c.stroke();
+
+    var g = c.createLinearGradient(x - w / 2, 0, x + w / 2, 0);
+    g.addColorStop(0, 'rgba(84,94,106,' + (0.85 * alpha) + ')');
+    g.addColorStop(0.44, 'rgba(160,172,185,' + (0.9 * alpha) + ')');
+    g.addColorStop(1, 'rgba(236,243,250,' + (0.95 * alpha) + ')');
+    c.strokeStyle = g;
+    c.lineWidth = Math.max(2, w * 0.13);
+    c.beginPath();
+    c.moveTo(x - w / 2, y1); c.lineTo(x - w / 2, y2);
+    c.moveTo(x + w / 2, y1); c.lineTo(x + w / 2, y2);
+    c.stroke();
+  }
+
+  /* ── 히어로 리깅 씬 ──────────────────────── */
+  var cv = doc.getElementById('rig');
+  var hudmm = doc.getElementById('hudmm'), hudstate = doc.getElementById('hudstate'),
+      hudbar = doc.getElementById('hudbar'), heroEl = doc.getElementById('hero');
+  if (cv && cv.getContext) {
+    var ctx = cv.getContext('2d');
+    var W = 0, H = 0, DPR = 1, heroVis = true, dust = [], lastT = 0;
+    var S = { trim: 0.62, target: 0.62, aim: 0.56, auto: true, vib: 0, dir: 0, drag: false, dragY: 0, scroll: 0 };
+
+    function heroResize(){
+      var r = cv.getBoundingClientRect();
+      W = Math.max(1, Math.round(r.width));
+      H = Math.max(1, Math.round(r.height));
+      DPR = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      dust.length = 0;
+      var n = W < 700 ? 22 : 46, i;
+      for (i = 0; i < n; i++) {
+        dust.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.3 + 0.35,
+                    v: Math.random() * 0.22 + 0.06, p: Math.random() * Math.PI * 2 });
+      }
+    }
+
+    function beam(x, y, ang, len, spread, alpha){
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(ang);
+      var g = ctx.createLinearGradient(0, 0, 0, len);
+      g.addColorStop(0, 'rgba(255,214,178,' + (0.42 * alpha) + ')');
+      g.addColorStop(0.32, 'rgba(255,164,108,' + (0.16 * alpha) + ')');
+      g.addColorStop(1, 'rgba(255,120,60,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(-2.2, 0);
+      ctx.lineTo(2.2, 0);
+      ctx.lineTo(len * spread, len);
+      ctx.lineTo(-len * spread, len);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawHero(t){
+      var wide = W > 900;
+      var ox = wide ? W * 0.33 : 0;
+      var spanL = ox + W * (wide ? 0.05 : 0.05);
+      var spanR = W - W * 0.03;
+      var floorY = H * (wide ? 0.885 : 0.68);
+      var rigY = lerp(H * (wide ? 0.70 : 0.70), H * (wide ? 0.245 : 0.34), S.trim);
+      var vib = Math.sin(t * 0.021) * S.vib * 3.4;
+      var th = clamp(W * 0.038, 16, 44);
+      var sway = Math.sin(t * 0.00042) * 1.6;
+
+      ctx.clearRect(0, 0, W, H);
+
+      /* 그리드 */
+      var gs = wide ? 64 : 44, gx, gy;
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(255,255,255,.035)';
+      ctx.beginPath();
+      for (gx = (ox % gs); gx < W; gx += gs) { ctx.moveTo(gx + .5, 0); ctx.lineTo(gx + .5, H); }
+      for (gy = 0; gy < H; gy += gs) { ctx.moveTo(0, gy + .5); ctx.lineTo(W, gy + .5); }
+      ctx.stroke();
+
+      /* 안개 */
+      var fog = ctx.createRadialGradient(spanL + (spanR - spanL) * 0.45, rigY, 10, spanL + (spanR - spanL) * 0.45, rigY, H * 0.95);
+      fog.addColorStop(0, 'rgba(255,150,90,.07)');
+      fog.addColorStop(0.55, 'rgba(255,110,50,.028)');
+      fog.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = fog;
+      ctx.fillRect(0, 0, W, H);
+
+      /* 상부 풀리 */
+      var picks = [0.06, 0.34, 0.62, 0.90];
+      var pkX = [], i;
+      for (i = 0; i < picks.length; i++) pkX.push(spanL + (spanR - spanL) * picks[i] + sway * (i % 2 ? -0.6 : 0.6));
+
+      /* 바닥 */
+      var fg = ctx.createLinearGradient(0, floorY - 20, 0, H);
+      fg.addColorStop(0, 'rgba(255,138,76,.055)');
+      fg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = fg;
+      ctx.fillRect(spanL - 40, floorY - 20, (spanR - spanL) + 80, H - floorY + 20);
+      ctx.strokeStyle = 'rgba(255,255,255,.10)';
+      ctx.beginPath(); ctx.moveTo(ox + 10, floorY + .5); ctx.lineTo(W, floorY + .5); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,178,124,.13)';
+      ctx.beginPath(); ctx.moveTo(spanL, floorY + 2.5); ctx.lineTo(spanR, floorY + 2.5); ctx.stroke();
+
+      /* 뒷 트러스 */
+      ctx.save();
+      ctx.globalAlpha = 0.34;
+      trussH(ctx, spanL + 26, spanR - 20, rigY - th * 2.1 + vib, th * 0.8, 0.55, true);
+      ctx.restore();
+
+      /* 케이블 · 호이스트 */
+      for (i = 0; i < pkX.length; i++) {
+        var topX = pkX[i] + sway * 1.4;
+        var motY = rigY - th * 2.5 + vib;
+        ctx.strokeStyle = 'rgba(206,216,228,.42)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(topX, 0);
+        ctx.lineTo(pkX[i], motY);
+        ctx.stroke();
+        /* 체인 점선 */
+        ctx.strokeStyle = 'rgba(255,196,140,.30)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([2, 5]);
+        ctx.beginPath(); ctx.moveTo(topX, 0); ctx.lineTo(pkX[i], motY); ctx.stroke();
+        ctx.setLineDash([]);
+        /* 상부 풀리 */
+        ctx.strokeStyle = 'rgba(180,192,205,.55)';
+        ctx.fillStyle = 'rgba(14,17,22,.9)';
+        ctx.beginPath(); ctx.arc(topX, 6, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        /* 모터 블록 */
+        ctx.fillStyle = 'rgba(10,12,16,.95)';
+        ctx.strokeStyle = 'rgba(190,200,212,.6)';
+        ctx.lineWidth = 1.2;
+        ctx.fillRect(pkX[i] - 8, motY - 8, 16, 20);
+        ctx.strokeRect(pkX[i] - 8, motY - 8, 16, 20);
+        ctx.fillStyle = 'rgba(255,120,50,.9)';
+        ctx.fillRect(pkX[i] - 2, motY + 3, 4, 3);
+        /* 훅 */
+        ctx.strokeStyle = 'rgba(214,224,234,.75)';
+        ctx.beginPath();
+        ctx.moveTo(pkX[i], motY + 12);
+        ctx.lineTo(pkX[i], motY + 20);
+        ctx.stroke();
+      }
+
+      /* 앞 트러스 */
+      trussH(ctx, spanL, spanR, rigY + vib, th, 1, false);
+
+      /* 스포트라이트 + 빔 */
+      var fxs = [0.14, 0.30, 0.46, 0.62, 0.78, 0.94];
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      for (i = 0; i < fxs.length; i++) {
+        var fx = spanL + (spanR - spanL) * fxs[i];
+        var tilt = (S.aim - 0.5) * 0.62 + (S.scroll - 0.35) * 0.20 + Math.sin(t * 0.00062 + i * 0.85) * (S.auto ? 0.19 : 0.05) + (i - 2.5) * 0.02;
+        tilt = clamp(tilt, -0.5, 0.5);
+        var len = (floorY - rigY) + 34;
+        var hitX = fx + Math.tan(tilt) * len;
+        /* floor pool */
+        var pool = ctx.createRadialGradient(hitX, floorY, 1, hitX, floorY, 118);
+        pool.addColorStop(0, 'rgba(255,186,132,.40)');
+        pool.addColorStop(0.45, 'rgba(255,140,80,.14)');
+        pool.addColorStop(1, 'rgba(255,120,60,0)');
+        ctx.fillStyle = pool;
+        ctx.save();
+        ctx.translate(hitX, floorY);
+        ctx.scale(1, 0.30);
+        ctx.beginPath(); ctx.arc(0, 0, 118, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        beam(fx, rigY + th / 2 + vib + 2, Math.PI / 2 + tilt, len, wide ? 0.155 : 0.125, wide ? 1 : 1.7);
+      }
+      ctx.restore();
+
+      for (i = 0; i < fxs.length; i++) {
+        var fx2 = spanL + (spanR - spanL) * fxs[i];
+        var tilt2 = (S.aim - 0.5) * 0.62 + (S.scroll - 0.35) * 0.20 + Math.sin(t * 0.00062 + i * 0.85) * (S.auto ? 0.19 : 0.05) + (i - 2.5) * 0.02;
+        tilt2 = clamp(tilt2, -0.5, 0.5);
+        ctx.save();
+        ctx.translate(fx2, rigY + th / 2 + 3 + vib);
+        ctx.rotate(tilt2);
+        ctx.fillStyle = 'rgba(12,14,18,.98)';
+        ctx.strokeStyle = 'rgba(200,210,222,.72)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(-6, 11); ctx.lineTo(6, 11); ctx.lineTo(5, 0); ctx.lineTo(-5, 0);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,196,150,.95)';
+        ctx.beginPath(); ctx.arc(0, 11, 2.6, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      /* 측정선 */
+      ctx.strokeStyle = 'rgba(255,91,31,.45)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      ctx.moveTo(spanL - 18, rigY + vib); ctx.lineTo(spanL - 46, rigY + vib);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      var mm = Math.round((2400 + S.trim * 9600) / 10) * 10;
+      ctx.fillStyle = 'rgba(255,138,76,.9)';
+      ctx.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(mm.toLocaleString('en-US'), spanL - 24, rigY + vib - 6);
+      ctx.fillStyle = 'rgba(140,148,158,.85)';
+      ctx.font = '8.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText('TRIM', spanL - 24, rigY + vib + 11);
+
+      /* 부유 입자 */
+      ctx.save();
+      for (i = 0; i < dust.length; i++) {
+        var d = dust[i];
+        d.y -= d.v * 0.4;
+        d.x += Math.sin(t * 0.0004 + d.p) * 0.16;
+        if (d.y < -4) { d.y = H + 4; d.x = Math.random() * W; }
+        ctx.fillStyle = 'rgba(255,214,178,' + (0.10 + Math.abs(Math.sin(d.p)) * 0.22) + ')';
+        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+
+      return mm;
+    }
+
+    function heroFrame(t){
+      requestAnimationFrame(heroFrame);
+      if (!heroVis) { lastT = 0; return; }
+      if (!lastT) lastT = t;
+      var dt = Math.min(48, t - lastT); lastT = t;
+
+      var prev = S.trim;
+      S.trim += (S.target - S.trim) * Math.min(1, dt / 210);
+      var dv = S.trim - prev;
+      if (Math.abs(dv) > 0.0016) { S.dir = dv > 0 ? 1 : -1; } else { S.dir = 0; }
+      S.vib *= 0.955;
+      if (S.vib < 0.004) S.vib = 0;
+
+      var mm = drawHero(t);
+      if (hudmm) hudmm.innerHTML = mm.toLocaleString('en-US') + '<i>mm</i>';
+      if (hudbar) hudbar.style.width = (18 + S.trim * 80) + '%';
+      if (hudstate) {
+        hudstate.textContent = S.dir > 0 ? 'UP' : (S.dir < 0 ? 'DOWN' : 'HOLD');
+        hudstate.className = S.dir ? 'up' : '';
+      }
+    }
+
+    function nudge(delta){
+      S.target = clamp(S.target + delta, 0.12, 1);
+      S.vib = Math.min(1.6, S.vib + 0.55);
+    }
+    var upB = doc.getElementById('rigUp'), dnB = doc.getElementById('rigDown'), fcB = doc.getElementById('rigFocus');
+    if (upB) upB.addEventListener('click', function(){ nudge(0.16); });
+    if (dnB) dnB.addEventListener('click', function(){ nudge(-0.16); });
+    if (fcB) fcB.addEventListener('click', function(){
+      S.auto = !S.auto;
+      fcB.setAttribute('aria-pressed', S.auto ? 'true' : 'false');
+    });
+
+    /* 포인터 · 스크롤 */
+    function aimAt(clientX){
+      var r = cv.getBoundingClientRect();
+      S.aim = clamp((clientX - r.left) / r.width, 0, 1);
+    }
+    if (heroEl) {
+      heroEl.addEventListener('pointermove', function(e){
+        aimAt(e.clientX);
+        if (S.drag) {
+          var r = cv.getBoundingClientRect();
+          S.target = clamp(S.target - (e.clientY - S.dragY) / (r.height * 0.9), 0.12, 1);
+          S.dragY = e.clientY;
+          S.vib = Math.min(1.2, S.vib + 0.12);
+        }
+      }, { passive: true });
+      heroEl.addEventListener('pointerdown', function(e){
+        if (e.target && e.target.closest && e.target.closest('a,button,input,select,textarea')) return;
+        aimAt(e.clientX);
+        if (e.pointerType !== 'touch') { S.drag = true; S.dragY = e.clientY; }
+      });
+      window.addEventListener('pointerup', function(){ S.drag = false; });
+      heroEl.addEventListener('touchstart', function(e){
+        if (e.touches[0]) aimAt(e.touches[0].clientX);
+      }, { passive: true });
+      heroEl.addEventListener('touchmove', function(e){
+        if (e.touches[0]) aimAt(e.touches[0].clientX);
+      }, { passive: true });
+    }
+    window.addEventListener('scroll', function(){
+      S.scroll = clamp(window.scrollY / 700, 0, 1);
+      S.vib = Math.min(1, S.vib + 0.03);
+    }, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(es){ heroVis = es[0].isIntersecting; }, { threshold: 0.02 }).observe(cv);
+    }
+    var rt;
+    window.addEventListener('resize', function(){
+      clearTimeout(rt);
+      rt = setTimeout(heroResize, 120);
+    });
+
+    heroResize();
+    if (window.ResizeObserver && heroEl) {
+      new ResizeObserver(function(){ heroResize(); }).observe(heroEl);
+    }
+    if (reduce) {
+      drawHero(0);
+      var mm0 = Math.round((2400 + S.trim * 9600) / 10) * 10;
+      if (hudmm) hudmm.innerHTML = mm0.toLocaleString('en-US') + '<i>mm</i>';
+      if (hudbar) hudbar.style.width = (18 + S.trim * 80) + '%';
+    } else {
+      requestAnimationFrame(heroFrame);
+    }
+  }
+
+  /* ── 조립 씬 (스크롤 연동) ───────────────── */
+  var asmSec = doc.getElementById('assembly'), asmCv = doc.getElementById('asmCv');
+  if (asmSec && asmCv && asmCv.getContext) {
+    var actx = asmCv.getContext('2d');
+    var AW = 0, AH = 0, ADPR = 1, asmP = 0, asmVis = false, asmQueued = false;
+    var asmSpanEl = doc.getElementById('asmSpan'), asmHEl = doc.getElementById('asmH'),
+        asmLoadEl = doc.getElementById('asmLoad'), asmCap = doc.getElementById('asmCap'),
+        asmSteps = [].slice.call(doc.querySelectorAll('#asmSteps li'));
+    var asmCount = { span: 0, h: 0, load: 0 };
+
+    function asmResize(){
+      var r = asmCv.getBoundingClientRect();
+      AW = Math.max(1, Math.round(r.width));
+      AH = Math.max(1, Math.round(r.height));
+      ADPR = Math.min(2, window.devicePixelRatio || 1);
+      asmCv.width = Math.round(AW * ADPR); asmCv.height = Math.round(AH * ADPR);
+      actx.setTransform(ADPR, 0, 0, ADPR, 0, 0);
+      asmQueued = true;
+    }
+
+    function measure(){
+      var r = asmSec.getBoundingClientRect();
+      var total = r.height - window.innerHeight;
+      asmP = total > 0 ? clamp(-r.top / total, 0, 1) : 0;
+      asmQueued = true;
+    }
+
+    function drawAsm(){
+      asmQueued = false;
+      var W2 = AW, H2 = AH;
+      var groundY = H2 * (W2 < 620 ? 0.76 : 0.84), topY = H2 * 0.30;
+      var tL = W2 * 0.155, tR = W2 * 0.845;
+      var tW = clamp(W2 * 0.048, 26, 54);
+      var th = clamp(W2 * 0.026, 14, 30);
+
+      actx.clearRect(0, 0, W2, H2);
+
+      /* 바닥 */
+      actx.strokeStyle = 'rgba(255,255,255,.09)';
+      actx.lineWidth = 1;
+      actx.beginPath(); actx.moveTo(W2 * 0.03, groundY + .5); actx.lineTo(W2 * 0.97, groundY + .5); actx.stroke();
+      actx.strokeStyle = 'rgba(255,255,255,.035)';
+      actx.beginPath();
+      for (var k = 1; k < 6; k++) { var yy = groundY + k * 8; actx.moveTo(W2 * 0.03, yy); actx.lineTo(W2 * 0.97, yy); }
+      actx.stroke();
+
+      var p = asmP;
+      var b = ease(clamp(p / 0.12, 0, 1));
+      var tg = ease(clamp((p - 0.10) / 0.26, 0, 1));
+      var load = ease(clamp((p - 0.80) / 0.2, 0, 1));
+
+      /* 베이스 플레이트 */
+      if (b > 0) {
+        actx.globalAlpha = b;
+        actx.fillStyle = 'rgba(200,212,224,.85)';
+        actx.fillRect(tL - tW * 0.9, groundY - 3, tW * 1.8, 6);
+        actx.fillRect(tR - tW * 0.9, groundY - 3, tW * 1.8, 6);
+        actx.strokeStyle = 'rgba(255,91,31,.7)';
+        actx.lineWidth = 1;
+        actx.beginPath();
+        actx.moveTo(tL - tW * 0.9, groundY + 7); actx.lineTo(tL + tW * 0.9, groundY + 7);
+        actx.moveTo(tR - tW * 0.9, groundY + 7); actx.lineTo(tR + tW * 0.9, groundY + 7);
+        actx.stroke();
+        actx.globalAlpha = 1;
+      }
+
+      /* 타워 */
+      var towerTop = lerp(groundY - 6, topY, tg);
+      if (tg > 0) {
+        actx.save();
+        actx.beginPath(); actx.rect(0, towerTop, W2, groundY - towerTop + 2); actx.clip();
+        trussV(actx, tL, topY, groundY, tW, 1);
+        trussV(actx, tR, topY, groundY, tW, 1);
+        actx.restore();
+        /* 타워 상단 캡 */
+        if (tg > 0.96) {
+          actx.fillStyle = 'rgba(255,91,31,.9)';
+          actx.fillRect(tL - tW / 2 - 2, topY - 4, tW + 4, 3);
+          actx.fillRect(tR - tW / 2 - 2, topY - 4, tW + 4, 3);
+        }
+      }
+
+      /* 스팬 4모듈 */
+      var spanL = tL, spanR = tR;
+      var segW = (spanR - spanL) / 4;
+      var spanDone = 1;
+      for (var s = 0; s < 4; s++) {
+        var g0 = (p - 0.36 - s * 0.055) / 0.16;
+        var g = ease(clamp(g0, 0, 1));
+        spanDone = Math.min(spanDone, g);
+        if (g <= 0) continue;
+        var sx1 = spanL + segW * s, sx2 = sx1 + segW;
+        var drop = (1 - g) * -110;
+        actx.save();
+        actx.globalAlpha = Math.min(1, g * 2.2);
+        trussH(actx, sx1 + 1, sx2 - 1, topY + drop, th, 1, false);
+        actx.restore();
+        if (g > 0.985) {
+          actx.fillStyle = 'rgba(255,138,76,.55)';
+          actx.fillRect(sx2 - 1.5, topY - th / 2 - 2, 3, th + 4);
+        }
+      }
+
+      /* 브레이싱 */
+      var br = ease(clamp((p - 0.62) / 0.16, 0, 1));
+      if (br > 0) {
+        actx.save();
+        actx.strokeStyle = 'rgba(255,138,76,' + (0.55 * Math.min(1, br * 1.6)) + ')';
+        actx.lineWidth = 1.4;
+        actx.setLineDash([900, 900]);
+        actx.lineDashOffset = 900 * (1 - br);
+        actx.beginPath();
+        actx.moveTo(tL, topY + 2); actx.lineTo(spanL + segW * 1, topY + th * 3.4);
+        actx.moveTo(tR, topY + 2); actx.lineTo(spanR - segW * 1, topY + th * 3.4);
+        actx.moveTo(spanL + segW * 1, topY + th * 3.4); actx.lineTo(spanR - segW * 1, topY + th * 3.4);
+        actx.stroke();
+        actx.setLineDash([]);
+        actx.restore();
+      }
+
+      /* 하중 시험 */
+      if (spanDone > 0.98) {
+        var sag = Math.sin(load * Math.PI) * (AH * 0.012) + load * 3;
+        if (load > 0.02) {
+          actx.strokeStyle = 'rgba(255,91,31,' + (0.16 + load * 0.5) + ')';
+          actx.lineWidth = 1;
+          actx.setLineDash([4, 5]);
+          actx.beginPath();
+          actx.moveTo(spanL, topY + th / 2 + sag + 2);
+          actx.quadraticCurveTo(W2 / 2, topY + th / 2 + sag * 2.6 + 2, spanR, topY + th / 2 + sag + 2);
+          actx.stroke();
+          actx.setLineDash([]);
+
+          /* 하중 블록 */
+          actx.fillStyle = 'rgba(12,16,22,.92)';
+          actx.strokeStyle = 'rgba(255,138,76,' + (0.35 + load * 0.5) + ')';
+          actx.lineWidth = 1.2;
+          for (var q = 0; q < 4; q++) {
+            var bx = spanL + segW * (q + 0.5);
+            var by = topY + th / 2 + 10 + sag * 1.6;
+            actx.fillRect(bx - 16, by, 32, 22);
+            actx.strokeRect(bx - 16, by, 32, 22);
+          }
+        }
+      }
+
+      /* 치수 */
+      if (tg > 0.9) {
+        actx.globalAlpha = clamp((tg - 0.9) / 0.1, 0, 1);
+        actx.strokeStyle = 'rgba(255,255,255,.28)';
+        actx.lineWidth = 1;
+        var dimY = groundY + 26;
+        actx.beginPath();
+        actx.moveTo(spanL, dimY - 5); actx.lineTo(spanL, dimY + 5);
+        actx.moveTo(spanR, dimY - 5); actx.lineTo(spanR, dimY + 5);
+        actx.moveTo(spanL, dimY); actx.lineTo(spanR, dimY);
+        actx.stroke();
+        actx.fillStyle = 'rgba(200,208,218,.85)';
+        actx.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace';
+        actx.textAlign = 'center';
+        actx.fillText('24,000', (spanL + spanR) / 2, dimY - 8);
+        actx.globalAlpha = 1;
+      }
+
+      /* 수치 */
+      var mmH = Math.round(lerp(0, 9600, ease(tg)) / 10) * 10;
+      var mmS = Math.round(lerp(0, 24000, spanDone) / 10) * 10;
+      var kg = Math.round(lerp(0, 8400, load) / 10) * 10;
+      if (asmSpanEl) asmSpanEl.textContent = mmS.toLocaleString('en-US');
+      if (asmHEl) asmHEl.textContent = mmH.toLocaleString('en-US');
+      if (asmLoadEl) asmLoadEl.textContent = kg.toLocaleString('en-US');
+
+      /* 스텝 표시 */
+      var idx = p < 0.12 ? 0 : p < 0.36 ? 1 : p < 0.62 ? 2 : p < 0.80 ? 3 : 4;
+      var caps = [
+        '베이스 플레이트를 앵커에 고정하고 <b>수평 오차 ±2mm</b>를 맞춥니다.',
+        '타워를 세우며 <b>수직도 1/500</b>과 편하중을 확인합니다.',
+        '스팬 트러스 4모듈을 볼트로 체결합니다. <b>토크 40N·m</b>.',
+        '수평·수직 브레이싱으로 비틀림을 잡습니다.',
+        '설계 하중 <b>1.25배</b>로 재하 시험, 중앙 처짐을 측정합니다.'
+      ];
+      if (asmCap) asmCap.innerHTML = caps[idx];
+      if (asmSteps.length) {
+        asmSteps.forEach(function(li, n){
+          li.classList.toggle('is-on', n === idx);
+          li.classList.toggle('is-done', n < idx);
+        });
+      }
+    }
+
+    asmResize();
+    measure();
+    if (!reduce) {
+      window.addEventListener('scroll', function(){ measure(); }, { passive: true });
+      window.addEventListener('resize', function(){ asmResize(); measure(); });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function(es){
+          asmVis = es[0].isIntersecting;
+          if (asmVis) asmQueued = true;
+        }, { threshold: 0 }).observe(asmSec);
+      }
+      (function loop(){
+        if (asmVis && asmQueued) drawAsm();
+        requestAnimationFrame(loop);
+      })();
+    } else {
+      asmP = 1;
+      drawAsm();
+      window.addEventListener('resize', function(){ asmResize(); drawAsm(); });
+    }
+  }
+
+  /* ── 시뮬레이터 ─────────────────────────── */
+  var simData = {
+    concert: { title: '콘서트 대형 트러스', span: '24,000', height: '12,000', load: '8,400', sec: '520 × 520', pick: '8점 · 1t', time: '3일 / 철거 1일', mat: 'AL 6082-T6' },
+    conference: { title: '기업행사·컨퍼런스 백월', span: '12,000', height: '6,000', load: '1,850', sec: '400 × 400', pick: '4점 · 1t', time: '12시간 / 철거 4시간', mat: 'AL 6082-T6' },
+    popup: { title: '팝업·전시 모듈러', span: '6,000', height: '3,200', load: '420', sec: '300 × 300', pick: '지지 프레임', time: '4시간 / 철거 2시간', mat: 'AL 6082-T6' }
+  };
+  var tabs = [].slice.call(doc.querySelectorAll('.sim__tab'));
+  var views = [].slice.call(doc.querySelectorAll('.sim__view'));
+  function setSim(key){
+    var d = simData[key];
+    if (!d) return;
+    tabs.forEach(function(t){
+      var on = t.id === 'tab-' + key;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    views.forEach(function(v){
+      var on = v.id === 'view-' + key;
+      v.hidden = !on;
+      v.classList.remove('on');
+      if (on) { void v.offsetWidth; v.classList.add('on'); }
+    });
+    var setT = function(id, val, unit){
+      var el = doc.getElementById(id);
+      if (!el) return;
+      el.innerHTML = val + (unit ? '<i>' + unit + '</i>' : '');
+    };
+    var st = doc.getElementById('specTitle');
+    if (st) st.textContent = d.title;
+    setT('sSpan', d.span, 'mm');
+    setT('sHeight', d.height, 'mm');
+    setT('sLoad', d.load, 'kg');
+    setT('sSec', d.sec, 'mm');
+    setT('sPick', d.pick, '');
+    setT('sTime', d.time, '');
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ setSim(t.id.replace('tab-', '')); });
+    t.addEventListener('keydown', function(e){
+      var k = e.key, n = null;
+      if (k === 'ArrowRight' || k === 'ArrowDown') n = (i + 1) % tabs.length;
+      if (k === 'ArrowLeft' || k === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
+      if (k === 'Home') n = 0;
+      if (k === 'End') n = tabs.length - 1;
+      if (n !== null) {
+        e.preventDefault();
+        tabs[n].focus();
+        setSim(tabs[n].id.replace('tab-', ''));
+      }
+    });
+  });
+  if (views[0]) { views[0].classList.add('on'); }
+
+  /* ── 폼 (시안 — 전송 차단) ───────────────── */
+  var form = doc.getElementById('quoteForm');
+  if (form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('시안 화면입니다. 확정 후 실제 접수 폼이 연결됩니다.');
+    });
+  }
+})();
+</script>
+</body>
+</html>
