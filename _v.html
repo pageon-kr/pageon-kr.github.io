@@ -11,15 +11,18 @@
   var w = parseInt(q.get('w') || '390', 10);
   var h = parseInt(q.get('h') || '844', 10);
   var s = q.get('s') || '';
+  var y = parseInt(q.get('y') || '0', 10);
   var f = document.getElementById('f');
   f.style.width = w + 'px';
   f.style.height = h + 'px';
   f.onload = function(){
-    if (!s) return;
     try {
       var d = f.contentDocument;
-      var el = d.getElementById(s);
-      if (el) el.scrollIntoView();
+      if (s) {
+        var el = d.getElementById(s);
+        if (el) el.scrollIntoView();
+      }
+      if (y) f.contentWindow.scrollBy(0, y);
     } catch (e) {}
   };
   f.src = 'index.html';
