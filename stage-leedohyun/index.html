@@ -1173,8 +1173,8 @@ html.js .rv.on{opacity:1;transform:none}
       ctx.translate(x, y);
       ctx.rotate(ang);
       var g = ctx.createLinearGradient(0, 0, 0, len);
-      g.addColorStop(0, 'rgba(222,246,255,' + (0.30 * alpha) + ')');
-      g.addColorStop(0.16, 'rgba(140,216,252,' + (0.12 * alpha) + ')');
+      g.addColorStop(0, 'rgba(222,246,255,' + (0.34 * alpha) + ')');
+      g.addColorStop(0.16, 'rgba(140,216,252,' + (0.13 * alpha) + ')');
       g.addColorStop(0.55, 'rgba(86,178,236,' + (0.045 * alpha) + ')');
       g.addColorStop(1, 'rgba(56,189,248,0)');
       ctx.fillStyle = g;
@@ -1187,7 +1187,7 @@ html.js .rv.on{opacity:1;transform:none}
       ctx.fill();
       /* 빔 심 — 조명에서 떨어지는 뜨거운 중심광 */
       var gc = ctx.createLinearGradient(0, 0, 0, len * 0.92);
-      gc.addColorStop(0, 'rgba(250,254,255,' + (0.52 * alpha) + ')');
+      gc.addColorStop(0, 'rgba(250,254,255,' + (0.58 * alpha) + ')');
       gc.addColorStop(0.18, 'rgba(196,238,255,' + (0.19 * alpha) + ')');
       gc.addColorStop(0.62, 'rgba(120,205,250,' + (0.05 * alpha) + ')');
       gc.addColorStop(1, 'rgba(120,205,250,0)');
@@ -1333,6 +1333,13 @@ html.js .rv.on{opacity:1;transform:none}
         ctx.closePath(); ctx.fill(); ctx.stroke();
         ctx.fillStyle = 'rgba(255,231,186,.95)';
         ctx.beginPath(); ctx.arc(0, 11, 2.6, 0, Math.PI * 2); ctx.fill();
+        /* 렌즈 실광 글로우(텅스텐) */
+        var gl = ctx.createRadialGradient(0, 11, 1, 0, 11, 30);
+        gl.addColorStop(0, 'rgba(255,238,208,.30)');
+        gl.addColorStop(0.45, 'rgba(250,214,150,.075)');
+        gl.addColorStop(1, 'rgba(245,196,81,0)');
+        ctx.fillStyle = gl;
+        ctx.beginPath(); ctx.arc(0, 11, 30, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
 
