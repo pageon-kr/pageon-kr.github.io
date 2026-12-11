@@ -162,6 +162,9 @@ table{border-collapse:collapse;width:100%}
 .hstat b em{font-style:normal;color:var(--acc);margin-right:4px}
 .hstat span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#767c86;text-transform:uppercase}
 @media (max-width:960px){
+  .hero__veil{background:
+   radial-gradient(80% 46% at 72% 58%,rgba(255,91,31,.12),transparent 62%),
+   linear-gradient(180deg,rgba(8,9,12,.88) 0%,rgba(8,9,12,.78) 26%,rgba(8,9,12,.42) 50%,rgba(8,9,12,.24) 70%,rgba(8,9,12,.80) 100%)}
   .hero__in{flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:calc(100svh - var(--hd) - 32px);padding-top:min(10vh,80px)}
   .hero__copy{max-width:none}
   .hud{flex:0 0 auto;align-self:stretch;width:100%;margin-top:auto}
@@ -399,7 +402,7 @@ html.js .rv.on{opacity:1;transform:none}
 @media (max-width:620px){
   :root{--hd:58px;--pad:16px}
   body{font-size:15px}
-  .hero__in{padding-top:46px;padding-bottom:16px;min-height:calc(100svh - var(--hd) - 140px);justify-content:flex-start}
+  .hero__in{padding-top:46px;padding-bottom:16px;min-height:calc(100svh - var(--hd) - 170px);justify-content:flex-start}
   .hero h1{font-size:clamp(28px,8vw,34px);line-height:1.1}
   .hero__lede{font-size:14.5px;margin-top:14px;line-height:1.7}
   .hero__acts{margin-top:18px}
@@ -408,7 +411,7 @@ html.js .rv.on{opacity:1;transform:none}
   .eyebrow i{width:12px}
   .hero__acts .btn{flex:1 1 auto;min-width:0;min-height:46px;padding:0 12px;font-size:13px}
   .hud{padding:10px 12px 10px;margin-top:auto}
-  .hud__row:nth-of-type(3),.hud__row:nth-of-type(4){display:none}
+  .hud__row--load,.hud__row--safe{display:none}
   .hud__row{padding:6px 0}
   .hud__row b{font-size:13px}
   .hud__ctl button{min-height:32px}
@@ -526,8 +529,8 @@ html.js .rv.on{opacity:1;transform:none}
       <div class="hud__row"><span>TRIM HEIGHT</span><b id="hudmm">8,120<i>mm</i></b></div>
       <div class="hud__bar" aria-hidden="true"><i id="hudbar"></i></div>
       <div class="hud__row"><span>STATE</span><b id="hudstate">HOLD</b></div>
-      <div class="hud__row"><span>PICKUP</span><b>8 × 1,050<i>kg</i></b></div>
-      <div class="hud__row"><span>SAFETY FACTOR</span><b>8 : 1</b></div>
+      <div class="hud__row hud__row--load"><span>PICKUP</span><b>8 × 1,050<i>kg</i></b></div>
+      <div class="hud__row hud__row--safe"><span>SAFETY FACTOR</span><b>8 : 1</b></div>
       <div class="hud__ctl">
         <button id="rigUp" type="button" aria-label="트러스 올리기">RIG ↑</button>
         <button id="rigDown" type="button" aria-label="트러스 내리기">RIG ↓</button>
@@ -1281,7 +1284,7 @@ html.js .rv.on{opacity:1;transform:none}
         ctx.scale(1, 0.30);
         ctx.beginPath(); ctx.arc(0, 0, 118, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
-        beam(fx, rigY + th / 2 + vib + 2, Math.PI / 2 + tilt, len, 0.155, 1);
+        beam(fx, rigY + th / 2 + vib + 2, Math.PI / 2 + tilt, len, wide ? 0.155 : 0.20, wide ? 1 : 1.5);
       }
       ctx.restore();
 
