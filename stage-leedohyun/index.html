@@ -402,7 +402,7 @@ html.js .rv.on{opacity:1;transform:none}
 @media (max-width:620px){
   :root{--hd:58px;--pad:16px}
   body{font-size:15px}
-  .hero__in{padding-top:46px;padding-bottom:16px;min-height:calc(100svh - var(--hd) - 170px);justify-content:flex-start}
+  .hero__in{padding-top:40px;padding-bottom:14px;min-height:calc(100svh - var(--hd) + 20px);justify-content:flex-start}
   .hero h1{font-size:clamp(28px,8vw,34px);line-height:1.1}
   .hero__lede{font-size:14.5px;margin-top:14px;line-height:1.7}
   .hero__acts{margin-top:18px}
@@ -415,7 +415,7 @@ html.js .rv.on{opacity:1;transform:none}
   .hud__row{padding:6px 0}
   .hud__row b{font-size:13px}
   .hud__ctl button{min-height:32px}
-  .hud__hint{margin-top:7px}
+  .hud__hint{display:none}
   .hstat{grid-template-columns:1fr;padding:11px 0 12px}
   .hero__bar .wrap{grid-template-columns:1fr 1fr}
   .hstat{border-right:1px solid var(--line)}
@@ -1177,8 +1177,8 @@ html.js .rv.on{opacity:1;transform:none}
       var ox = wide ? W * 0.33 : 0;
       var spanL = ox + W * (wide ? 0.05 : 0.05);
       var spanR = W - W * 0.03;
-      var floorY = H * (wide ? 0.885 : 0.775);
-      var rigY = lerp(H * (wide ? 0.70 : 0.86), H * (wide ? 0.245 : 0.40), S.trim);
+      var floorY = H * (wide ? 0.885 : 0.70);
+      var rigY = lerp(H * (wide ? 0.70 : 0.80), H * (wide ? 0.245 : 0.42), S.trim);
       var vib = Math.sin(t * 0.021) * S.vib * 3.4;
       var th = clamp(W * 0.038, 16, 44);
       var sway = Math.sin(t * 0.00042) * 1.6;
