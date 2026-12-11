@@ -107,6 +107,14 @@ table{border-collapse:collapse;width:100%}
 /* ── 히어로 ────────────────────────────────── */
 .hero{position:relative;overflow:hidden;background:#08090c;isolation:isolate}
 .hero__cv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero__ruler{position:absolute;left:clamp(8px,1.4vw,22px);top:24%;bottom:26%;width:14px;z-index:2;pointer-events:none;
+  border-left:1px solid rgba(255,255,255,.13)}
+.hero__ruler i{position:absolute;left:0;width:5px;height:1px;background:rgba(255,255,255,.2)}
+.hero__ruler i:nth-of-type(1){top:0}.hero__ruler i:nth-of-type(2){top:20%}.hero__ruler i:nth-of-type(3){top:40%}
+.hero__ruler i:nth-of-type(4){top:60%}.hero__ruler i:nth-of-type(5){top:80%}.hero__ruler i:nth-of-type(6){top:100%}
+.hero__ruler span{position:absolute;left:10px;top:50%;transform:rotate(-90deg) translateX(-50%);transform-origin:left top;
+  font-family:var(--mono);font-size:8px;letter-spacing:.24em;color:rgba(255,255,255,.2);white-space:nowrap}
+@media (max-width:900px){.hero__ruler{display:none}}
 .hero__veil{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:
    radial-gradient(120% 80% at 78% 42%,rgba(255,91,31,.10),transparent 58%),
@@ -198,8 +206,9 @@ table{border-collapse:collapse;width:100%}
   background-size:64px 64px;mask-image:radial-gradient(120% 90% at 50% 60%,#000 40%,transparent 92%)}
 .asm__cv{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}
 .asm__top{position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding-top:calc(var(--hd) + clamp(12px,2.4vh,28px));pointer-events:none}
+.asm__lead{position:relative;padding:14px 28px 14px 0;background:linear-gradient(90deg,rgba(7,8,11,.95) 0%,rgba(7,8,11,.75) 58%,rgba(7,8,11,0) 100%)}
 .asm__lead h2{font-size:clamp(24px,3.2vw,40px);line-height:1.2;letter-spacing:-0.02em;margin-top:12px}
-.asm__lead p{margin-top:10px;color:var(--muted);font-size:14px;max-width:38ch}
+.asm__lead p{margin-top:10px;color:var(--muted);font-size:14px;max-width:38ch;transition:opacity .35s ease}
 .asm__read{display:flex;gap:clamp(14px,2.4vw,34px);border:1px solid var(--line);background:rgba(8,9,12,.6);padding:12px 16px}
 .asm__read div{display:flex;flex-direction:column;gap:2px;min-width:64px}
 .asm__read span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--dim)}
@@ -512,6 +521,7 @@ html.js .rv.on{opacity:1;transform:none}
 <section class="hero" id="hero">
   <canvas class="hero__cv" id="rig" aria-hidden="true"></canvas>
   <div class="hero__veil" aria-hidden="true"></div>
+  <div class="hero__ruler" aria-hidden="true"><span>RIG HEIGHT / mm</span><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
   <div class="wrap hero__in">
     <div class="hero__copy">
@@ -596,7 +606,7 @@ html.js .rv.on{opacity:1;transform:none}
       <div class="asm__lead">
         <span class="k">02 — ASSEMBLY</span>
         <h2>현장에서 8시간,<br>도면에서는 3일.</h2>
-        <p>스크롤하면 조립 순서대로 구조물이 올라갑니다. 실제 시공도 이 순서로 진행합니다.</p>
+        <p id="asmLeadP">스크롤하면 조립 순서대로 구조물이 올라갑니다. 실제 시공도 이 순서로 진행합니다.</p>
       </div>
       <div class="asm__read" aria-hidden="true">
         <div><span>SPAN</span><b id="asmSpan">0</b><i>mm</i></div>
@@ -1314,17 +1324,12 @@ html.js .rv.on{opacity:1;transform:none}
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 4]);
       ctx.beginPath();
-      ctx.moveTo(spanL - 18, rigY + vib); ctx.lineTo(spanL - 46, rigY + vib);
+      ctx.moveTo(spanL - 18, rigY + vib); ctx.lineTo(spanL - 42, rigY + vib);
       ctx.stroke();
       ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(255,138,76,.6)';
+      ctx.fillRect(spanL - 46, rigY + vib - 1.5, 3, 3);
       var mm = Math.round((2400 + S.trim * 9600) / 10) * 10;
-      ctx.fillStyle = 'rgba(255,138,76,.9)';
-      ctx.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace';
-      ctx.textAlign = 'right';
-      ctx.fillText(mm.toLocaleString('en-US'), spanL - 24, rigY + vib - 6);
-      ctx.fillStyle = 'rgba(140,148,158,.85)';
-      ctx.font = '8.5px ui-monospace, SFMono-Regular, Menlo, monospace';
-      ctx.fillText('TRIM', spanL - 24, rigY + vib + 11);
 
       /* 부유 입자 */
       ctx.save();
@@ -1438,6 +1443,7 @@ html.js .rv.on{opacity:1;transform:none}
     var AW = 0, AH = 0, ADPR = 1, asmP = 0, asmVis = false, asmQueued = false;
     var asmSpanEl = doc.getElementById('asmSpan'), asmHEl = doc.getElementById('asmH'),
         asmLoadEl = doc.getElementById('asmLoad'), asmCap = doc.getElementById('asmCap'),
+        asmLeadP = doc.getElementById('asmLeadP'), leadOff = false,
         asmSteps = [].slice.call(doc.querySelectorAll('#asmSteps li'));
     var asmCount = { span: 0, h: 0, load: 0 };
 
@@ -1613,6 +1619,10 @@ html.js .rv.on{opacity:1;transform:none}
         '설계 하중 <b>1.25배</b>로 재하 시험, 중앙 처짐을 측정합니다.'
       ];
       if (asmCap) asmCap.innerHTML = caps[idx];
+      if (asmLeadP) {
+        var off = p > 0.07;
+        if (off !== leadOff) { asmLeadP.style.opacity = off ? '0' : '1'; leadOff = off; }
+      }
       if (asmSteps.length) {
         asmSteps.forEach(function(li, n){
           li.classList.toggle('is-on', n === idx);
