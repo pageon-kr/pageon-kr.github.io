@@ -2,28 +2,36 @@
 <meta charset="utf-8">
 <title>viewport check</title>
 <style>
-  html,body{margin:0;background:#111}
-  iframe{border:0;display:block;background:#0b0a08}
+  html,body{margin:0;background:#111;display:flex;gap:8px;align-items:flex-start}
+  iframe{border:0;display:block;background:#0b0a08;flex:none}
 </style>
-<iframe id="f" title="check"></iframe>
+<div id="mount"></div>
 <script>
   var q = new URLSearchParams(location.search);
   var w = parseInt(q.get('w') || '390', 10);
   var h = parseInt(q.get('h') || '844', 10);
-  var s = q.get('s') || '';
+  var list = (q.get('s') || '').split(',').filter(Boolean);
   var y = parseInt(q.get('y') || '0', 10);
-  var f = document.getElementById('f');
-  f.style.width = w + 'px';
-  f.style.height = h + 'px';
-  f.onload = function(){
-    try {
-      var d = f.contentDocument;
-      if (s) {
-        var el = d.getElementById(s);
-        if (el) el.scrollIntoView();
-      }
-      if (y) f.contentWindow.scrollBy(0, y);
-    } catch (e) {}
-  };
-  f.src = 'index.html';
+  var mount = document.getElementById('mount');
+  mount.style.display = 'flex';
+  mount.style.gap = '8px';
+  if (!list.length) list = [''];
+  list.forEach(function(s){
+    var f = document.createElement('iframe');
+    f.style.width = w + 'px';
+    f.style.height = h + 'px';
+    f.title = s || 'top';
+    f.onload = function(){
+      try {
+        var d = f.contentDocument;
+        if (s) {
+          var el = d.getElementById(s);
+          if (el) el.scrollIntoView();
+        }
+        if (y) f.contentWindow.scrollBy(0, y);
+      } catch (e) {}
+    };
+    f.src = 'index.html';
+    mount.appendChild(f);
+  });
 </script>
