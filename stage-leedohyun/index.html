@@ -1139,7 +1139,7 @@ html.js .rv.on{opacity:1;transform:none}
   if (cv && cv.getContext) {
     var ctx = cv.getContext('2d');
     var W = 0, H = 0, DPR = 1, heroVis = true, dust = [], lastT = 0;
-    var S = { trim: 0.62, target: 0.62, aim: 0.56, auto: true, vib: 0, dir: 0, drag: false, dragY: 0, fine: false };
+    var S = { trim: 0.62, target: 0.62, aim: 0.56, auto: true, vib: 0, dir: 0, drag: false, dragY: 0, scroll: 0 };
 
     function heroResize(){
       var r = cv.getBoundingClientRect();
@@ -1180,8 +1180,8 @@ html.js .rv.on{opacity:1;transform:none}
       var ox = wide ? W * 0.33 : 0;
       var spanL = ox + W * (wide ? 0.05 : 0.05);
       var spanR = W - W * 0.03;
-      var floorY = H * (wide ? 0.885 : 0.64);
-      var rigY = lerp(H * (wide ? 0.70 : 0.72), H * (wide ? 0.245 : 0.36), S.trim);
+      var floorY = H * (wide ? 0.885 : 0.66);
+      var rigY = lerp(H * (wide ? 0.70 : 0.68), H * (wide ? 0.245 : 0.32), S.trim);
       var vib = Math.sin(t * 0.021) * S.vib * 3.4;
       var th = clamp(W * 0.038, 16, 44);
       var sway = Math.sin(t * 0.00042) * 1.6;
@@ -1272,7 +1272,7 @@ html.js .rv.on{opacity:1;transform:none}
       ctx.globalCompositeOperation = 'screen';
       for (i = 0; i < fxs.length; i++) {
         var fx = spanL + (spanR - spanL) * fxs[i];
-        var tilt = (S.aim - 0.5) * 0.62 + Math.sin(t * 0.00062 + i * 0.85) * (S.auto ? 0.19 : 0.05) + (i - 2.5) * 0.02;
+        var tilt = (S.aim - 0.5) * 0.62 + (S.scroll - 0.35) * 0.20 + Math.sin(t * 0.00062 + i * 0.85) * (S.auto ? 0.19 : 0.05) + (i - 2.5) * 0.02;
         tilt = clamp(tilt, -0.5, 0.5);
         var len = (floorY - rigY) + 34;
         var hitX = fx + Math.tan(tilt) * len;
@@ -1293,7 +1293,7 @@ html.js .rv.on{opacity:1;transform:none}
 
       for (i = 0; i < fxs.length; i++) {
         var fx2 = spanL + (spanR - spanL) * fxs[i];
-        var tilt2 = (S.aim - 0.5) * 0.62 + Math.sin(t * 0.00062 + i * 0.85) * (S.auto ? 0.19 : 0.05) + (i - 2.5) * 0.02;
+        var tilt2 = (S.aim - 0.5) * 0.62 + (S.scroll - 0.35) * 0.20 + Math.sin(t * 0.00062 + i * 0.85) * (S.auto ? 0.19 : 0.05) + (i - 2.5) * 0.02;
         tilt2 = clamp(tilt2, -0.5, 0.5);
         ctx.save();
         ctx.translate(fx2, rigY + th / 2 + 3 + vib);
@@ -1404,8 +1404,7 @@ html.js .rv.on{opacity:1;transform:none}
       }, { passive: true });
     }
     window.addEventListener('scroll', function(){
-      var s = clamp(window.scrollY / 760, 0, 1);
-      if (Math.abs(s) > 0) S.aim = lerp(S.aim, 0.5 + Math.sin(s * Math.PI) * 0.18, 0.02);
+      S.scroll = clamp(window.scrollY / 700, 0, 1);
       S.vib = Math.min(1, S.vib + 0.03);
     }, { passive: true });
 
@@ -1419,6 +1418,9 @@ html.js .rv.on{opacity:1;transform:none}
     });
 
     heroResize();
+    if (window.ResizeObserver && heroEl) {
+      new ResizeObserver(function(){ heroResize(); }).observe(heroEl);
+    }
     if (reduce) {
       drawHero(0);
       var mm0 = Math.round((2400 + S.trim * 9600) / 10) * 10;
@@ -1459,7 +1461,7 @@ html.js .rv.on{opacity:1;transform:none}
     function drawAsm(){
       asmQueued = false;
       var W2 = AW, H2 = AH;
-      var groundY = H2 * 0.84, topY = H2 * 0.30;
+      var groundY = H2 * (W2 < 620 ? 0.76 : 0.84), topY = H2 * 0.30;
       var tL = W2 * 0.155, tR = W2 * 0.845;
       var tW = clamp(W2 * 0.048, 26, 54);
       var th = clamp(W2 * 0.026, 14, 30);
