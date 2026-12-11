@@ -6,5 +6,6 @@ Disallow: /gyeoldam/
 Disallow: /rnskinlab/
 Disallow: /pilateslogic/
 Disallow: /aurainterior/
+Disallow: /stage-leedohyun/
 
 Disallow: /ops/
