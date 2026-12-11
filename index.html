@@ -818,9 +818,15 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
 .d3__handle:focus-visible{outline:2px solid var(--ember3);outline-offset:4px}
 .d3__stripk{margin-top:9px;font-family:var(--mono);font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .d3__strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
-.d3__th{position:relative;margin:0;overflow:hidden;border:1px solid var(--line);background:#0b0a08;aspect-ratio:4/3}
-.d3__th img{width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(.92);transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .4s}
-.d3__th:hover img{transform:scale(1.14);filter:brightness(1.02) saturate(1.05)}
+.d3__th{position:relative;margin:0;overflow:hidden;border:1px solid var(--line);background:#0b0a08;aspect-ratio:4/3;--z:1.2}
+.d3__th:nth-child(1){--z:1.55}
+.d3__th:nth-child(2){--z:1.12}
+.d3__th:nth-child(3){--z:2.05}
+.d3__th img{width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(.92);transform:scale(var(--z));transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .4s}
+.d3__th:nth-child(1) img{object-position:2% 62%}
+.d3__th:nth-child(2) img{object-position:48% 60%}
+.d3__th:nth-child(3) img{object-position:86% 18%}
+.d3__th:hover img{transform:scale(calc(var(--z) * 1.12));filter:brightness(1.04) saturate(1.06)}
 .d3__th span{position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-family:var(--mono);font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:#f5efe9;background:linear-gradient(180deg,rgba(8,7,6,0),rgba(8,7,6,.86))}
 
 @media (max-width:1080px){
@@ -1335,9 +1341,9 @@ thead th:first-child{color:var(--muted);font-weight:400;font-size:11px}
             </div>
             <p class="d3__stripk">같은 공간, 세 장면 — 마우스를 올리면 확대됩니다</p>
             <div class="d3__strip">
-              <figure class="d3__th"><img src="assets/style-interior.jpg" alt="자재 진열 장면" loading="lazy" decoding="async" style="object-position:8% 50%"><span>01 소재 진열</span></figure>
-              <figure class="d3__th"><img src="assets/style-interior.jpg" alt="상담 테이블 장면" loading="lazy" decoding="async" style="object-position:52% 62%"><span>02 상담 테이블</span></figure>
-              <figure class="d3__th"><img src="assets/style-interior.jpg" alt="조명 장면" loading="lazy" decoding="async" style="object-position:88% 22%"><span>03 조명</span></figure>
+              <figure class="d3__th"><img src="assets/style-interior.jpg" alt="자재 진열 장면" loading="lazy" decoding="async"><span>01 소재 진열</span></figure>
+              <figure class="d3__th"><img src="assets/style-interior.jpg" alt="상담 테이블 장면" loading="lazy" decoding="async"><span>02 상담 테이블</span></figure>
+              <figure class="d3__th"><img src="assets/style-interior.jpg" alt="조명 장면" loading="lazy" decoding="async"><span>03 조명</span></figure>
             </div>
           </div>
         </div>
