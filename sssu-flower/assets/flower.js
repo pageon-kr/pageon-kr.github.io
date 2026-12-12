@@ -374,52 +374,32 @@ function init() {
   }));
   scene.add(pollen);
 
-  /* butterflies */
-  function wingGeometry() {
-    const s = new THREE.Shape();
-    s.moveTo(0, 0.04);
-    s.bezierCurveTo(0.16, 0.46, 0.55, 0.6, 0.7, 0.34);
-    s.bezierCurveTo(0.8, 0.16, 0.66, 0.02, 0.44, -0.02);
-    s.bezierCurveTo(0.6, -0.1, 0.56, -0.36, 0.32, -0.4);
-    s.bezierCurveTo(0.14, -0.42, 0.05, -0.2, 0, -0.06);
-    s.lineTo(0, 0.04);
-    return new THREE.ShapeGeometry(s, 18);
-  }
-  const wingGeo = wingGeometry();
-
-  function butterfly(color, size) {
-    const g = new THREE.Group();
-    const mat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(color),
-      roughness: 0.5,
-      metalness: 0.06,
-      side: THREE.DoubleSide,
-      emissive: new THREE.Color(color).multiplyScalar(0.12)
+  /* drifting petals */
+  const floaters = [];
+  {
+    const floatMat = new THREE.MeshStandardMaterial({
+      color: 0xa62639, map: petalMap, vertexColors: true,
+      roughness: 0.72, metalness: 0.02, side: THREE.DoubleSide,
+      transparent: true, opacity: 0.95
     });
-    const left = new THREE.Group();
-    const right = new THREE.Group();
-    const wl = new THREE.Mesh(wingGeo, mat);
-    const wr = new THREE.Mesh(wingGeo, mat);
-    wr.scale.x = -1;
-    left.add(wl);
-    right.add(wr);
-    g.add(left, right);
-    const body = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.018, 0.012, 0.2, 6),
-      new THREE.MeshStandardMaterial({ color: 0x2c2418, roughness: 0.7 })
-    );
-    g.add(body);
-    g.scale.setScalar(size);
-    scene.add(g);
-    return { group: g, left, right, phase: Math.random() * 6, t: Math.random() * 6, radius: 0.65, height: 0, speed: 0.26 + Math.random() * 0.08, center: new THREE.Vector3() };
+    const n = isSmall ? 6 : 10;
+    for (let i = 0; i < n; i++) {
+      const m = new THREE.Mesh(petalGeo, floatMat);
+      const sc = 0.11 + Math.random() * 0.09;
+      m.scale.set(sc, sc, sc);
+      m.position.set((Math.random() - 0.5) * 5.6, (Math.random() - 0.5) * 4.8, 0.4 + Math.random() * 1.9);
+      m.rotation.set(Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28);
+      scene.add(m);
+      floaters.push({
+        m,
+        speed: 0.05 + Math.random() * 0.07,
+        spin: (Math.random() - 0.5) * 0.5,
+        sway: 0.4 + Math.random() * 0.7,
+        phase: Math.random() * 6.28,
+        baseX: m.position.x
+      });
+    }
   }
-
-  const flies = [
-    butterfly('#e6ad44', 0.5),
-    butterfly('#cf7a82', 0.38)
-  ];
-  flies[0].center = new THREE.Vector3(2.35, 1.5, 0);
-  flies[1].center = new THREE.Vector3(-2.45, -0.95, 0);
 
   /* ── camera fit ── */
   function resize() {
@@ -521,26 +501,20 @@ function init() {
     }
     pollenGeo.attributes.position.needsUpdate = true;
 
-    /* butterflies */
-    if (!reduceMotion) {
-      flies.forEach(f => {
-        f.t += dt * f.speed;
-        const t = f.t;
-        f.group.position.set(
-          f.center.x + Math.sin(t) * f.radius,
-          f.center.y + Math.sin(t * 2.1 + f.phase) * 0.42,
-          0.55 + Math.cos(t * 1.7) * 0.4
-        );
-        f.group.rotation.z = Math.sin(t * 1.4) * 0.28;
-        f.group.rotation.y = Math.cos(t) * 0.22;
-        const flap = 0.14 + (Math.sin(now * 8 + f.phase) * 0.5 + 0.5) * 0.62;
-        f.left.rotation.y = -flap;
-        f.right.rotation.y = flap;
-      });
-    } else {
-      flies.forEach(f => {
-        f.group.position.set(f.center.x, f.center.y, 0.8);
-      });
+    /* drifting petals */
+    for (let i = 0; i < floaters.length; i++) {
+      const f = floaters[i];
+      const m = f.m;
+      if (!reduceMotion) {
+        m.position.y -= f.speed * dt;
+        m.position.x = f.baseX + Math.sin(now * f.sway + f.phase) * 0.14;
+        m.rotation.z += f.spin * dt;
+        m.rotation.x += f.spin * 0.6 * dt;
+        if (m.position.y < -2.9) {
+          m.position.y = 2.9;
+          f.baseX = (Math.random() - 0.5) * 5.6;
+        }
+      }
     }
 
     renderer.render(scene, camera);
