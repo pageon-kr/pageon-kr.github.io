@@ -126,23 +126,26 @@ function init() {
 
   /* ── petal geometry ── */
   function makePetalGeometry() {
-    const segU = 6, segV = 14, len = 1, halfW = 0.3;
+    const segU = 10, segV = 16, len = 1, halfW = 0.33;
     const pos = [], uv = [], col = [], idx = [];
     for (let j = 0; j <= segV; j++) {
       const t = j / segV;
-      const s = Math.sin(Math.PI * Math.pow(t, 0.8));
-      const tip = Math.min(1, Math.sqrt(Math.max((1 - t) / 0.055, 0)));
-      const w = halfW * (0.07 + 0.93 * Math.pow(s, 0.62)) * (t > 0.945 ? tip : 1);
+      const s = Math.sin(Math.PI * Math.pow(t, 0.72));
+      let w = halfW * (0.09 + 0.91 * Math.pow(s, 0.55));
+      if (t > 0.86) {
+        const k = (t - 0.86) / 0.14;
+        w *= Math.sqrt(Math.max(0, 1 - k * k)) * 0.96 + 0.04;
+      }
       for (let i = 0; i <= segU; i++) {
         const u = (i / segU) * 2 - 1;
-        const x = u * w;
+        const x = u * w + 0.045 * t * t;
         const y = t * len;
-        const cup = -0.24 * u * u * (0.3 + 0.7 * t);
-        const bend = 0.34 * Math.pow(t, 2.1);
-        const ruffle = 0.028 * Math.sin(u * Math.PI * 2.5) * Math.pow(t, 3);
+        const cup = -0.17 * u * u * (0.35 + 0.65 * t);
+        const bend = 0.24 * Math.pow(t, 2.1);
+        const ruffle = 0.02 * Math.sin(u * Math.PI * 3) * Math.pow(t, 3);
         pos.push(x, y, cup + bend + ruffle);
         uv.push(i / segU, t);
-        const shade = (0.55 + 0.45 * Math.pow(t, 0.7)) * (0.9 + 0.1 * (1 - u * u));
+        const shade = (0.47 + 0.53 * Math.pow(t, 0.75)) * (0.88 + 0.12 * (1 - u * u));
         col.push(shade, shade, shade);
       }
     }
@@ -174,18 +177,18 @@ function init() {
 
   const rings = isSmall
     ? [
-        { count: 9, radius: 0.28, len: 0.58, tilt: 26, z: 0.34, color: '#7f1a2b', offset: 0.18 },
-        { count: 11, radius: 0.46, len: 0.72, tilt: 15, z: 0.22, color: '#8e1e2f', offset: 0.0 },
-        { count: 12, radius: 0.66, len: 0.85, tilt: 5, z: 0.08, color: '#a62235', offset: 0.26 },
-        { count: 14, radius: 0.86, len: 0.94, tilt: -7, z: -0.06, color: '#ae2a3f', offset: 0.1 },
-        { count: 15, radius: 1.0, len: 1.0, tilt: -16, z: -0.18, color: '#b8324a', offset: 0.34 }
+        { count: 9, radius: 0.28, len: 0.56, tilt: 28, z: 0.36, color: '#6d1424', offset: 0.18 },
+        { count: 11, radius: 0.46, len: 0.68, tilt: 17, z: 0.24, color: '#7b1929', offset: 0.0 },
+        { count: 13, radius: 0.64, len: 0.80, tilt: 7, z: 0.10, color: '#8a1f30', offset: 0.24 },
+        { count: 15, radius: 0.82, len: 0.90, tilt: -3, z: -0.02, color: '#982234', offset: 0.08 },
+        { count: 16, radius: 0.98, len: 0.98, tilt: -13, z: -0.16, color: '#a62639', offset: 0.32 }
       ]
     : [
-        { count: 10, radius: 0.30, len: 0.60, tilt: 26, z: 0.36, color: '#7f1a2b', offset: 0.18 },
-        { count: 12, radius: 0.52, len: 0.74, tilt: 16, z: 0.24, color: '#8e1e2f', offset: 0.0 },
-        { count: 14, radius: 0.72, len: 0.87, tilt: 6, z: 0.10, color: '#9c2234', offset: 0.22 },
-        { count: 16, radius: 0.90, len: 0.94, tilt: -4, z: -0.04, color: '#a82639', offset: 0.05 },
-        { count: 18, radius: 1.04, len: 1.0, tilt: -14, z: -0.16, color: '#b4304a', offset: 0.3 }
+        { count: 12, radius: 0.30, len: 0.58, tilt: 28, z: 0.38, color: '#6d1424', offset: 0.18 },
+        { count: 14, radius: 0.50, len: 0.70, tilt: 17, z: 0.26, color: '#7b1929', offset: 0.0 },
+        { count: 16, radius: 0.70, len: 0.82, tilt: 7, z: 0.12, color: '#8a1f30', offset: 0.22 },
+        { count: 18, radius: 0.88, len: 0.92, tilt: -3, z: -0.02, color: '#982234', offset: 0.06 },
+        { count: 20, radius: 1.02, len: 1.0, tilt: -13, z: -0.16, color: '#a62639', offset: 0.3 }
       ];
 
   const petals = [];
@@ -207,7 +210,10 @@ function init() {
       inner.position.set(0, ring.radius, ring.z);
       inner.rotation.x = 1.42;
       const mesh = new THREE.Mesh(petalGeo, mat);
-      mesh.scale.setScalar(ring.len * 0.6);
+      const varied = ring.len * (0.95 + Math.random() * 0.1);
+      mesh.scale.setScalar(varied * 0.6);
+      mesh.rotation.z = (Math.random() - 0.5) * 0.09;
+      inner.position.z += (Math.random() - 0.5) * 0.035;
       inner.add(mesh);
       outer.add(inner);
       flower.add(outer);
@@ -215,11 +221,11 @@ function init() {
         inner,
         mesh,
         closed: 1.42,
-        target: ring.tilt * Math.PI / 180,
-        scale: ring.len,
+        target: ring.tilt * Math.PI / 180 + (Math.random() - 0.5) * 0.05,
+        scale: varied,
         delay: 0.28 + ri * 0.05 + (i / ring.count) * 0.16,
         phase: Math.random() * Math.PI * 2,
-        jitter: (Math.random() - 0.5) * 0.04
+        jitter: (Math.random() - 0.5) * 0.03
       });
     }
   });
@@ -370,11 +376,13 @@ function init() {
   /* butterflies */
   function wingGeometry() {
     const s = new THREE.Shape();
-    s.moveTo(0, 0.02);
-    s.bezierCurveTo(0.34, 0.5, 0.94, 0.44, 0.84, 0.02);
-    s.bezierCurveTo(0.78, -0.3, 0.36, -0.34, 0.04, -0.06);
-    s.lineTo(0, 0.02);
-    return new THREE.ShapeGeometry(s, 14);
+    s.moveTo(0, 0.04);
+    s.bezierCurveTo(0.16, 0.46, 0.55, 0.6, 0.7, 0.34);
+    s.bezierCurveTo(0.8, 0.16, 0.66, 0.02, 0.44, -0.02);
+    s.bezierCurveTo(0.6, -0.1, 0.56, -0.36, 0.32, -0.4);
+    s.bezierCurveTo(0.14, -0.42, 0.05, -0.2, 0, -0.06);
+    s.lineTo(0, 0.04);
+    return new THREE.ShapeGeometry(s, 18);
   }
   const wingGeo = wingGeometry();
 
@@ -402,12 +410,12 @@ function init() {
     g.add(body);
     g.scale.setScalar(size);
     scene.add(g);
-    return { group: g, left, right, phase: Math.random() * 6, t: Math.random() * 6, radius: 2.1 + Math.random() * 0.8, height: 0.4 + Math.random() * 1.1, speed: 0.28 + Math.random() * 0.12 };
+    return { group: g, left, right, phase: Math.random() * 6, t: Math.random() * 6, radius: 1.75 + Math.random() * 0.6, height: 0.9 + Math.random() * 0.9, speed: 0.22 + Math.random() * 0.1 };
   }
 
   const flies = [
-    butterfly('#e8b34a', 0.62),
-    butterfly('#d98b86', 0.46)
+    butterfly('#e6ad44', 0.42),
+    butterfly('#c9707a', 0.34)
   ];
 
   /* ── camera fit ── */
