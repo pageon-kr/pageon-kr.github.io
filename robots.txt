@@ -8,5 +8,6 @@ Disallow: /pilateslogic/
 Disallow: /aurainterior/
 Disallow: /stage-leedohyun/
 Disallow: /hanastage/
+Disallow: /sssu-flower/
 
 Disallow: /ops/
