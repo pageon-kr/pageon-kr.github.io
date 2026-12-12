@@ -167,6 +167,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* 히어로 실제 시공 뷰 */
 .stage__topl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stage__topx{font-style:normal}
 .vtabs{display:flex;flex:0 0 auto;border:1px solid var(--line2);background:#fff;border-radius:2px;overflow:hidden}
 .vtabs button{font-family:var(--mono);font-size:10px;letter-spacing:.06em;line-height:1.5;color:var(--ink2);
   padding:5px 10px;border-right:1px solid var(--line2);white-space:nowrap;transition:background .16s,color .16s}
@@ -477,6 +478,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .hero__checks li{font-size:12px}
   .stage__cvwrap{height:300px}
   .stage__top{padding:8px 11px;font-size:8.5px;letter-spacing:.1em}
+  .stage__topx{display:none}
   .stage__ctl{padding:8px}
   .seg button{padding:7px 9px;font-size:10px}
   .stage__lamp{padding:7px 9px;font-size:10px}
@@ -619,7 +621,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 
     <div class="stage" id="stagePanel">
       <div class="stage__top">
-        <span class="stage__topl" id="stageTopLabel"><b>SITE PHOTO</b> — 2026 THE WINNER 시상식</span>
+        <span class="stage__topl" id="stageTopLabel"><b>SITE PHOTO</b><i class="stage__topx"> — 2026 THE WINNER 시상식</i></span>
         <div class="vtabs" role="tablist" aria-label="히어로 이미지 전환">
           <button type="button" role="tab" data-view="photo" aria-selected="true" aria-controls="vpPhoto">실제 시공</button>
           <button type="button" role="tab" data-view="iso" aria-selected="false" aria-controls="vpIso">표준 도해</button>
@@ -1756,8 +1758,8 @@ ul,ol{margin:0;padding:0;list-style:none}
   var stageTop = doc.getElementById('stageTopLabel');
   var stageCap = doc.getElementById('stageCapTxt');
   var VIEW = {
-    photo: { top: '<b>SITE PHOTO</b> — 2026 THE WINNER 시상식', cap: '실제 시공 현장 촬영 · 2026' },
-    iso:   { top: '<b>STANDARD BUILD</b> — 무대 + 목공 백월 + 포토월', cap: '드래그해서 각도를 돌려볼 수 있습니다.' }
+    photo: { top: '<b>SITE PHOTO</b><i class="stage__topx"> — 2026 THE WINNER 시상식</i>', cap: '실제 시공 현장 촬영 · 2026' },
+    iso:   { top: '<b>STANDARD BUILD</b><i class="stage__topx"> — 무대 + 목공 백월 + 포토월</i>', cap: '드래그해서 각도를 돌려볼 수 있습니다.' }
   };
   function setStageView(k){
     if (!VIEW[k]) return;
