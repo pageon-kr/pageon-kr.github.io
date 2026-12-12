@@ -411,13 +411,15 @@ function init() {
     g.add(body);
     g.scale.setScalar(size);
     scene.add(g);
-    return { group: g, left, right, phase: Math.random() * 6, t: Math.random() * 6, radius: 2.35 + Math.random() * 0.5, height: 1.25 + Math.random() * 0.6, speed: 0.24 + Math.random() * 0.08 };
+    return { group: g, left, right, phase: Math.random() * 6, t: Math.random() * 6, radius: 0.65, height: 0, speed: 0.26 + Math.random() * 0.08, center: new THREE.Vector3() };
   }
 
   const flies = [
-    butterfly('#e6ad44', 0.42),
-    butterfly('#c9707a', 0.34)
+    butterfly('#e6ad44', 0.5),
+    butterfly('#cf7a82', 0.38)
   ];
+  flies[0].center = new THREE.Vector3(2.35, 1.5, 0);
+  flies[1].center = new THREE.Vector3(-2.45, -0.95, 0);
 
   /* ── camera fit ── */
   function resize() {
@@ -525,9 +527,9 @@ function init() {
         f.t += dt * f.speed;
         const t = f.t;
         f.group.position.set(
-          Math.sin(t) * f.radius,
-          f.height + Math.sin(t * 2.1 + f.phase) * 0.55,
-          0.7 + Math.cos(t * 1.7) * 0.45
+          f.center.x + Math.sin(t) * f.radius,
+          f.center.y + Math.sin(t * 2.1 + f.phase) * 0.42,
+          0.55 + Math.cos(t * 1.7) * 0.4
         );
         f.group.rotation.z = Math.sin(t * 1.4) * 0.28;
         f.group.rotation.y = Math.cos(t) * 0.22;
@@ -537,7 +539,7 @@ function init() {
       });
     } else {
       flies.forEach(f => {
-        f.group.position.set(Math.sin(f.t) * f.radius, f.height, 0.9);
+        f.group.position.set(f.center.x, f.center.y, 0.8);
       });
     }
 
