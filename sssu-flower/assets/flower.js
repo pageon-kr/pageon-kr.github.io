@@ -13,6 +13,7 @@ const isSmall = window.matchMedia('(max-width: 640px)').matches;
 
 function useFallback() {
   if (!stage) return;
+  window.__sssu3d = 'fallback';
   stage.classList.add('no-webgl');
   const host = document.getElementById('cssFlower');
   if (host && !host.dataset.built) {
@@ -542,5 +543,6 @@ function init() {
   if (reduceMotion) {
     elapsed = 5;
   }
+  window.__sssu3d = 'webgl';
   frame();
 }
