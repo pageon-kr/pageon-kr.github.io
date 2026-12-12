@@ -126,25 +126,26 @@ function init() {
 
   /* ── petal geometry ── */
   function makePetalGeometry() {
-    const segU = 10, segV = 16, len = 1, halfW = 0.33;
+    const segU = 8, segV = 20, len = 1, halfW = 0.33;
     const pos = [], uv = [], col = [], idx = [];
     for (let j = 0; j <= segV; j++) {
-      const t = j / segV;
-      const s = Math.sin(Math.PI * Math.pow(t, 0.72));
-      let w = halfW * (0.09 + 0.91 * Math.pow(s, 0.55));
-      if (t > 0.86) {
-        const k = (t - 0.86) / 0.14;
-        w *= Math.sqrt(Math.max(0, 1 - k * k)) * 0.96 + 0.04;
+      const v = j / segV;
+      const t = 1 - Math.pow(1 - v, 1.45);
+      const s = Math.sin(Math.PI * Math.pow(t, 0.62));
+      let w = halfW * (0.10 + 0.90 * Math.pow(s, 0.5));
+      if (t > 0.9) {
+        const k = (t - 0.9) / 0.1;
+        w *= Math.sqrt(Math.max(0, 1 - k * k));
       }
       for (let i = 0; i <= segU; i++) {
         const u = (i / segU) * 2 - 1;
-        const x = u * w + 0.045 * t * t;
+        const x = u * w + 0.04 * t * t;
         const y = t * len;
-        const cup = -0.17 * u * u * (0.35 + 0.65 * t);
-        const bend = 0.24 * Math.pow(t, 2.1);
-        const ruffle = 0.02 * Math.sin(u * Math.PI * 3) * Math.pow(t, 3);
+        const cup = -0.13 * u * u * (0.4 + 0.6 * t);
+        const bend = 0.22 * Math.pow(t, 2.2);
+        const ruffle = 0.016 * Math.sin(u * Math.PI * 3) * Math.pow(t, 3);
         pos.push(x, y, cup + bend + ruffle);
-        uv.push(i / segU, t);
+        uv.push(i / segU, v);
         const shade = (0.47 + 0.53 * Math.pow(t, 0.75)) * (0.88 + 0.12 * (1 - u * u));
         col.push(shade, shade, shade);
       }
@@ -410,7 +411,7 @@ function init() {
     g.add(body);
     g.scale.setScalar(size);
     scene.add(g);
-    return { group: g, left, right, phase: Math.random() * 6, t: Math.random() * 6, radius: 1.75 + Math.random() * 0.6, height: 0.9 + Math.random() * 0.9, speed: 0.22 + Math.random() * 0.1 };
+    return { group: g, left, right, phase: Math.random() * 6, t: Math.random() * 6, radius: 2.35 + Math.random() * 0.5, height: 1.25 + Math.random() * 0.6, speed: 0.24 + Math.random() * 0.08 };
   }
 
   const flies = [
@@ -525,14 +526,14 @@ function init() {
         const t = f.t;
         f.group.position.set(
           Math.sin(t) * f.radius,
-          f.height + Math.sin(t * 2.1 + f.phase) * 0.45,
-          0.85 + Math.cos(t * 1.7) * 0.55
+          f.height + Math.sin(t * 2.1 + f.phase) * 0.55,
+          0.7 + Math.cos(t * 1.7) * 0.45
         );
-        f.group.rotation.z = Math.sin(t * 1.4) * 0.35;
-        f.group.rotation.y = Math.cos(t) * 0.5;
-        const flap = Math.sin(now * 10 + f.phase) * 0.85;
-        f.left.rotation.y = -0.35 - flap;
-        f.right.rotation.y = 0.35 + flap;
+        f.group.rotation.z = Math.sin(t * 1.4) * 0.28;
+        f.group.rotation.y = Math.cos(t) * 0.22;
+        const flap = 0.14 + (Math.sin(now * 8 + f.phase) * 0.5 + 0.5) * 0.62;
+        f.left.rotation.y = -flap;
+        f.right.rotation.y = flap;
       });
     } else {
       flies.forEach(f => {
