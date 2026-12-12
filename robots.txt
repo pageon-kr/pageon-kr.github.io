@@ -7,5 +7,6 @@ Disallow: /rnskinlab/
 Disallow: /pilateslogic/
 Disallow: /aurainterior/
 Disallow: /stage-leedohyun/
+Disallow: /hanastage/
 
 Disallow: /ops/
