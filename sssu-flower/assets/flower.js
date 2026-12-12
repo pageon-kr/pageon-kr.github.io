@@ -34,18 +34,30 @@ function useFallback() {
   }
 }
 
-let renderer;
-try {
-  renderer = new THREE.WebGLRenderer({
-    canvas,
-    alpha: true,
-    antialias: !isSmall,
-    powerPreference: 'high-performance'
-  });
-  if (!renderer.getContext()) useFallback();
-} catch (e) {
-  renderer = null;
+function webglAvailable() {
+  try {
+    const probe = document.createElement('canvas');
+    return !!(window.WebGLRenderingContext && (probe.getContext('webgl2') || probe.getContext('webgl')));
+  } catch (e) {
+    return false;
+  }
+}
+
+let renderer = null;
+if (!webglAvailable()) {
   useFallback();
+} else {
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: !isSmall,
+      powerPreference: 'high-performance'
+    });
+  } catch (e) {
+    renderer = null;
+    useFallback();
+  }
 }
 
 if (renderer) init();
