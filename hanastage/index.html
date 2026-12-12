@@ -6,12 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>HANASTAGE — 무대바닥 · 무대 백월 · 목공 포토월 · 팝업 전시 제작·시공</title>
-<meta name="description" content="행사 무대의 바닥·백월·목공 포토월과 팝업·전시 구조물을 설계·제작·설치·철거까지 진행하는 무대제작 기업 HANASTAGE. 도면으로 먼저 확인하고 현장에서 세우고 내립니다.">
+<meta name="description" content="행사 무대의 바닥·백월·목공 포토월과 팝업·전시 구조물을 설계·제작·설치·철거까지 진행하는 무대제작 기업 HANASTAGE. 실제 시공 현장 10건을 사진으로 확인하고, 도면으로 먼저 검토하세요.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="HANASTAGE — 무대바닥부터 백월·포토월까지">
 <meta property="og:description" content="무대바닥 · 무대 백월 · 목공 포토월 · 무대 디자인/설계 · 설치/철거 · 팝업·전시. 설계부터 철거까지 한 팀이 진행합니다.">
-<meta property="og:image" content="https://pageon-kr.github.io/hanastage/assets/case-1-stage.jpg">
+<meta property="og:image" content="https://pageon-kr.github.io/hanastage/assets/work/w01-winner.jpg">
+<meta property="og:image:alt" content="2026 THE WINNER 시상식 메인 무대 — HANASTAGE 시공 현장">
 <link rel="icon" href="assets/logo-mark-180.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -113,7 +114,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   radial-gradient(120% 90% at 88% 0%,#e9f1fd 0%,rgba(255,255,255,0) 58%),
   linear-gradient(180deg,#ffffff 0%,#fbfdff 46%,#f4f7fb 100%);
   border-bottom:1px solid var(--line)}
-.hero__in{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(26px,3.4vw,52px);
+.hero__in{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(26px,3.4vw,52px);
   align-items:center;padding-top:clamp(34px,5vw,72px);padding-bottom:clamp(34px,4.6vw,64px)}
 .eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;
   color:var(--muted);text-transform:uppercase;margin-bottom:20px}
@@ -135,15 +136,16 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* 스테이지 패널 */
 .stage{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line2);
-  border-radius:2px;box-shadow:0 18px 48px -30px rgba(15,23,42,.34);min-height:0}
+  border-radius:2px;box-shadow:0 18px 48px -30px rgba(15,23,42,.34);min-height:0;min-width:0}
 .stage::before,.stage::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--blue);pointer-events:none}
 .stage::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
 .stage::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
 .stage__top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;
   border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
 .stage__top b{color:var(--blue);font-weight:600}
-.stage__cv{display:block;width:100%;height:clamp(300px,34vw,420px);touch-action:pan-y;cursor:grab}
+.stage__cv{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .stage__cv.is-drag{cursor:grabbing}
+.stage__cvwrap{position:relative;width:100%;height:clamp(300px,34vw,420px);min-width:0;overflow:hidden}
 .stage__ctl{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;
   border-top:1px solid var(--line);background:var(--tint)}
 .seg{display:flex;gap:0;border:1px solid var(--line2);background:#fff;border-radius:2px;overflow:hidden}
@@ -157,8 +159,28 @@ ul,ol{margin:0;padding:0;list-style:none}
 .stage__lamp[aria-pressed="true"]{border-color:var(--blue-mid);background:var(--blue-l);color:var(--blue)}
 .stage__lamp:hover{border-color:var(--blue)}
 .stage__cap{padding:9px 14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);
-  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .stage__cap em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--dim)}
+.stage__more{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--blue);
+  border-bottom:1px solid var(--blue-mid);white-space:nowrap;padding-bottom:1px}
+.stage__more:hover{border-color:var(--blue)}
+
+/* 히어로 실제 시공 뷰 */
+.stage__topl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vtabs{display:flex;flex:0 0 auto;border:1px solid var(--line2);background:#fff;border-radius:2px;overflow:hidden}
+.vtabs button{font-family:var(--mono);font-size:10px;letter-spacing:.06em;line-height:1.5;color:var(--ink2);
+  padding:5px 10px;border-right:1px solid var(--line2);white-space:nowrap;transition:background .16s,color .16s}
+.vtabs button:last-child{border-right:0}
+.vtabs button:hover{background:var(--blue-l);color:var(--blue)}
+.vtabs button[aria-selected="true"]{background:var(--blue);color:#fff}
+.stage__view{display:flex;flex-direction:column;min-height:0;min-width:0;width:100%}
+.stage__view[hidden]{display:none}
+.stage__view[data-view-panel="photo"]{position:relative;background:#0b1220}
+.stage__shot{display:block;width:100%;height:auto}
+.stage__meta{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;color:#fff;pointer-events:none;
+  background:linear-gradient(transparent,rgba(9,20,38,.86));display:flex;flex-direction:column;gap:3px}
+.stage__meta b{font-size:13.5px;font-weight:600;letter-spacing:-0.015em;line-height:1.4}
+.stage__meta span{font-size:11px;letter-spacing:-0.005em;color:rgba(255,255,255,.76);line-height:1.5}
 
 /* 히어로 하단 4단 */
 .hstrip{border-top:1px solid var(--line);background:rgba(255,255,255,.7)}
@@ -270,17 +292,28 @@ ul,ol{margin:0;padding:0;list-style:none}
 .sim__note b{color:var(--muted);font-weight:600}
 
 /* ── 시공사례 ─────────────────────────────── */
-.work{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);gap:14px}
-.work__side{display:grid;grid-template-rows:1fr 1fr;gap:14px}
-.wfig{margin:0;position:relative;background:var(--tint2);border:1px solid var(--line2);border-radius:2px;overflow:hidden}
-.wfig img{width:100%;height:100%;object-fit:cover;display:block}
-.wfig--tall{min-height:clamp(280px,36vw,460px)}
-.wfig--tall img{position:absolute;inset:0}
-.work__side .wfig{min-height:0}
-.wfig figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:26px 14px 11px;font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;color:#fff;
-  background:linear-gradient(transparent,rgba(9,20,38,.78));text-transform:uppercase}
-.wfig figcaption span:last-child{color:#cfe0fa}
+/* ── 시공사례 갤러리 ─────────────────────── */
+.gal__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.gal__filters{display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:500;letter-spacing:-0.01em;
+  color:var(--ink2);padding:7px 12px;border:1px solid var(--line2);background:#fff;border-radius:2px;
+  transition:background .16s,color .16s,border-color .16s}
+.chip b{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--dim);letter-spacing:.04em}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip[aria-pressed="true"] b{color:rgba(255,255,255,.62)}
+.gal__note{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.gal{columns:3;column-gap:14px}
+.gfig{break-inside:avoid;margin:0 0 14px;background:#fff;border:1px solid var(--line2);border-radius:2px;
+  overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.gfig[hidden]{display:none}
+.gfig:hover{border-color:var(--blue-mid);box-shadow:0 16px 34px -26px rgba(15,23,42,.45)}
+.gfig img{display:block;width:100%;height:auto;background:var(--tint2)}
+.gfig figcaption{display:flex;align-items:flex-start;gap:10px;padding:11px 13px 13px;border-top:1px solid var(--line)}
+.gfig__n{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--blue);flex:0 0 auto;padding-top:2px}
+.gfig__t{min-width:0}
+.gfig__t b{display:block;font-size:13.5px;font-weight:600;letter-spacing:-0.02em;line-height:1.4}
+.gfig__t span{display:block;margin-top:3px;font-size:11px;line-height:1.55;color:var(--muted)}
 .work__meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .work__meta li{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:7px}
 .work__meta li + li{border-left:1px solid var(--line2);padding-left:16px}
@@ -390,12 +423,12 @@ ul,ol{margin:0;padding:0;list-style:none}
   .hd__nav a{padding:10px 10px;font-size:14px}
   .hd__tel span.t{display:none}
   .hero__in{grid-template-columns:1fr;gap:30px}
-  .stage__cv{height:clamp(280px,52vw,420px)}
+  .hero__in .stage{width:100%;max-width:680px;margin-inline:auto}
+  .stage__cvwrap{height:clamp(280px,52vw,420px)}
   .about{grid-template-columns:1fr}
   .quote{grid-template-columns:1fr}
   .loc{grid-template-columns:1fr}
-  .work{grid-template-columns:1fr}
-  .work__side{grid-template-rows:auto;grid-template-columns:1fr 1fr}
+  .gal{columns:2}
   .sim__body{grid-template-columns:1fr}
   .sim__fig{border-right:0;border-bottom:1px solid var(--line2)}
 }
@@ -442,7 +475,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .hero__tel{margin-left:0;font-size:14px;margin-top:2px}
   .hero__checks{gap:5px 14px;margin-top:20px;padding-top:16px}
   .hero__checks li{font-size:12px}
-  .stage__cv{height:300px}
+  .stage__cvwrap{height:300px}
   .stage__top{padding:8px 11px;font-size:8.5px;letter-spacing:.1em}
   .stage__ctl{padding:8px}
   .seg button{padding:7px 9px;font-size:10px}
@@ -479,10 +512,17 @@ ul,ol{margin:0;padding:0;list-style:none}
   .sim__specs{padding:18px 15px}
   .spec__row{grid-template-columns:84px 1fr;gap:8px;padding:9px 0}
   .sim__hd{padding:12px 15px}
-  .work__side{grid-template-columns:1fr}
-  .wfig--tall{min-height:0;aspect-ratio:4/3}
-  .work__side .wfig{aspect-ratio:4/3}
-  .wfig figcaption{font-size:8px;letter-spacing:.02em;padding:22px 10px 9px}
+  .gal{columns:1}
+  .gal__bar{gap:10px;margin-bottom:14px}
+  .chip{font-size:11.5px;padding:6px 10px}
+  .gfig figcaption{padding:10px 11px 11px}
+  .gfig__t b{font-size:13px}
+  .gfig__t span{font-size:10.5px}
+  .vtabs button{font-size:9px;padding:5px 8px}
+  .stage__meta{padding:30px 11px 10px}
+  .stage__meta b{font-size:12.5px}
+  .stage__meta span{font-size:10px}
+  .stage__more{font-size:9px}
   .quote__l{padding:22px 18px}
   .quote__l h2{font-size:22px}
   .quote__form{padding:20px 16px}
@@ -578,17 +618,41 @@ ul,ol{margin:0;padding:0;list-style:none}
     </div>
 
     <div class="stage" id="stagePanel">
-      <div class="stage__top"><span><b>STANDARD BUILD</b> — 무대 + 목공 백월 + 포토월</span><span class="mono">ISO VIEW</span></div>
-      <canvas class="stage__cv" id="stage3d" role="img" aria-label="무대바닥 위에 목공 백월과 포토월이 세워진 표준 구성 도해"></canvas>
-      <div class="stage__ctl">
-        <div class="seg" role="group" aria-label="시점 전환">
-          <button type="button" data-yaw="0" aria-pressed="false">정면</button>
-          <button type="button" data-yaw="0.44" aria-pressed="true">아이소</button>
-          <button type="button" data-yaw="0.62" aria-pressed="false">측면</button>
+      <div class="stage__top">
+        <span class="stage__topl" id="stageTopLabel"><b>SITE PHOTO</b> — 2026 THE WINNER 시상식</span>
+        <div class="vtabs" role="tablist" aria-label="히어로 이미지 전환">
+          <button type="button" role="tab" data-view="photo" aria-selected="true" aria-controls="vpPhoto">실제 시공</button>
+          <button type="button" role="tab" data-view="iso" aria-selected="false" aria-controls="vpIso">표준 도해</button>
         </div>
-        <button type="button" class="stage__lamp" id="lampBtn" aria-pressed="true">조명 ON</button>
       </div>
-      <div class="stage__cap"><span>드래그해서 각도를 돌려볼 수 있습니다.</span><em>표준 구성 도해 · 실측 후 도면 확정</em></div>
+
+      <div class="stage__view" id="vpPhoto" data-view-panel="photo" role="tabpanel" aria-label="실제 시공 현장 사진">
+        <img class="stage__shot" src="assets/work/w01-winner.jpg" width="1600" height="1200"
+             alt="2026 THE WINNER 시상식 메인 무대 — 계단형 단상과 대형 스크린 백월, 중앙 런웨이" fetchpriority="high" decoding="async">
+        <div class="stage__meta">
+          <b>시상식 메인 무대</b>
+          <span>THE WINNER 2026 · 계단형 단상 + 스크린 백월 + 런웨이</span>
+        </div>
+      </div>
+
+      <div class="stage__view" id="vpIso" data-view-panel="iso" role="tabpanel" aria-label="표준 구성 도해" hidden>
+        <div class="stage__cvwrap">
+          <canvas class="stage__cv" id="stage3d" role="img" aria-label="무대바닥 위에 목공 백월과 포토월이 세워진 표준 구성 도해"></canvas>
+        </div>
+        <div class="stage__ctl">
+          <div class="seg" role="group" aria-label="시점 전환">
+            <button type="button" data-yaw="0" aria-pressed="false">정면</button>
+            <button type="button" data-yaw="0.44" aria-pressed="true">아이소</button>
+            <button type="button" data-yaw="0.62" aria-pressed="false">측면</button>
+          </div>
+          <button type="button" class="stage__lamp" id="lampBtn" aria-pressed="true">조명 ON</button>
+        </div>
+      </div>
+
+      <div class="stage__cap">
+        <span id="stageCapTxt">실제 시공 현장 촬영 · 2026</span>
+        <a class="stage__more" href="#work">시공사례 10건 보기 →</a>
+      </div>
     </div>
   </div>
 
@@ -878,25 +942,91 @@ ul,ol{margin:0;padding:0;list-style:none}
       <div class="sec__aside"><span class="k">03 — WORK</span></div>
       <div>
         <h2>바닥을 깔고, 벽을 세우고,<br><em>장면</em>을 만듭니다.</h2>
-        <p>무대바닥과 목공 백월, 브랜드 포토월, 팝업 부스의 표준 구성 예시입니다. 같은 구조물도 행사 성격에 따라 마감과 조명을 바꿔 다시 세웁니다.</p>
+        <p>무대바닥과 목공 백월, 브랜드 포토월, 팝업·전시 구조물을 실제로 시공한 현장입니다. 같은 작업도 행사 성격과 장소 조건에 따라 규격·마감·조명을 바꿔 다시 세웁니다.</p>
       </div>
     </div>
 
-    <div class="work">
-      <figure class="wfig wfig--tall rv">
-        <img src="assets/case-1-stage.jpg" alt="목공 슬랫 백월과 흰색 무대바닥으로 구성된 행사 메인 무대" width="1400" height="933" loading="lazy">
-        <figcaption><span>CASE 01 — 무대바닥 + 목공 백월</span><span>REFERENCE</span></figcaption>
-      </figure>
-      <div class="work__side">
-        <figure class="wfig rv">
-          <img src="assets/case-2-photowall.jpg" alt="목공 프레임과 흰 패널, 블루 포인트로 마감한 브랜드 포토월" width="1400" height="933" loading="lazy">
-          <figcaption><span>CASE 02 — 브랜드 목공 포토월</span><span>REFERENCE</span></figcaption>
-        </figure>
-        <figure class="wfig rv">
-          <img src="assets/case-3-popup.jpg" alt="흰 프레임과 원목 선반으로 구성한 팝업스토어 부스" width="1400" height="933" loading="lazy">
-          <figcaption><span>CASE 03 — 팝업 · 전시 부스</span><span>REFERENCE</span></figcaption>
-        </figure>
+    <div class="gal__bar">
+      <div class="gal__filters" role="group" aria-label="시공사례 분류">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">전체 <b>10</b></button>
+        <button type="button" class="chip" data-filter="stage" aria-pressed="false">무대·행사 <b>4</b></button>
+        <button type="button" class="chip" data-filter="wall" aria-pressed="false">포토월·백월 <b>3</b></button>
+        <button type="button" class="chip" data-filter="expo" aria-pressed="false">팝업·전시 <b>3</b></button>
       </div>
+      <span class="gal__note" id="galCountLabel">SITE RECORD · 10 CASES</span>
+    </div>
+
+    <div class="gal" id="galGrid">
+      <figure class="gfig" data-cat="stage">
+        <img src="assets/work/w01-winner.jpg" alt="2026 THE WINNER 시상식 메인 무대 — 계단형 단상과 대형 스크린 백월, 중앙 럔웨이" width="1600" height="1200" loading="lazy" decoding="async">
+        <figcaption>
+          <span class="gfig__n">01</span>
+          <span class="gfig__t"><b>시상식 메인 무대</b><span>THE WINNER 2026 · 계단형 단상 + 스크린 백월</span></span>
+        </figcaption>
+      </figure>
+      <figure class="gfig" data-cat="stage">
+        <img src="assets/work/w02-krx.jpg" alt="2026 증권·파생상품시장 개장식 무대 — 계단형 단상과 시상식 백월" width="1600" height="901" loading="lazy" decoding="async">
+        <figcaption>
+          <span class="gfig__n">02</span>
+          <span class="gfig__t"><b>개장식 무대</b><span>KRX 2026 증권·파생상품시장 개장식 · 계단형 단상</span></span>
+        </figcaption>
+      </figure>
+      <figure class="gfig" data-cat="stage">
+        <img src="assets/work/w03-everyones.jpg" alt="EVERYONE'S CREATIVE 컨퍼런스 무대 — 호텔 연회장 백월과 단상" width="1600" height="1200" loading="lazy" decoding="async">
+        <figcaption>
+          <span class="gfig__n">03</span>
+          <span class="gfig__t"><b>컨퍼런스 무대</b><span>EVERYONE'S CREATIVE · 연회장 백월 + 단상</span></span>
+        </figcaption>
+      </figure>
+      <figure class="gfig" data-cat="stage">
+        <img src="assets/work/w04-hangeulrun.jpg" alt="2025 한글런 야외 무대 — 스크린 일체형 백월과 단상" width="1600" height="1200" loading="lazy" decoding="async">
+        <figcaption>
+          <span class="gfig__n">04</span>
+          <span class="gfig__t"><b>야외 러닝 행사 무대</b><span>2025 한글런 · 야외 단상 + 일체형 백월</span></span>
+        </figcaption>
+      </figure>
+      <figure class="gfig" data-cat="wall">
+        <img src="assets/work/w05-hechi.jpg" alt="HECHI & SOUL FRIENDS 캐릭터 포토월 — 입체 캐릭터와 조명이 들어간 포토존" width="1264" height="1685" loading="lazy" decoding="async">
+        <figcaption>
+          <span class="gfig__n">05</span>
+          <span class="gfig__t"><b>캐릭터 포토월</b><span>HECHI &amp; SOUL FRIENDS · 입체 캐릭터 포토존</span></span>
+        </figcaption>
+      </figure>
+      <figure class="gfig" data-cat="wall">
+        <img src="assets/work/w06-palladium.jpg" alt="PALLADIUM FUTURE FORUM 2026 백월과 등록 데스크" width="1264" height="1685" loading="lazy" decoding="async">
+        <figcaption>
+          <span class="gfig__n">06</span>
+          <span class="gfig__t"><b>포럼 백월 · 데스크</b><span>PALLADIUM FUTURE FORUM 2026 · 백월 + 등록 데스크</span></span>
+        </figcaption>
+      </figure>
+      <figure class="gfig" data-cat="wall">
+        <img src="assets/work/w07-kearney.jpg" alt="KEARNEY 2025 YEAR-END TOWNHALL MEETING 곡면 포토월" width="1280" height="960" loading="lazy" decoding="async">
+        <figcaption>
+          <span class="gfig__n">07</span>
+          <span class="gfig__t"><b>타운홀 포토월</b><span>KEARNEY 2025 YEAR-END TOWNHALL · 곡면 포토월</span></span>
+        </figcaption>
+      </figure>
+      <figure class="gfig" data-cat="expo">
+        <img src="assets/work/w08-kocca.jpg" alt="KOCCA'S HIGHLIGHTS 전시 월 — 포트폴리오 패널로 엮은 전시 벽" width="1280" height="960" loading="lazy" decoding="async">
+        <figcaption>
+          <span class="gfig__n">08</span>
+          <span class="gfig__t"><b>전시 월</b><span>KOCCA'S HIGHLIGHTS · NEXT K 2026 전시 패널</span></span>
+        </figcaption>
+      </figure>
+      <figure class="gfig" data-cat="expo">
+        <img src="assets/work/w09-louver.jpg" alt="NEXT K 2026 입체 루버 히스토리 월 — 회전형 핀 월" width="1280" height="960" loading="lazy" decoding="async">
+        <figcaption>
+          <span class="gfig__n">09</span>
+          <span class="gfig__t"><b>루버 히스토리 월</b><span>NEXT K 2026 · 입체 루버 연출 월</span></span>
+        </figcaption>
+      </figure>
+      <figure class="gfig" data-cat="expo">
+        <img src="assets/work/w10-overseas.jpg" alt="NEXT K 2026 해외비즈니스센터 월 — 그래픽 월과 루버 파티션" width="1280" height="960" loading="lazy" decoding="async">
+        <figcaption>
+          <span class="gfig__n">10</span>
+          <span class="gfig__t"><b>해외비즈니스센터 월</b><span>NEXT K 2026 · 그래픽 월 + 루버 파티션</span></span>
+        </figcaption>
+      </figure>
     </div>
 
     <ul class="work__meta">
@@ -908,7 +1038,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 
     <div class="disclaim">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v4M8 5.1v.9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-      <p><b>위 사진은 AI로 만든 참고 이미지입니다.</b> 실제 시공 사진이 확정되면 HANASTAGE 현장 촬영본으로 교체됩니다. 사진과 실제 시공물은 마감·조명 조건에 따라 차이가 있을 수 있습니다.</p>
+      <p><b>위 사진은 HANASTAGE가 시공한 현장의 촬영봉입니다.</b> 촬영 각도와 행사장 조명에 따라 현장에서 보이는 인상은 다를 수 있으며, 행사마다 규격·마감·조명을 현장에 맞춰 설계합니다.</p>
     </div>
   </div>
 </section>
@@ -1446,7 +1576,7 @@ ul,ol{margin:0;padding:0;list-style:none}
     }
 
     /* 시점 버튼 */
-    var segs = [].slice.call(doc.querySelectorAll('.seg button'));
+    var segs = [].slice.call(doc.querySelectorAll('.stage__ctl .seg button'));
     function setSeg(btn){
       segs.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
     }
@@ -1619,6 +1749,52 @@ ul,ol{margin:0;padding:0;list-style:none}
       if (f) f.classList.remove('is-bad');
     });
   }
+
+  /* ── 히어로 비주얼 전환 (실제 시공 ↔ 표준 도해) ── */
+  var vTabs = [].slice.call(doc.querySelectorAll('.vtabs button'));
+  var vPanels = [].slice.call(doc.querySelectorAll('[data-view-panel]'));
+  var stageTop = doc.getElementById('stageTopLabel');
+  var stageCap = doc.getElementById('stageCapTxt');
+  var VIEW = {
+    photo: { top: '<b>SITE PHOTO</b> — 2026 THE WINNER 시상식', cap: '실제 시공 현장 촬영 · 2026' },
+    iso:   { top: '<b>STANDARD BUILD</b> — 무대 + 목공 백월 + 포토월', cap: '드래그해서 각도를 돌려볼 수 있습니다.' }
+  };
+  function setStageView(k){
+    if (!VIEW[k]) return;
+    vTabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.view === k ? 'true' : 'false'); });
+    vPanels.forEach(function(p){ p.hidden = p.dataset.viewPanel !== k; });
+    if (stageTop) stageTop.innerHTML = VIEW[k].top;
+    if (stageCap) stageCap.textContent = VIEW[k].cap;
+  }
+  vTabs.forEach(function(t){
+    t.addEventListener('click', function(){ setStageView(t.dataset.view); });
+    t.addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      var i = vTabs.indexOf(t);
+      var n = vTabs[(i + (e.key === 'ArrowRight' ? 1 : vTabs.length - 1)) % vTabs.length];
+      n.focus(); setStageView(n.dataset.view);
+      e.preventDefault();
+    });
+  });
+
+  /* ── 시공사례 갤러리 필터 ── */
+  var chips = [].slice.call(doc.querySelectorAll('.chip'));
+  var gfigs = [].slice.call(doc.querySelectorAll('.gfig'));
+  var galLabel = doc.getElementById('galCountLabel');
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      var f = c.dataset.filter;
+      chips.forEach(function(x){ x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      var n = 0;
+      gfigs.forEach(function(fig){
+        var on = (f === 'all' || fig.dataset.cat === f);
+        fig.hidden = !on;
+        if (on) n++;
+      });
+      if (galLabel) galLabel.textContent = 'SITE RECORD · ' + n + ' CASES';
+    });
+  });
+
 })();
 </script>
 </body>
