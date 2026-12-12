@@ -18,19 +18,26 @@ function useFallback() {
   const host = document.getElementById('cssFlower');
   if (host && !host.dataset.built) {
     host.dataset.built = '1';
-    const n = 16;
-    for (let i = 0; i < n; i++) {
-      const d = document.createElement('div');
-      d.className = 'css-petal';
-      const a = (i / n) * 360;
-      const outer = i % 2 === 1;
-      d.style.transform =
-        'rotate(' + a + 'deg) rotateX(' + (outer ? 62 : 24) + 'deg) translateY(-' +
-        (outer ? 34 : 22) + '%) scale(' + (outer ? 0.86 : 1) + ')';
-      d.style.opacity = outer ? '0.92' : '1';
-      d.style.filter = outer ? 'brightness(1.08)' : 'none';
-      host.appendChild(d);
-    }
+    const rings = [
+      { n: 10, rotX: 26, scale: 1, bright: 1 },
+      { n: 12, rotX: 50, scale: 1.1, bright: 0.94 },
+      { n: 14, rotX: 68, scale: 0.94, bright: 0.88 }
+    ];
+    let seed = 0;
+    rings.forEach((ring, ri) => {
+      for (let i = 0; i < ring.n; i++) {
+        const d = document.createElement('div');
+        d.className = 'css-petal';
+        const a = (i / ring.n) * 360 + ri * 9 + Math.sin(seed * 3.3) * 2;
+        seed++;
+        d.style.transform =
+          'rotate(' + a + 'deg) rotateX(' + ring.rotX + 'deg) scale(' + ring.scale + ')';
+        d.style.opacity = String(0.86 + ri * 0.05);
+        d.style.filter = 'brightness(' + ring.bright + ')';
+        d.style.zIndex = String(6 - ri);
+        host.appendChild(d);
+      }
+    });
   }
 }
 
