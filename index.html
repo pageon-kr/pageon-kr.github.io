@@ -66,6 +66,7 @@ body{
   margin:0;background:var(--bg);color:var(--ink);
   font-family:var(--sans);font-size:17px;line-height:1.72;font-weight:400;
   letter-spacing:-.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  word-break:keep-all;overflow-wrap:break-word;
   overflow-x:hidden;
 }
 img,video,svg{display:block;max-width:100%}
@@ -304,7 +305,7 @@ h3{font-size:19px;line-height:1.45;letter-spacing:-.02em}
 .form input:focus{outline:none;border-color:var(--amber);background:rgba(255,91,31,.05)}
 .form input[aria-invalid="true"]{border-color:#E4572E}
 .form__hint{margin-top:6px;font-size:12.5px;color:var(--muted)}
-.form__agree{display:flex;gap:10px;align-items:flex-start;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);
+.form__agree{display:flex;gap:10px;align-items:flex-start;word-break:keep-all;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);
   font-size:13px;line-height:1.65;color:var(--ink2);cursor:pointer}
 .form__agree input{margin-top:3px;width:17px;height:17px;flex:none;accent-color:var(--amber)}
 .form__agree em{font-style:normal;color:var(--muted)}
