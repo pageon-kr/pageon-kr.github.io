@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>최종 검수</title>
+<style>
+  html,body{margin:0;background:#1b1b1b;padding:4px;display:flex;gap:6px;align-items:flex-start}
+  iframe{border:0;background:#000;display:block}
+  #d{width:1440px;height:900px}
+  #m{width:390px;height:843px}
+</style>
+</head>
+<body>
+<iframe id="d" src="/?qa=1&amp;shop=%EC%9A%B0%EB%A6%AC%EB%8F%99%EB%84%A4%20%ED%95%84%EB%9D%BC%ED%85%8C%EC%8A%A4" title="d"></iframe>
+<iframe id="m" src="/?qa=1&amp;shop=%EC%9A%B0%EB%A6%AC%EB%8F%99%EB%84%A4%20%ED%95%84%EB%9D%BC%ED%85%8C%EC%8A%A4" title="m"></iframe>
+<script>
+  var t = Date.now();
+  ['d','m'].forEach(function(id){ var f=document.getElementById(id); f.src = f.getAttribute('src').replace('qa=1','qa='+t); });
+</script>
+</body>
+</html>
