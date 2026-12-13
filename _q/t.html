@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ERRCHECK:pending</title>
+<style>
+  html,body{margin:0;background:#141414;padding:4px}
+  iframe{border:0;background:#000;display:block}
+  #d{width:1440px;height:900px}
+  #m{width:390px;height:600px}
+</style>
+</head>
+<body>
+<iframe id="d" src="/_q/test.html?qa=d" title="d"></iframe>
+<iframe id="m" src="/_q/test.html?qa=m" title="m"></iframe>
+<script>
+  function gather() {
+    var out = {};
+    ['d', 'm'].forEach(function (id) {
+      var f = document.getElementById(id);
+      try {
+        out[id] = (f.contentWindow.__errs || []).slice(0, 8);
+      } catch (e) { out[id] = ['read-fail']; }
+    });
+    document.title = 'ERRCHECK:' + JSON.stringify(out);
+  }
+  setTimeout(gather, 5000);
+  setTimeout(gather, 9000);
+</script>
+</body>
+</html>
