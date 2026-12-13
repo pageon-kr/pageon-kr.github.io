@@ -308,7 +308,7 @@ h3{font-size:19px;line-height:1.45;letter-spacing:-.02em}
 .form__agree{display:flex;gap:10px;align-items:flex-start;word-break:keep-all;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);
   font-size:13px;line-height:1.65;color:var(--ink2);cursor:pointer}
 .form__agree input{margin-top:3px;width:17px;height:17px;flex:none;accent-color:var(--amber)}
-.form__agree em{font-style:normal;color:var(--muted)}
+.form__agree em{display:block;margin-top:2px;font-style:normal;color:var(--muted)}
 .form .btn{margin-top:18px}
 .form__err{margin-top:12px;font-size:13.5px;color:#FF8A5B}
 .form__err[hidden]{display:none}
@@ -821,7 +821,7 @@ h3{font-size:19px;line-height:1.45;letter-spacing:-.02em}
         </div>
         <label class="form__agree" for="applyAgree">
           <input id="applyAgree" name="agree" type="checkbox" required>
-          <span>시안 회신을 위해 상호와 연락처를 수집·이용합니다. <em>목적은 시안 제작과 회신, 보관은 회신 후 3개월 뒤 파기이며, 동의하지 않으면 신청이 어렵습니다.</em></span>
+          <span>시안 회신을 위해 상호와 연락처를 받습니다. <em>목적은 시안 제작과 회신, 보관은 회신 후 3개월 뒤 파기합니다. 동의하지 않으면 신청이 어렵습니다.</em></span>
         </label>
         <button class="btn btn--wide" type="submit" id="applySubmit" data-cta="apply-submit">무료 시안 신청하기</button>
         <p class="form__err" id="applyErr" role="alert" hidden></p>
