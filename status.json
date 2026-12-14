@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-14T21:30:00+09:00",
+  "updated_at": "2026-12-14T21:34:00+09:00",
   "shops": {
-    "hanastage": "public",
-    "gyeoldam": "private",
+    "hanastage": "transferred",
+    "gyeoldam": "public",
     "rnskinlab": "public",
     "pilateslogic": "public",
     "aurainterior": "public",
