@@ -1005,7 +1005,7 @@ async function pushRemote(slug, state) {
       await ghPut(pat, shops, cur.sha, `시안 상태 ${slug} → ${state}`);
     }
     remoteStatus = shops;
-    setSync(slug, "ok", "원격 반영 완료 · 사이트에 30~90초 뒤 적용");
+    setSync(slug, "ok", "원격 반영 완료 · 사이트에 1~3분 뒤 적용");
   } catch (e) {
     setSync(slug, "err", "원격 반영 실패 — " + (e.message || e));
   }
@@ -1109,8 +1109,8 @@ function pushAll() {
       const shops = { ...cur.shops, ...local };
       await ghPut(pat, shops, cur.sha, "시안 상태 전체 동기화");
       remoteStatus = shops;
-      slugs.forEach(s => setSync(s, "ok", "원격 반영 완료 · 사이트에 30~90초 뒤 적용"));
-      setSetMsg("전체 " + slugs.length + "곳 반영 완료 · 사이트에 30~90초 뒤 적용", "ok");
+      slugs.forEach(s => setSync(s, "ok", "원격 반영 완료 · 사이트에 1~3분 뒤 적용"));
+      setSetMsg("전체 " + slugs.length + "곳 반영 완료 · 사이트에 1~3분 뒤 적용", "ok");
     } catch (e) {
       setSetMsg("실패 — " + (e.message || e), "err");
     }
