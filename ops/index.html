@@ -217,6 +217,50 @@ a { color: inherit; text-decoration: none; }
 .b-sent, .b-talk { background: var(--ember-bg); color: var(--ember); }
 .b-contract, .b-open { background: var(--green-bg); color: var(--green); }
 .b-hold { background: var(--panel2); color: var(--dim); }
+.card__tags { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
+
+/* 시안 공개 상태 3단 */
+.pbadge {
+  font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  border: 1px solid; white-space: nowrap; letter-spacing: -0.01em;
+}
+.pbadge[data-s="public"] { color: #4cc98a; border-color: rgba(76,201,138,.42); background: rgba(76,201,138,.08); }
+.pbadge[data-s="private"] { color: var(--amber); border-color: rgba(245,166,35,.42); background: rgba(245,166,35,.08); }
+.pbadge[data-s="transferred"] { color: var(--blue); border-color: rgba(90,169,255,.42); background: rgba(90,169,255,.08); }
+.stt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.stt__b {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 7px 3px; border-radius: 7px; font-size: 11.5px; font-weight: 700; letter-spacing: -0.02em;
+  background: var(--panel2); border: 1px solid var(--line); color: var(--dim);
+  white-space: nowrap; cursor: pointer; transition: background .14s, color .14s, border-color .14s;
+}
+.stt__b:active { transform: translateY(1px); }
+.stt__dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .55; flex: none; }
+.stt__b.is-on .stt__dot { opacity: 1; }
+.stt__b[data-s="public"].is-on { background: rgba(76,201,138,.13); border-color: rgba(76,201,138,.5); color: #4cc98a; }
+.stt__b[data-s="private"].is-on { background: var(--amber-bg); border-color: rgba(245,166,35,.5); color: var(--amber); }
+.stt__b[data-s="transferred"].is-on { background: var(--blue-bg); border-color: rgba(90,169,255,.5); color: var(--blue); }
+.stt--lg .stt__b { padding: 11px 6px; font-size: 13px; border-radius: 8px; }
+.stt-sync { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 6px; font-size: 11px; line-height: 1.5; font-family: var(--mono); }
+.sync--ok { color: #4cc98a; }
+.sync--err { color: #ff7a5c; }
+.sync--busy { color: var(--blue); }
+.sync--local, .sync--warn { color: var(--muted); }
+.sync__retry { font-family: var(--sans); font-size: 11px; font-weight: 700; color: var(--ember); border-bottom: 1px solid rgba(255,91,31,.4); cursor: pointer; }
+.sec__row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.mini-link {
+  font-size: 12px; font-weight: 600; color: var(--muted); background: var(--panel2);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer;
+}
+.gh__row { display: flex; gap: 8px; margin-top: 8px; }
+.gh__save { flex: 1; min-width: 0; }
+.gh__note { font-size: 12px; line-height: 1.65; color: var(--dim); margin-top: 8px; }
+.gh__note.is-err { color: #ff7a5c; }
+.gh__note.is-ok { color: #4cc98a; }
+.gh__steps { margin: 8px 0 0; padding-left: 18px; list-style: decimal; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+.gh__steps b { color: var(--text); font-weight: 700; }
+.gh__steps a { color: var(--blue); border-bottom: 1px solid rgba(90,169,255,.45); }
+.gh__btns { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .card__gap {
   font-size: 13px; color: var(--muted);
@@ -332,6 +376,7 @@ textarea.field { min-height: 76px; resize: vertical; line-height: 1.5; }
       </div>
     </div>
     <div class="hd__acts">
+      <button class="btn-sub" id="btnSet">시안 설정</button>
       <button class="btn-sub" id="btnExport">백업</button>
       <button class="btn-sub" id="btnLock">잠금</button>
       <button class="btn-add" id="btnAdd">+ 추가</button>
@@ -396,6 +441,57 @@ textarea.field { min-height: 76px; resize: vertical; line-height: 1.5; }
     </div>
     <div class="sheet__foot">
       <button class="save-btn" id="saveAdd">저장하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="setModal">
+  <div class="sheet">
+    <div class="sheet__hd">
+      <div>
+        <div class="sheet__title">시안 상태 · 실시간 반영</div>
+        <div class="sheet__sub">3단 버튼을 누르면 사이트가 바로 바뀌게 하려면 GitHub 토큰이 필요합니다</div>
+      </div>
+      <button class="btn-close" id="closeSet">✕</button>
+    </div>
+
+    <div class="sec">
+      <label class="sec__lbl" for="ghPat">GitHub 토큰 (Personal Access Token)</label>
+      <input class="field" id="ghPat" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_... 또는 ghp_...">
+      <div class="gh__row">
+        <button class="save-btn gh__save" id="savePat">토큰 저장</button>
+        <button class="del-btn" id="clearPat">삭제</button>
+      </div>
+      <p class="gh__note" id="patState">아직 등록되지 않았습니다.</p>
+    </div>
+
+    <div class="sec">
+      <span class="sec__lbl">토큰 만드는 법 (한 번만)</span>
+      <ol class="gh__steps">
+        <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">새 토큰 만들기</a>를 엽니다. (로그인 돼 있어야 합니다)</li>
+        <li>Repository access → <b>Only select repositories</b> → <b>pageon-kr.github.io</b> 선택</li>
+        <li>Permissions → <b>Contents: Read and write</b> → Generate token → 복사해서 위에 붙여넣기</li>
+      </ol>
+      <p class="gh__note">토큰은 이 브라우저에만 저장됩니다. 페이지온 서버나 다른 사람에게 전송되지 않습니다.</p>
+    </div>
+
+    <div class="sec">
+      <span class="sec__lbl">원격 상태(status.json)</span>
+      <div class="gh__btns">
+        <button class="qbtn" id="testPat">연결 테스트</button>
+        <button class="qbtn" id="pullStatus">원격 새로고침</button>
+        <button class="qbtn" id="pushAll">이 기기 상태 전체 반영</button>
+      </div>
+      <p class="gh__note" id="setMsg">원격 상태를 확인하는 중…</p>
+    </div>
+
+    <div class="sec">
+      <span class="sec__lbl">토큰 없이 반영하기</span>
+      <div class="gh__btns">
+        <button class="qbtn" id="dlStatus">status.json 내려받기</button>
+        <button class="qbtn" id="cpStatus">JSON 복사</button>
+      </div>
+      <p class="gh__note">내려받은 파일을 피클에게 보내면 대신 반영해 줍니다. 버튼은 이 기기 상태를 우선으로 합쳐서 만듭니다.</p>
     </div>
   </div>
 </div>
@@ -771,6 +867,280 @@ function esc(str) {
   return String(str || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
 }
 
+/* ── 시안 공개 상태: 공개 / 비공개 / 양도완료 ────────────────────
+   status.json 하나로 관리합니다. 버튼을 누르면 이 기기에 즉시 반영되고,
+   GitHub 토큰이 등록돼 있으면 저장소의 status.json도 바로 고칩니다. */
+const STATUS_KEY = "pageon_ops_sample_status";
+const PAT_KEY = "pageon_ops_gh_pat";
+const GH_REPO = "pageon-kr/pageon-kr.github.io";
+const GH_BRANCH = "gh-pages";
+const STATUS_LIST = [
+  { id: "public", label: "공개" },
+  { id: "private", label: "비공개" },
+  { id: "transferred", label: "양도완료" }
+];
+const STATUS_LABEL = { public: "공개", private: "비공개", transferred: "양도완료" };
+
+let remoteStatus = {};
+let remoteErr = "";
+let syncState = {};
+let pushChain = Promise.resolve();
+let openShopId = null;
+
+function slugOf(shop) {
+  const url = shop && shop.sampleUrl;
+  if (!url) return "";
+  try {
+    const u = new URL(url);
+    if (u.hostname !== "pageon-kr.github.io") return "";
+    const seg = u.pathname.split("/").filter(Boolean);
+    return seg.length ? seg[0].toLowerCase() : "";
+  } catch { return ""; }
+}
+function readStatusMap() {
+  try {
+    const v = JSON.parse(localStorage.getItem(STATUS_KEY) || "{}");
+    return v && typeof v === "object" ? v : {};
+  } catch { return {}; }
+}
+function saveStatusMap(m) { localStorage.setItem(STATUS_KEY, JSON.stringify(m)); }
+function getPat() { return (localStorage.getItem(PAT_KEY) || "").trim(); }
+function shopStatus(slug) {
+  if (!slug) return "public";
+  const local = readStatusMap()[slug];
+  if (local && STATUS_LABEL[local]) return local;
+  const remote = remoteStatus[slug];
+  if (remote && STATUS_LABEL[remote]) return remote;
+  return "public";
+}
+function setSync(slug, kind, msg) { syncState[slug] = { kind, msg, at: Date.now() }; }
+
+function syncLine(slug, withRetry) {
+  const st = syncState[slug];
+  if (st) {
+    const cls = st.kind === "ok" ? "sync--ok" : st.kind === "err" ? "sync--err" : st.kind === "busy" ? "sync--busy" : "sync--local";
+    const retry = withRetry && st.kind === "err" ? ` <button type="button" class="sync__retry" data-retry="${slug}">다시 시도</button>` : "";
+    return `<div class="stt-sync"><span class="${cls}">${esc(st.msg)}</span>${retry}</div>`;
+  }
+  const local = readStatusMap()[slug];
+  if (local && remoteStatus[slug] && remoteStatus[slug] !== local) {
+    return `<div class="stt-sync"><span class="sync--warn">원격은 ${STATUS_LABEL[remoteStatus[slug]]} · 아직 반영 전</span></div>`;
+  }
+  return "";
+}
+
+function statusControl(slug, large) {
+  if (!slug) return "";
+  const cur = shopStatus(slug);
+  const btns = STATUS_LIST.map(x => {
+    const on = cur === x.id;
+    return `<button type="button" class="stt__b${on ? " is-on" : ""}" data-s="${x.id}" data-stt-slug="${slug}" data-stt-state="${x.id}" aria-pressed="${on ? "true" : "false"}"><i class="stt__dot"></i>${x.label}</button>`;
+  }).join("");
+  return `<div class="stt${large ? " stt--lg" : ""}" role="group" aria-label="시안 공개 상태">${btns}</div>${syncLine(slug, !!large)}`;
+}
+
+function kstNow() {
+  return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 19) + "+09:00";
+}
+function b64Decode(b64) {
+  const bin = atob(String(b64 || "").replace(/\s/g, ""));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder("utf-8").decode(bytes);
+}
+function b64Encode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return btoa(bin);
+}
+function ghMsg(status) {
+  if (status === 401) return "토큰이 만료됐거나 올바르지 않습니다 (401)";
+  if (status === 403) return "토큰 권한이 부족합니다 — Contents: Read and write 필요 (403)";
+  if (status === 404) return "저장소에 접근할 수 없습니다 — 토큰의 저장소 권한을 확인하세요 (404)";
+  if (status === 409 || status === 422) return "동시 수정 충돌 (" + status + ")";
+  return "GitHub 오류 (" + status + ")";
+}
+async function ghGet(pat) {
+  const url = `https://api.github.com/repos/${GH_REPO}/contents/status.json?ref=${GH_BRANCH}&t=${Date.now()}`;
+  const r = await fetch(url, {
+    headers: { Authorization: "Bearer " + pat, Accept: "application/vnd.github+json" },
+    cache: "no-store"
+  });
+  if (r.status === 404) return { shops: {}, sha: null };
+  if (!r.ok) throw new Error(ghMsg(r.status));
+  const j = await r.json();
+  let data = null;
+  try { data = JSON.parse(b64Decode(j.content || "")); } catch { data = null; }
+  return { shops: (data && data.shops) || {}, sha: j.sha || null };
+}
+async function ghPut(pat, shops, sha, message) {
+  const payload = { updated_at: kstNow(), shops };
+  const body = { message, content: b64Encode(JSON.stringify(payload, null, 2) + "\n"), branch: GH_BRANCH };
+  if (sha) body.sha = sha;
+  const r = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/status.json`, {
+    method: "PUT",
+    headers: {
+      Authorization: "Bearer " + pat,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(body)
+  });
+  if (!r.ok) throw new Error(ghMsg(r.status));
+  return payload;
+}
+async function pushRemote(slug, state) {
+  const pat = getPat();
+  if (!pat) { setSync(slug, "local", "이 기기에만 저장됨 · 토큰을 등록하면 사이트에도 반영"); refresh(); return; }
+  try {
+    let cur = await ghGet(pat);
+    let shops = { ...cur.shops, [slug]: state };
+    try {
+      await ghPut(pat, shops, cur.sha, `시안 상태 ${slug} → ${state}`);
+    } catch (e) {
+      if (!/409|422/.test(e.message)) throw e;
+      cur = await ghGet(pat);
+      shops = { ...cur.shops, [slug]: state };
+      await ghPut(pat, shops, cur.sha, `시안 상태 ${slug} → ${state}`);
+    }
+    remoteStatus = shops;
+    setSync(slug, "ok", "원격 반영 완료 · 사이트에 30~90초 뒤 적용");
+  } catch (e) {
+    setSync(slug, "err", "원격 반영 실패 — " + (e.message || e));
+  }
+  refresh();
+}
+function setStatus(slug, state) {
+  if (!slug || !STATUS_LABEL[state]) return;
+  if (shopStatus(slug) === state) { showToast("이미 " + STATUS_LABEL[state] + " 상태입니다"); return; }
+  const m = readStatusMap();
+  m[slug] = state;
+  saveStatusMap(m);
+  delete syncState[slug];
+  if (getPat()) {
+    setSync(slug, "busy", "원격에 반영하는 중…");
+    pushChain = pushChain.then(() => pushRemote(slug, state)).catch(() => {});
+  } else {
+    setSync(slug, "local", "이 기기에만 저장됨 · 토큰을 등록하면 사이트에도 반영");
+  }
+  refresh();
+  showToast(STATUS_LABEL[state] + "로 바꿨어요");
+}
+function refresh() {
+  render();
+  const dm = document.getElementById("detailModal");
+  if (openShopId && dm.classList.contains("open")) openDetail(openShopId);
+}
+
+function mergedStatus() {
+  const out = { ...remoteStatus };
+  const local = readStatusMap();
+  Object.keys(local).forEach(k => { if (STATUS_LABEL[local[k]]) out[k] = local[k]; });
+  DEFAULT_SHOPS.forEach(s => { const slug = slugOf(s); if (slug && !out[slug]) out[slug] = "public"; });
+  return { updated_at: kstNow(), shops: out };
+}
+async function loadRemoteStatus(verbose) {
+  try {
+    const r = await fetch("../status.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    remoteStatus = (j && j.shops) || {};
+    remoteErr = "";
+  } catch (e) {
+    remoteErr = String((e && e.message) || e);
+  }
+  const msg = document.getElementById("setMsg");
+  if (msg) {
+    msg.textContent = remoteErr
+      ? "원격 status.json을 못 읽었어요 — " + remoteErr
+      : "원격 상태 " + Object.keys(remoteStatus).length + "곳을 불러왔습니다.";
+    msg.className = "gh__note" + (remoteErr ? " is-err" : "");
+  }
+  render();
+  if (verbose) showToast(remoteErr ? "원격 상태를 못 읽었어요" : "원격 상태를 새로 불러왔어요");
+}
+
+function setSetMsg(text, kind) {
+  const el = document.getElementById("setMsg");
+  if (!el) return;
+  el.textContent = text;
+  el.className = "gh__note" + (kind ? " is-" + kind : "");
+}
+function renderPatState() {
+  const pat = getPat();
+  const el = document.getElementById("patState");
+  if (!el) return;
+  if (pat) {
+    el.textContent = "등록됨 · 끝 4자 " + pat.slice(-4) + " · 이 브라우저에만 저장됩니다";
+    el.className = "gh__note is-ok";
+  } else {
+    el.textContent = "아직 등록되지 않았습니다. 토큰 없이도 이 기기에서는 버튼이 바로 바뀝니다.";
+    el.className = "gh__note";
+  }
+}
+
+async function testPat() {
+  const pat = getPat();
+  if (!pat) { setSetMsg("토큰을 먼저 저장해 주세요.", "err"); return; }
+  setSetMsg("GitHub 확인 중…");
+  try {
+    const cur = await ghGet(pat);
+    remoteStatus = { ...remoteStatus, ...cur.shops };
+    const n = Object.keys(cur.shops).length;
+    setSetMsg(n
+      ? `연결 정상 — status.json을 읽었습니다 (${n}곳). 쓰기 권한은 저장을 눌렀을 때 확인됩니다.`
+      : "연결 정상 — status.json이 아직 없어서 첫 저장 때 새로 만듭니다.", "ok");
+    render();
+  } catch (e) {
+    setSetMsg("연결 실패 — " + (e.message || e), "err");
+  }
+}
+function pushAll() {
+  const pat = getPat();
+  if (!pat) { setSetMsg("토큰을 먼저 저장해 주세요.", "err"); return; }
+  const local = readStatusMap();
+  const slugs = Object.keys(local).filter(k => STATUS_LABEL[local[k]]);
+  if (!slugs.length) { setSetMsg("이 기기에 저장된 상태가 없습니다. 카드에서 3단 버튼을 먼저 눌러 주세요.", "err"); return; }
+  setSetMsg("전체 반영 중…");
+  pushChain = pushChain.then(async () => {
+    try {
+      const cur = await ghGet(pat);
+      const shops = { ...cur.shops, ...local };
+      await ghPut(pat, shops, cur.sha, "시안 상태 전체 동기화");
+      remoteStatus = shops;
+      slugs.forEach(s => setSync(s, "ok", "원격 반영 완료 · 사이트에 30~90초 뒤 적용"));
+      setSetMsg("전체 " + slugs.length + "곳 반영 완료 · 사이트에 30~90초 뒤 적용", "ok");
+    } catch (e) {
+      setSetMsg("실패 — " + (e.message || e), "err");
+    }
+    refresh();
+  }).catch(() => {});
+}
+function downloadStatus() {
+  const blob = new Blob([JSON.stringify(mergedStatus(), null, 2) + "\n"], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "status.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  showToast("status.json을 내려받았어요");
+}
+async function copyStatus() {
+  try {
+    await navigator.clipboard.writeText(JSON.stringify(mergedStatus(), null, 2));
+    showToast("status.json 내용을 복사했어요");
+  } catch { showToast("복사가 막혔어요 — 내려받기를 사용해 주세요"); }
+}
+async function askPickle(slug, name) {
+  const state = shopStatus(slug);
+  const text = `[페이지온] ${name} 시안 상태를 '${STATUS_LABEL[state]}'(으)로 바꿔서 배포된 status.json에 반영해줘. (slug: ${slug})`;
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("요청 문구를 복사했어요 — 피클에게 붙여넣어 주세요");
+  } catch { showToast("복사가 막혔어요: " + text); }
+}
+
 function render() {
   const shops = getAllShops();
   const sampleCnt = shops.filter(s => s.stage === "sample" || s.sampleUrl).length;
@@ -816,6 +1186,7 @@ function render() {
     const st = stageInfo(s.stage);
     const pk = pkgInfo(s.pkg);
     const num = (s.phone || "").replace(/[^0-9]/g, "");
+    const slug = slugOf(s);
     return `
       <article class="card" data-id="${s.id}">
         <div class="card__top">
@@ -823,10 +1194,14 @@ function render() {
             <div class="card__name">${esc(s.name)}</div>
             <div class="card__meta">${esc(s.cat)} · ${esc(s.area)}${pk.price ? " · " + formatWon(pk.price) : ""}</div>
           </div>
-          <span class="badge ${st.badge}">${st.label}</span>
+          <div class="card__tags">
+            <span class="badge ${st.badge}">${st.label}</span>
+            ${slug ? `<span class="pbadge" data-s="${shopStatus(slug)}">${STATUS_LABEL[shopStatus(slug)]}</span>` : ""}
+          </div>
         </div>
         <div class="card__gap">${esc(s.gap || s.channel || "")}</div>
         ${s.memo ? `<div class="card__memo">${esc(s.memo)}</div>` : ""}
+        ${slug ? `<div class="card__stt">${statusControl(slug, false)}</div>` : ""}
         <div class="card__foot">
           <span>${esc(s.phone || s.channel || "연락처 없음")}</span>
           <div class="card__actions">
@@ -842,6 +1217,7 @@ function render() {
 function openDetail(id) {
   const shop = getAllShops().find(s => s.id === id);
   if (!shop) return;
+  openShopId = id;
   const num = (shop.phone || "").replace(/[^0-9]/g, "");
   const isMobile010 = num.startsWith("010");
   const smsBody = shop.script ? encodeURIComponent(shop.script) : "";
@@ -867,6 +1243,15 @@ function openDetail(id) {
       ${isMobile010 ? `<a class="qbtn" href="sms:${num}${smsBody ? "&body=" + smsBody : ""}">💬 문자 앱 열기</a>` : ""}
       ${shop.script ? `<button class="qbtn" id="copyScriptBtn">📋 문구 복사</button>` : ""}
     </div>
+
+    ${slugOf(shop) ? `
+    <div class="sec">
+      <span class="sec__lbl">시안 공개 상태 — 누르면 바로 바뀝니다</span>
+      ${statusControl(slugOf(shop), true)}
+      <div class="sec__row">
+        <button type="button" class="mini-link" data-ask-pickle="${slugOf(shop)}" data-ask-name="${esc(shop.name)}">피클에게 변경 요청</button>
+      </div>
+    </div>` : ""}
 
     <div class="sec">
       <span class="sec__lbl">진행 단계</span>
@@ -908,7 +1293,10 @@ function openDetail(id) {
   `;
 
   document.getElementById("detailModal").classList.add("open");
-  document.getElementById("closeDetail").onclick = () => document.getElementById("detailModal").classList.remove("open");
+  document.getElementById("closeDetail").onclick = () => {
+    openShopId = null;
+    document.getElementById("detailModal").classList.remove("open");
+  };
   document.getElementById("stageGrid").onclick = e => {
     const btn = e.target.closest("[data-stage]");
     if (!btn) return;
@@ -970,8 +1358,58 @@ document.getElementById("grid").onclick = e => {
   if (card) openDetail(card.dataset.id);
 };
 document.getElementById("detailModal").onclick = e => {
-  if (e.target.id === "detailModal") e.target.classList.remove("open");
+  if (e.target.id === "detailModal") { openShopId = null; e.target.classList.remove("open"); }
 };
+
+/* 시안 상태 버튼·재시도·요청 — 카드 클릭(상세 열기)보다 먼저 처리 */
+document.addEventListener("click", e => {
+  if (!e.target.closest) return;
+  const b = e.target.closest("[data-stt-state]");
+  if (b) { e.preventDefault(); e.stopPropagation(); setStatus(b.dataset.sttSlug, b.dataset.sttState); return; }
+  const r = e.target.closest("[data-retry]");
+  if (r) {
+    e.preventDefault(); e.stopPropagation();
+    const slug = r.dataset.retry;
+    setSync(slug, "busy", "다시 반영하는 중…");
+    pushChain = pushChain.then(() => pushRemote(slug, shopStatus(slug))).catch(() => {});
+    refresh();
+    return;
+  }
+  const a = e.target.closest("[data-ask-pickle]");
+  if (a) {
+    e.preventDefault(); e.stopPropagation();
+    askPickle(a.dataset.askPickle, a.dataset.askName || a.dataset.askPickle);
+  }
+}, true);
+
+/* ── 설정(토큰 · 원격) ─────────────────────── */
+const setModal = document.getElementById("setModal");
+document.getElementById("btnSet").onclick = () => { setModal.classList.add("open"); renderPatState(); };
+document.getElementById("closeSet").onclick = () => setModal.classList.remove("open");
+setModal.onclick = e => { if (e.target.id === "setModal") setModal.classList.remove("open"); };
+document.getElementById("savePat").onclick = () => {
+  const v = document.getElementById("ghPat").value.trim();
+  if (!/^(ghp_|github_pat_)[A-Za-z0-9_]{10,}$/.test(v)) {
+    setSetMsg("토큰 형식이 아닙니다. ghp_ 또는 github_pat_로 시작하는 값을 붙여넣어 주세요.", "err");
+    return;
+  }
+  localStorage.setItem(PAT_KEY, v);
+  document.getElementById("ghPat").value = "";
+  renderPatState();
+  setSetMsg("토큰을 저장했어요. 이제 3단 버튼을 누르면 사이트에도 바로 반영됩니다.", "ok");
+  showToast("토큰을 저장했어요");
+};
+document.getElementById("clearPat").onclick = () => {
+  localStorage.removeItem(PAT_KEY);
+  document.getElementById("ghPat").value = "";
+  renderPatState();
+  setSetMsg("토큰을 삭제했습니다. 이제는 이 기기에만 저장됩니다.", "");
+};
+document.getElementById("testPat").onclick = testPat;
+document.getElementById("pullStatus").onclick = () => loadRemoteStatus(true);
+document.getElementById("pushAll").onclick = pushAll;
+document.getElementById("dlStatus").onclick = downloadStatus;
+document.getElementById("cpStatus").onclick = copyStatus;
 document.getElementById("btnAdd").onclick = () => document.getElementById("addModal").classList.add("open");
 document.getElementById("closeAdd").onclick = () => document.getElementById("addModal").classList.remove("open");
 document.getElementById("addModal").onclick = e => {
@@ -1015,7 +1453,9 @@ document.getElementById("btnExport").onclick = () => {
 };
 
 checkLock();
+renderPatState();
 render();
+loadRemoteStatus(false);
 </script>
 </body>
 </html>

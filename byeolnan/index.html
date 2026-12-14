@@ -789,5 +789,121 @@
   }
 }
 </script>
+<script data-po-status data-shop="byeolnan">
+/* 페이지온 시안 상태 — public(공개 시안) / private(비공개) / transferred(양도 완료)
+   상태는 /status.json 하나로 관리하고, 페이지를 열 때마다 최신 값을 읽습니다. */
+(function () {
+  var self = document.currentScript;
+  var shop = self && self.getAttribute('data-shop');
+  if (!shop || !window.fetch || !document.body) return;
+
+  var doc = document, root = doc.documentElement;
+  var CSS =
+    '.po-locked{overflow:hidden!important}' +
+    '.po-locked body>*:not(#poLock){visibility:hidden!important}' +
+    '#poLock{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;' +
+      'background:radial-gradient(130% 110% at 50% -10%,#1a2438 0%,#0f172a 52%,#090e1a 100%);' +
+      'color:#f4efe6;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;' +
+      '-webkit-font-smoothing:antialiased;text-align:center;' +
+      'animation:poLkFade .3s ease both}' +
+    '@keyframes poLkFade{from{opacity:0}to{opacity:1}}' +
+    '@keyframes poLkRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}' +
+    '#poLock .po-lk{width:100%;max-width:404px;background:rgba(255,255,255,.028);border:1px solid rgba(244,239,230,.12);' +
+      'border-radius:2px;padding:34px 26px 26px;position:relative;animation:poLkRise .42s .05s ease both}' +
+    '#poLock .po-lk::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;' +
+      'background:linear-gradient(90deg,#ff5b1f,rgba(255,91,31,.15))}' +
+    '#poLock .po-lk__top{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:26px}' +
+    '#poLock .po-lk__mark{width:26px;height:26px;border:1.5px solid #ff5b1f;color:#ff5b1f;font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;' +
+      'display:inline-flex;align-items:center;justify-content:center;letter-spacing:.04em}' +
+    '#poLock .po-lk__eyebrow{font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;color:#8b96ab}' +
+    '#poLock .po-lk__ico{width:52px;height:52px;margin:0 auto 20px;border:1px solid rgba(244,239,230,.16);border-radius:50%;' +
+      'display:flex;align-items:center;justify-content:center;color:#c9d2e2}' +
+    '#poLock h2{font-size:19px;line-height:1.42;font-weight:800;letter-spacing:-.02em;color:#fff;margin:0 0 12px}' +
+    '#poLock p.po-lk__desc{font-size:13.5px;line-height:1.75;color:#a7b1c2;margin:0 auto 26px;max-width:290px}' +
+    '#poLock .po-lk__acts{display:flex;flex-direction:column;gap:8px}' +
+    '#poLock .po-lk__btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:2px;' +
+      'font-size:14.5px;font-weight:700;letter-spacing:-.01em;text-decoration:none;border:1px solid rgba(244,239,230,.18);color:#f4efe6;' +
+      'transition:background .18s,border-color .18s,color .18s}' +
+    '#poLock .po-lk__btn--pri{background:#ff5b1f;border-color:#ff5b1f;color:#fff}' +
+    '#poLock .po-lk__btn--pri:hover{background:#ff7038;border-color:#ff7038}' +
+    '#poLock .po-lk__btn:not(.po-lk__btn--pri):hover{border-color:rgba(244,239,230,.42)}' +
+    '#poLock .po-lk__foot{margin:22px 0 0;font:500 10.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:#5d6779}' +
+    '@media(max-width:380px){#poLock .po-lk{padding:28px 18px 22px}#poLock h2{font-size:17.5px}}';
+
+  function paint() {
+    if (doc.getElementById('poStatusCss')) return;
+    var st = doc.createElement('style');
+    st.id = 'poStatusCss';
+    st.textContent = CSS;
+    (doc.head || root).appendChild(st);
+  }
+
+  function lock() {
+    if (doc.getElementById('poLock')) return;
+    paint();
+    var d = doc.createElement('div');
+    d.id = 'poLock';
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-modal', 'true');
+    d.setAttribute('aria-label', '비공개로 전환된 시안 안내');
+    d.innerHTML =
+      '<div class="po-lk">' +
+        '<div class="po-lk__top"><span class="po-lk__mark">PO</span><span class="po-lk__eyebrow">PAGEON · PRIVATE</span></div>' +
+        '<div class="po-lk__ico" aria-hidden="true">' +
+          '<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="4" y="10.5" width="16" height="10.5" rx="1.8" stroke="currentColor" stroke-width="1.6"/>' +
+          '<path d="M8 10.5V7.6a4 4 0 018 0v2.9" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="15.6" r="1.5" fill="currentColor"/></svg>' +
+        '</div>' +
+        '<h2>시안 열람 기간이 만료되었습니다</h2>' +
+        '<p class="po-lk__desc">본 시안은 비공개로 전환되었습니다.<br>확인을 원하시면 페이지온으로 문의해 주세요.</p>' +
+        '<div class="po-lk__acts">' +
+          '<a class="po-lk__btn po-lk__btn--pri" href="https://open.kakao.com/o/srpzeH0i" target="_blank" rel="noopener noreferrer">카카오톡으로 문의하기</a>' +
+          '<a class="po-lk__btn" href="https://pageon-kr.github.io/" target="_blank" rel="noopener noreferrer">페이지온 홈페이지</a>' +
+        '</div>' +
+        '<p class="po-lk__foot">PAGEON · HOMEPAGE &amp; LANDING</p>' +
+      '</div>';
+    doc.body.appendChild(d);
+    root.classList.add('po-locked');
+  }
+
+  function deliver() {
+    ['.pv', '.wm', '.sampleflag', '[data-po-sample]'].forEach(function (sel) {
+      Array.prototype.slice.call(doc.querySelectorAll(sel)).forEach(function (n) {
+        if (n.parentNode) n.parentNode.removeChild(n);
+      });
+    });
+    Array.prototype.slice.call(doc.querySelectorAll('[data-po-delivered-text]')).forEach(function (n) {
+      n.textContent = n.getAttribute('data-po-delivered-text');
+    });
+    root.setAttribute('data-po-delivered', '1');
+  }
+
+  function apply(state) {
+    root.setAttribute('data-po-state', state);
+    if (state === 'private') lock();
+    else if (state === 'transferred') deliver();
+  }
+
+  var target;
+  try { target = new URL('../status.json', location.href); } catch (e) { return; }
+  target.searchParams.set('t', String(Date.now()));
+
+  var opt = { cache: 'no-store', credentials: 'omit' };
+  var ctrl = window.AbortController ? new AbortController() : null;
+  if (ctrl) opt.signal = ctrl.signal;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 5000) : null;
+
+  fetch(target.href, opt)
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (timer) clearTimeout(timer);
+      var s = j && j.shops ? j.shops[shop] : null;
+      apply(s === 'private' || s === 'transferred' ? s : 'public');
+    })
+    .catch(function () {
+      if (timer) clearTimeout(timer);
+      /* 상태를 못 읽으면 공개 상태 그대로 둡니다 (사이트가 가려지지 않도록) */
+    });
+})();
+</script>
 </body>
 </html>
