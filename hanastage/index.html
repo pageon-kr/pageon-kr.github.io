@@ -104,6 +104,31 @@ ul,ol{margin:0;padding:0;list-style:none}
 .mnav__p .btn{margin-top:22px}
 .mnav__p a.mnav__tel{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-top:16px;font-size:15px;font-weight:700;color:var(--blue);border-bottom:0;padding:14px 2px}
 
+/* ── 카테고리 탭 바 (헤더 아래 고정) ───────── */
+.catbar{display:none}
+@media (max-width:900px){
+  .catbar{display:block;position:sticky;top:var(--hd);z-index:88;background:rgba(255,255,255,.97);
+    backdrop-filter:saturate(150%) blur(12px);-webkit-backdrop-filter:saturate(150%) blur(12px);
+    border-bottom:1px solid var(--line2)}
+  .catbar__in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .catbar a{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;
+    height:48px;font-size:clamp(13px,3.5vw,15px);font-weight:600;letter-spacing:-0.03em;
+    color:var(--ink2);white-space:nowrap;transition:color .18s}
+  .catbar a::after{content:"";position:absolute;left:9%;right:9%;bottom:0;height:2px;background:var(--blue);
+    transform:scaleX(0);transform-origin:center;transition:transform .22s ease}
+  .catbar a[aria-current="page"]{color:var(--blue);font-weight:800}
+  .catbar a[aria-current="page"]::after{transform:scaleX(1)}
+}
+@media (max-width:620px){
+  .catbar a{height:47px}
+}
+@media (max-width:360px){
+  .hd__in{gap:10px}
+  .brand b{font-size:14.5px}
+  .hd__tel{font-size:12px}
+  .hd__tel svg{width:13px;height:13px}
+}
+
 /* ── 페이지 공통 ──────────────────────────── */
 .pg{padding:clamp(30px,3.6vw,52px) 0 clamp(44px,5vw,68px)}
 .pg[hidden]{display:none}
@@ -578,6 +603,16 @@ ul,ol{margin:0;padding:0;list-style:none}
     </div>
   </div>
 </header>
+
+<nav class="catbar" aria-label="카테고리">
+  <div class="wrap catbar__in">
+    <a href="#about" data-nav>회사소개</a>
+    <a href="#scope" data-nav>사업분야</a>
+    <a href="#work" data-nav>시공사례</a>
+    <a href="#quote" data-nav>견적문의</a>
+    <a href="#location" data-nav>오시는길</a>
+  </div>
+</nav>
 
 <div class="mnav" id="mnav" aria-hidden="true">
   <div class="mnav__p">
