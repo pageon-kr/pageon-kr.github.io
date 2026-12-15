@@ -406,14 +406,17 @@ ul,ol{margin:0;padding:0;list-style:none}
 .loc__row dd a{color:var(--blue)}
 .loc__row dd a:hover{text-decoration:underline;text-underline-offset:3px}
 .loc__acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.loc__map{border:1px solid var(--line2);border-radius:3px;background:#fcfdff;position:relative;overflow:hidden;
-  min-height:300px;display:flex;align-items:center;justify-content:center;padding:24px}
-.loc__map > svg{position:absolute;inset:0;width:100%;height:100%}
-.loc__msg{position:relative;text-align:center;max-width:min(340px,100%);background:rgba(255,255,255,.94);
-  border:1px solid var(--line2);border-radius:3px;padding:20px 22px;box-shadow:0 12px 30px -24px rgba(15,23,42,.5)}
-.loc__msg b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-0.02em}
-.loc__msg p{margin-top:7px;font-size:13px;line-height:1.65;color:var(--muted)}
-.loc__msg span{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--blue)}
+.loc__map{border:1px solid var(--line2);border-radius:3px;background:#eaf0f8;position:relative;overflow:hidden;
+  min-height:320px;display:flex;flex-direction:column;align-items:stretch}
+.loc__frame{display:block;width:100%;flex:1 1 auto;min-height:274px;border:0;background:#eaf0f8;filter:saturate(.97)}
+.loc__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;
+  padding:10px 14px;border-top:1px solid var(--line2);background:#fff;position:relative;z-index:1}
+.loc__bar p{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:12.5px;font-weight:700;color:var(--ink2);letter-spacing:-0.01em;line-height:1.45}
+.loc__bar p svg{flex:0 0 auto;color:var(--blue)}
+.loc__svc{display:flex;flex-wrap:wrap;gap:6px}
+.loc__svc a{display:inline-flex;align-items:center;min-height:30px;padding:0 11px;border:1px solid var(--line2);border-radius:2px;
+  font-size:12px;font-weight:700;color:var(--ink2);background:#fff;white-space:nowrap}
+.loc__svc a:hover{border-color:var(--blue);color:var(--blue)}
 
 /* ── 페이지 이동 ──────────────────────────── */
 .pgnav{border-top:1px solid var(--line2);background:#fff}
@@ -544,7 +547,11 @@ ul,ol{margin:0;padding:0;list-style:none}
   .field input,.field select,.field textarea{font-size:16px}
   .form__acts .btn{width:100%}
   .loc__row{grid-template-columns:74px 1fr;gap:10px;padding:12px 0}
-  .loc__map{min-height:240px;padding:16px}
+  .loc__map{min-height:0}
+  .loc__frame{min-height:210px}
+  .loc__bar{padding:10px 12px}
+  .loc__bar p{font-size:12px}
+  .loc__svc a{min-height:28px;padding:0 9px;font-size:11.5px}
   .pgnav a{padding:14px 0}
   .pgnav__t{font-size:14.5px}
   .ft__top{grid-template-columns:1fr}
@@ -1141,13 +1148,13 @@ ul,ol{margin:0;padding:0;list-style:none}
     <div class="ph">
       <span class="ph__k">05 오시는길</span>
       <h2 id="h-location" tabindex="-1">현장이 있는 곳이 <em>작업장</em>입니다.</h2>
-      <p>전국 행사장으로 직접 들어갑니다. 본사·제작실 주소는 확정되는 대로 이 자리에 지도와 함께 표시됩니다.</p>
+      <p>경기 파주시 조리읍 비득바위길 25-67에 제작실이 있습니다. 여기서 전국 행사장으로 직접 들어갑니다.</p>
     </div>
 
     <div class="loc">
       <div>
         <dl class="loc__list">
-          <div class="loc__row"><dt>주소</dt><dd>본사 · 제작실 주소 확정 시 지도 반영<span>확정 전까지는 전화·메일로 안내드립니다.</span></dd></div>
+          <div class="loc__row"><dt>주소</dt><dd><a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%ED%8C%8C%EC%A3%BC%EC%8B%9C%20%EC%A1%B0%EB%A6%AC%EC%9D%8D%20%EB%B9%84%EB%93%9D%EB%B0%94%EC%9C%84%EA%B8%B8%2025-67" target="_blank" rel="noopener">경기 파주시 조리읍 비득바위길 25-67</a><span>방문 미팅·자재 출고는 사전 연락 후 방문해 주세요.</span></dd></div>
           <div class="loc__row"><dt>대응 지역</dt><dd>전국 행사장 현장 설치 · 철거<span>수도권 외 지역은 행사 일정과 규모에 따라 협의합니다.</span></dd></div>
           <div class="loc__row"><dt>연락처</dt><dd><a href="tel:+821030059201">010-3005-9201</a><span>전화 · 문자 모두 같은 번호로 받습니다.</span></dd></div>
           <div class="loc__row"><dt>이메일</dt><dd><a href="mailto:hanastage@naver.com">hanastage@naver.com</a><span>도면·견적 요청은 메일로 주시면 정리해서 회신드립니다.</span></dd></div>
@@ -1159,30 +1166,19 @@ ul,ol{margin:0;padding:0;list-style:none}
       </div>
 
       <div class="loc__map">
-        <svg viewBox="0 0 600 360" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-          <g stroke="#dfe8f4" stroke-width="1">
-            <path d="M0 90h600M0 190h600M0 290h600M120 0v360M260 0v360M400 0v360M520 0v360"/>
-          </g>
-          <g stroke="#e9f0f9" stroke-width="1">
-            <path d="M0 40h600M0 140h600M0 240h600M60 0v360M190 0v360M330 0v360M460 0v360M560 0v360"/>
-          </g>
-          <g fill="#f2f7fd">
-            <rect x="130" y="100" width="120" height="80"/><rect x="270" y="200" width="120" height="80"/>
-            <rect x="410" y="100" width="100" height="80"/><rect x="20" y="200" width="90" height="80"/>
-          </g>
-          <g stroke="#d7e3f2" stroke-width="1.4">
-            <path d="M120 0v360" stroke-dasharray="8 6"/><path d="M0 90h600" stroke-dasharray="8 6"/>
-          </g>
-          <circle cx="300" cy="180" r="46" stroke="#cfe0fa" stroke-width="1.5" stroke-dasharray="5 6"/>
-          <circle cx="300" cy="180" r="86" stroke="#e3eefc" stroke-width="1.2" stroke-dasharray="4 8"/>
-        </svg>
-        <div class="loc__msg">
-          <b>주소 확정 후 지도 표시</b>
-          <p>본사·제작실 위치가 확정되면 이 자리에 지도와 주소가 들어갑니다. 그 전까지는 전화·메일로 안내드립니다.</p>
-          <span>
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14s5-4.6 5-8A5 5 0 003 6c0 3.4 5 8 5 8z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6" r="1.7" stroke="currentColor" stroke-width="1.3"/></svg>
-            전국 현장 대응
-          </span>
+        <iframe class="loc__frame" title="하나스테이지 제작실 위치 — 경기 파주시 조리읍 비득바위길 25-67"
+          src="https://maps.google.com/maps?q=37.7654337,126.827901&amp;z=16&amp;hl=ko&amp;output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="loc__bar">
+          <p>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14s5-4.6 5-8A5 5 0 003 6c0 3.4 5 8 5 8z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6" r="1.7" stroke="currentColor" stroke-width="1.3"/></svg>
+            경기 파주시 조리읍 비득바위길 25-67
+          </p>
+          <div class="loc__svc">
+            <a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%ED%8C%8C%EC%A3%BC%EC%8B%9C%20%EC%A1%B0%EB%A6%AC%EC%9D%8D%20%EB%B9%84%EB%93%9D%EB%B0%94%EC%9C%84%EA%B8%B8%2025-67" target="_blank" rel="noopener">네이버 지도</a>
+            <a href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%20%ED%8C%8C%EC%A3%BC%EC%8B%9C%20%EC%A1%B0%EB%A6%AC%EC%9D%8D%20%EB%B9%84%EB%93%9D%EB%B0%94%EC%9C%84%EA%B8%B8%2025-67" target="_blank" rel="noopener">카카오맵</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=37.7654337,126.827901" target="_blank" rel="noopener">구글 지도</a>
+          </div>
         </div>
       </div>
     </div>
@@ -1222,7 +1218,7 @@ ul,ol{margin:0;padding:0;list-style:none}
       </div>
     </div>
     <div class="ft__bot">
-      <span data-po-delivered-text="© 2026 HANASTAGE. All rights reserved.">© 2026 하나스테이지 — 시안 단계 · 주소·사업자 정보는 확정 시 반영</span>
+      <span data-po-delivered-text="© 2026 HANASTAGE. All rights reserved.">© 2026 하나스테이지 — 시안 단계 · 사업자 정보는 확정 시 반영</span>
       <span>제작 <a href="https://pageon-kr.github.io/" target="_blank" rel="noopener">페이지온</a></span>
     </div>
   </div>
