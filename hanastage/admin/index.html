@@ -52,6 +52,8 @@ h1,h2,h3,h4,p,ul,li,dl,dd,dt{margin:0;padding:0;list-style:none}
 .lock__title{font-size:22px;font-weight:800;letter-spacing:-.03em;margin-bottom:6px;text-align:center}
 .lock__sub{font-size:13.5px;color:var(--muted);margin-bottom:26px;text-align:center;line-height:1.6}
 .lock__form{width:100%;max-width:260px;display:flex;flex-direction:column;gap:12px}
+.lock__pinwrap{position:relative;display:flex;justify-content:center;cursor:text}
+.lock__input{position:absolute;inset:0;width:100%;height:100%;opacity:.01;font-size:16px;border:0;background:transparent;color:transparent;caret-color:transparent;z-index:2;-webkit-appearance:none;appearance:none}
 .lock__dots{display:flex;gap:12px;justify-content:center;margin-bottom:4px}
 .lock__dot{width:46px;height:54px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);
   display:grid;place-items:center;font-family:var(--num);font-size:21px;font-weight:700;color:var(--text)}
@@ -261,9 +263,12 @@ main{padding:26px 0 calc(52px + env(safe-area-inset-bottom))}
   <h1 class="lock__title">인사이트 대시보드</h1>
   <p class="lock__sub">방문자·문의·매출 참고 지표를 보려면<br>비밀번호 4자리를 입력하세요.</p>
   <form class="lock__form" id="lockForm" autocomplete="off">
-    <div class="lock__dots" id="lockDots">
-      <div class="lock__dot"></div><div class="lock__dot"></div><div class="lock__dot"></div><div class="lock__dot"></div>
-    </div>
+    <label class="lock__pinwrap" for="pinInput">
+      <input class="lock__input" id="pinInput" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="비밀번호 4자리" autofocus>
+      <div class="lock__dots" id="lockDots">
+        <div class="lock__dot"></div><div class="lock__dot"></div><div class="lock__dot"></div><div class="lock__dot"></div>
+      </div>
+    </label>
     <div class="lock__err" id="lockErr"></div>
     <button class="lock__btn" type="submit">들어가기</button>
   </form>
@@ -456,6 +461,7 @@ function authed() {
   return until > Date.now();
 }
 var pinBuf = "";
+var pinInput = $("pinInput");
 function paintPin() {
   var dots = $("lockDots").children;
   for (var i = 0; i < dots.length; i++) {
@@ -463,22 +469,38 @@ function paintPin() {
     dots[i].classList.toggle("on", !!pinBuf[i]);
   }
 }
+pinInput.addEventListener("input", function () {
+  var clean = String(pinInput.value || "").replace(/\D/g, "").slice(0, 4);
+  if (pinInput.value !== clean) pinInput.value = clean;
+  pinBuf = clean;
+  $("lockErr").textContent = "";
+  paintPin();
+  if (pinBuf.length === 4) setTimeout(submitPin, 120);
+});
+$("lockDots").addEventListener("click", function () { pinInput.focus(); });
 document.addEventListener("keydown", function (e) {
-  if (!$("lock").hidden) {
-    if (/^[0-9]$/.test(e.key)) { if (pinBuf.length < 4) pinBuf += e.key; paintPin(); if (pinBuf.length === 4) setTimeout(submitPin, 120); }
-    else if (e.key === "Backspace") { pinBuf = pinBuf.slice(0, -1); paintPin(); }
+  if (!$("lock").hidden && document.activeElement !== pinInput) {
+    if (/^[0-9]$/.test(e.key)) {
+      if (pinBuf.length < 4) { pinBuf += e.key; pinInput.value = pinBuf; }
+      paintPin();
+      if (pinBuf.length === 4) setTimeout(submitPin, 120);
+    } else if (e.key === "Backspace") {
+      pinBuf = pinBuf.slice(0, -1); pinInput.value = pinBuf; paintPin();
+    }
   }
 });
 $("lockForm").addEventListener("submit", function (e) { e.preventDefault(); submitPin(); });
 function submitPin() {
   if (pinBuf === PIN_CODE) {
+    pinInput.blur();
     localStorage.setItem(AUTH_KEY, String(Date.now() + 30 * 24 * 3600 * 1000));
     unlock();
   } else {
     $("lockErr").textContent = "비밀번호가 맞지 않습니다.";
     $("lockDots").classList.add("shake");
     setTimeout(function () { $("lockDots").classList.remove("shake"); }, 460);
-    pinBuf = ""; paintPin();
+    pinBuf = ""; pinInput.value = ""; paintPin();
+    setTimeout(function () { pinInput.focus(); }, 60);
   }
 }
 function unlock() {
