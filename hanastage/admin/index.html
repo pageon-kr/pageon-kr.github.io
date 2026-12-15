@@ -246,6 +246,7 @@ main{padding:26px 0 calc(52px + env(safe-area-inset-bottom))}
   .hd__name{font-size:14.5px}
   .hd__tag{display:none}
   .kpi__v{font-size:29px}
+  .kpi__sub{font-size:11px;gap:5px}
   .kpis{gap:9px}
   .mini{gap:8px}
 }
@@ -519,6 +520,7 @@ function load(manual) {
     return;
   }
   state.loading = true;
+  if ($("updatedAt")) $("updatedAt").textContent = "불러오는 중…";
   document.querySelectorAll(".iconbtn").forEach(function (b) { b.classList.add("spin"); });
   jsonp(API_URL + (API_URL.indexOf("?") >= 0 ? "&" : "?") + "pin=" + encodeURIComponent(PIN_CODE) + "&range=" + state.range + "&t=" + Date.now())
     .then(function (d) {
