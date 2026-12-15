@@ -11,5 +11,6 @@ Disallow: /hanastage/
 Disallow: /sssu-flower/
 
 Disallow: /ops/
+Disallow: /hanastage/admin/
 
 Sitemap: https://pageon-kr.github.io/sitemap.xml
