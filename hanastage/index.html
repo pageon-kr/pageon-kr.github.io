@@ -2008,5 +2008,105 @@ ul,ol{margin:0;padding:0;list-style:none}
     });
 })();
 </script>
+<!-- 하나스테이지 방문자·문의 수집 (경량 트래커 · 외부 라이브러리 없음) -->
+<script>
+(function () {
+  var EP = "https://script.google.com/macros/s/AKfycbwspT4ITDZ2O50LoB3NPii1gucbe2XZNUUR-FGADUHKT8L40VR60JMJDcJg2QePi1Ut/exec";
+  var PIN = "0720";
+  if (!EP || EP.indexOf("http") !== 0) return;
+
+  var SK = "hs_sid";
+  var sid = "";
+  try { sid = sessionStorage.getItem(SK) || ""; } catch (e) {}
+  if (!sid) {
+    sid = "s" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    try { sessionStorage.setItem(SK, sid); } catch (e) {}
+  }
+  var device = /Mobi|Android|iPhone|iPad|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent) ? "모바일" : "PC";
+  var ref = document.referrer || "";
+  if (ref && ref.indexOf(location.host) >= 0) ref = "";
+
+  function curPage() {
+    var h = (location.hash || "").replace(/^#\/?/, "").split("?")[0];
+    if (!h) return "home";
+    if (["about", "scope", "work", "quote", "location"].indexOf(h) >= 0) return h;
+    if (h.indexOf("pg-") === 0) return h.replace("pg-", "");
+    return "home";
+  }
+  function post(data) {
+    var body = JSON.stringify(data);
+    try {
+      if (navigator.sendBeacon) {
+        var ok = navigator.sendBeacon(EP, new Blob([body], { type: "text/plain;charset=UTF-8" }));
+        if (ok) return;
+      }
+    } catch (e) {}
+    try {
+      fetch(EP, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: body, keepalive: true });
+    } catch (e) {}
+  }
+  function send(ev, page, detail, extra) {
+    var d = { event: ev, page: page || curPage(), detail: detail || "", session_id: sid, device: device, ref: ref, pin: PIN };
+    if (extra) { for (var k in extra) { if (extra.hasOwnProperty(k)) d[k] = extra[k]; } }
+    post(d);
+  }
+
+  /* 1) 페이지뷰 — 최초 진입 + 해시 이동 */
+  var last = "", lastAt = 0;
+  function pv() {
+    var p = curPage(), now = Date.now();
+    if (p === last && now - lastAt < 600) return;
+    last = p; lastAt = now;
+    send("pageview", p);
+  }
+  if (document.readyState === "complete") pv();
+  else window.addEventListener("load", pv, { once: true });
+  window.addEventListener("hashchange", pv);
+
+  /* 2) 클릭 수집 — 전화 / 메일 / 사업분야 카드 / 시공 유형 탭 */
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('a[href^="tel:"],a[href^="mailto:"]');
+    if (a) {
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("tel:") === 0) send("tel_click", curPage(), href.replace("tel:", ""));
+      else send("mail_click", curPage(), href.replace("mailto:", ""));
+      return;
+    }
+    var sc = t.closest(".scope__i");
+    if (sc) {
+      var no = (sc.querySelector(".scope__n") || {}).textContent || "";
+      var nm = (sc.querySelector("h3") || {}).textContent || "";
+      send("scope_click", curPage(), (no ? no.trim() + " " : "") + nm.trim());
+      return;
+    }
+    var tab = t.closest(".sim__tab");
+    if (tab) {
+      var tb = (tab.querySelector("b") || {}).textContent || "";
+      send("scope_click", curPage(), tb.trim());
+      return;
+    }
+  }, true);
+
+  /* 3) 견적 폼 제출 — 사이트 자체 동작은 건드리지 않고 기록만 */
+  document.addEventListener("submit", function (e) {
+    var f = e.target;
+    if (!f || f.id !== "quoteForm") return;
+    var g = function (id) { var el = document.getElementById(id); return el ? String(el.value || "").trim() : ""; };
+    var typ = g("qType"), dt = g("qDate"), place = g("qPlace"), size = g("qSize"),
+      msg = g("qMsg"), name = g("qName"), tel = g("qTel"), mail = g("qMail");
+    var memo = [];
+    if (place) memo.push("[장소] " + place);
+    if (size) memo.push("[규격] " + size);
+    if (mail) memo.push("[메일] " + mail);
+    if (msg) memo.push(msg);
+    send("inquiry", "quote", typ, {
+      company: name, contact: tel, scope: typ, schedule: dt,
+      message: memo.join(" ")
+    });
+  }, true);
+})();
+</script>
 </body>
 </html>
