@@ -8,350 +8,473 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
-  --bg:#F6F1E8;        /* 웜 아이보리 */
-  --bg2:#EDE5D8;       /* 크림 */
-  --card:#FBF8F2;
-  --ink:#2B2A28;       /* 딥 차콜 */
-  --ink2:#55524C;
-  --line:#DCD3C4;
-  --sage:#5E6B5A;      /* 세이지 진한 톤(버튼, 흰 글자 대비 확보) */
-  --sage-soft:#DDE2D6;
-  --sage-ink:#3F4A3C;
+  --base:#FAF7F2; --tint:#F2EBE1; --paper:#FFFDF9;
+  --ink:#1F1916; --sub:#54483F; --mute:#8B7B6E;
+  --line:#E6DACD; --line2:#D3C2B1;
+  --acc:#5F6E59; --acc-d:#4A5745; --acc-l:#A9B6A2;
+  --dark:#211A16; --dark-ink:#F4EBE2; --dark-sub:#B7A395; --dark-line:#3A302A;
+  --head:60px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{font-family:Pretendard,"Noto Sans KR",-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden}
-img{max-width:100%;display:block}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:Pretendard,"Noto Sans KR",-apple-system,sans-serif;background:var(--base);color:var(--ink);font-size:16px;line-height:1.7;letter-spacing:-0.01em;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;padding-bottom:56px}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{font-weight:700;line-height:1.35;letter-spacing:-0.02em}
+h1,h2,h3{font-weight:600}
 em,i{font-style:normal}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-section{padding:64px 0;border-top:1px solid var(--line)}
-.sec-title{font-size:26px;margin-bottom:8px}
-.sec-sub{color:var(--ink2);font-size:16px;margin-bottom:28px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+section[id]{scroll-margin-top:72px}
+.bg-base{background:var(--base)} .bg-tint{background:var(--tint)} .bg-paper{background:var(--paper)}
+.bg-dark{background:var(--dark);color:var(--dark-ink)}
+
+/* 공통 타이포 */
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.14em;color:var(--mute);font-weight:600;margin-bottom:22px}
+.eyebrow::after{content:"";flex:1;max-width:120px;height:1px;background:var(--line2)}
+.bg-dark .eyebrow{color:var(--dark-sub)} .bg-dark .eyebrow::after{background:var(--dark-line)}
+h1{font-size:clamp(32px,4.1vw,60px);line-height:1.25;letter-spacing:-0.015em}
+h2{font-size:clamp(24px,3vw,36px);line-height:1.34;letter-spacing:-0.02em}
+.lead{font-size:16px;line-height:1.7;color:var(--sub);max-width:560px}
+.bg-dark .lead{color:var(--dark-sub)}
+.sec-head{display:grid;gap:14px;margin-bottom:30px}
+.sec-head .note{font-size:15px;color:var(--sub)}
+.bg-dark .sec-head .note{color:var(--dark-sub)}
+.micro{font-size:12px;letter-spacing:.07em;color:var(--mute)}
+
+/* 버튼 */
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 20px;border-radius:2px;font-size:16px;font-weight:600;transition:background .2s,color .2s,border-color .2s}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--acc-d)}
+.btn-line{border:1px solid var(--line2);color:var(--ink);background:transparent}
+.btn-line:hover{border-color:var(--ink)}
+.bg-dark .btn-ink{background:var(--dark-ink);color:var(--dark)}
+.bg-dark .btn-ink:hover{background:var(--acc-l)}
+.bg-dark .btn-line{border-color:#5A4B41;color:var(--dark-ink)}
 
 /* 시안 안내 바 */
-.po-bar{background:var(--ink);color:#F6F1E8;font-size:14px;line-height:1.5;padding:9px 20px;text-align:center}
-.po-bar a{text-decoration:underline;color:#F6F1E8;font-weight:700;margin-left:6px}
+.po-bar{background:var(--ink);color:var(--base);font-size:13px;line-height:1.5;padding:8px 20px;text-align:center}
+.po-bar a{text-decoration:underline;font-weight:600;margin-left:6px}
 
-/* 헤더 */
-header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.head{display:flex;align-items:center;justify-content:space-between;height:60px}
-.brand{font-size:19px;font-weight:700;letter-spacing:-0.02em}
-.brand span{font-weight:400;color:var(--ink2);font-size:15px;margin-left:4px}
-.head-btn{background:var(--sage);color:#fff;font-size:15px;font-weight:700;padding:9px 16px;border-radius:6px}
-nav{display:flex;justify-content:space-between;gap:8px;padding:0 0 10px}
-nav a{font-size:15px;font-weight:700;color:var(--ink2);padding:4px 0}
+/* 헤더 (1줄) */
+header{position:sticky;top:0;z-index:90;background:var(--base);border-bottom:1px solid var(--line)}
+.head{height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:18px;font-weight:600;letter-spacing:-0.02em;white-space:nowrap}
+.brand span{font-weight:400;color:var(--sub);font-size:14px;margin-left:6px}
+.gnb{display:none;gap:30px;font-size:15px;color:var(--sub)}
+.gnb a:hover{color:var(--ink)}
+.head-btn{display:none}
+.burger{width:44px;height:44px;border:1px solid var(--line2);border-radius:2px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+.burger span{display:block;width:18px;height:1.5px;background:var(--ink)}
+
+/* 드로어 */
+.drawer{position:fixed;inset:0;z-index:150;visibility:hidden}
+.drawer.open{visibility:visible}
+.drawer .dim{position:absolute;inset:0;background:rgba(18,16,15,.46);opacity:0;transition:opacity .25s}
+.drawer .panel{position:absolute;top:0;right:0;bottom:0;width:min(86vw,380px);background:var(--base);transform:translateX(100%);transition:transform .3s ease;padding:16px 24px 32px;display:flex;flex-direction:column}
+.drawer.open .dim{opacity:1} .drawer.open .panel{transform:none}
+.drawer .close{align-self:flex-end;width:44px;height:44px;border:1px solid var(--line2);background:transparent;border-radius:2px;position:relative;cursor:pointer}
+.drawer .close::before,.drawer .close::after{content:"";position:absolute;left:12px;right:12px;top:21px;height:1.5px;background:var(--ink);transform:rotate(45deg)}
+.drawer .close::after{transform:rotate(-45deg)}
+.drawer nav{margin-top:24px;border-top:1px solid var(--ink)}
+.drawer nav a{display:block;font-size:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.drawer .btn{margin-top:24px}
 
 /* 히어로 */
-.hero{padding:48px 0 56px;border-top:0}
-.hero-place{font-size:15px;color:var(--sage-ink);font-weight:700;margin-bottom:12px}
-.hero h1{font-size:30px;margin-bottom:16px}
-.hero p{color:var(--ink2);font-size:17px;margin-bottom:24px}
-.rating{display:flex;align-items:baseline;gap:10px;margin-bottom:28px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:8px}
-.rating b{font-size:26px}
-.rating span{font-size:15px;color:var(--ink2)}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{display:flex;align-items:center;justify-content:center;height:54px;border-radius:8px;font-size:17px;font-weight:700}
-.btn-main{background:var(--sage);color:#fff}
-.btn-sub{background:var(--card);color:var(--ink);border:1.5px solid var(--ink)}
-.ph{background:var(--bg2);border:1px dashed #BFB4A2;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#857C6E;font-size:14px;text-align:center;padding:12px}
-.hero-ph{aspect-ratio:4/3;margin-top:32px}
+.hero{padding:48px 0 64px}
+.hero-grid{display:grid;gap:34px}
+.hero h1{margin-bottom:20px}
+.hero .lead{margin-bottom:28px}
+.score{border-top:1px solid var(--ink);padding-top:24px}
+.score-top{display:flex;align-items:flex-end;gap:16px;margin-bottom:28px}
+.big{font-size:clamp(52px,6vw,76px);font-weight:400;line-height:1;letter-spacing:-0.03em}
+.score-top p{font-size:14px;color:var(--sub);line-height:1.5;padding-bottom:6px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.metrics div{padding:14px 0 0 12px;border-left:1px solid var(--line)}
+.metrics div:first-child{padding-left:0;border-left:0}
+.metrics dt{font-size:11px;letter-spacing:.07em;color:var(--mute);margin-bottom:6px}
+.metrics dd{font-size:clamp(19px,1.7vw,23px);font-weight:600;line-height:1.3}
 
 /* 강점 */
-.points{display:grid;gap:12px}
-.point{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
-.point h3{font-size:19px;margin-bottom:6px}
-.point p{font-size:16px;color:var(--ink2)}
-.keywords{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
-.keywords h3{font-size:17px;margin-bottom:12px}
-.kw{display:flex;justify-content:space-between;font-size:16px;padding:8px 0;border-bottom:1px solid var(--line)}
-.kw:last-child{border-bottom:0}
-.kw b{color:var(--sage-ink)}
-.small{font-size:14px;color:var(--ink2);margin-top:10px}
+.split{display:grid;gap:34px}
+.hl-list{border-top:1px solid var(--ink)}
+.hl-item{display:grid;grid-template-columns:20px 1fr;gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.hl-item .mark{width:14px;height:1px;background:var(--acc);margin-top:14px}
+.hl-item h3{font-size:18px;line-height:1.45;margin-bottom:4px}
+.hl-item p{font-size:15px;color:var(--sub)}
+.bg-dark .hl-list{border-top-color:var(--dark-ink)}
+.bg-dark .hl-item{border-bottom-color:var(--dark-line)}
+.bg-dark .hl-item p{color:var(--dark-sub)}
+.bg-dark .hl-item .mark{background:var(--acc-l)}
 
-/* 가격 */
-.menu-group{margin-bottom:28px}
-.menu-group h3{font-size:20px;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:4px}
-.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.row .name{font-size:17px;font-weight:700}
-.row .desc{display:block;font-size:14px;color:var(--ink2);font-weight:400}
-.row .price{font-size:17px;font-weight:700;white-space:nowrap}
-.notice{font-size:15px;color:var(--ink2);background:var(--bg2);padding:12px 14px;border-radius:6px}
+/* 리뷰 키워드 바 */
+.kw-block{margin-top:44px}
+.kw-block h3{font-size:17px;margin-bottom:6px}
+.kw-row{display:grid;grid-template-columns:1fr 44px;gap:6px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.kw-row:first-of-type{border-top:1px solid var(--ink)}
+.kw-row span{font-size:15px}
+.kw-row b{font-weight:600;text-align:right;font-size:15px}
+.track{grid-column:1/-1;height:5px;background:var(--tint)}
+.track i{display:block;height:100%;background:var(--acc)}
 
-/* 웨딩케어 */
-.wedding{background:var(--sage-soft)}
-.wed-grid{display:grid;gap:12px}
-.wed-card{background:var(--card);border-radius:8px;padding:22px;border:1px solid #C9D0C1}
-.wed-card h3{font-size:20px;margin-bottom:4px}
-.wed-card .p{font-size:22px;font-weight:700;color:var(--sage-ink);margin-bottom:10px}
-.wed-card p{font-size:16px;color:var(--ink2)}
+/* 가격표 */
+.menu-grid{display:grid;gap:44px}
+.ptable{width:100%;border-collapse:collapse}
+.ptable caption{text-align:left;font-size:19px;font-weight:600;margin-bottom:12px}
+.ptable thead th{font-size:12px;letter-spacing:.05em;color:var(--mute);font-weight:600;text-align:left;padding:10px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.ptable thead th:last-child,.ptable td:last-child{text-align:right}
+.ptable td{padding:15px 0;border-bottom:1px solid var(--line2);vertical-align:top;font-size:16px}
+.ptable td:first-child{padding-right:12px}
+.ptable td:last-child{white-space:nowrap;font-weight:600}
+.ptable small{display:block;font-size:13px;color:var(--mute)}
+.ptable tr.hi td{background:var(--paper)}
+.ptable tr.hi td:first-child{padding-left:10px}
+.ptable tr.hi td:last-child{padding-right:10px}
+.menu-foot{margin-top:30px;padding-top:16px;border-top:1px solid var(--line2);font-size:14px;color:var(--sub)}
 
-/* 공간 */
-.space-list{display:grid;gap:10px}
-.space-item{display:flex;gap:14px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:8px}
-.dot{flex:0 0 8px;height:8px;margin-top:11px;border-radius:50%;background:var(--sage)}
-.space-item b{display:block;font-size:17px}
-.space-item span{font-size:15px;color:var(--ink2)}
-.space-ph{aspect-ratio:16/9;margin-top:20px}
+/* 웨딩 (다크) */
+.wed-rows{border-top:1px solid var(--dark-ink)}
+.wed-row{display:grid;grid-template-columns:1fr auto;gap:8px 20px;padding:22px 0;border-bottom:1px solid var(--dark-line)}
+.wed-row h3{font-size:20px}
+.wed-row .p{font-size:clamp(22px,2.4vw,30px);font-weight:400;letter-spacing:-0.02em}
+.wed-row p{grid-column:1/-1;font-size:15px;color:var(--dark-sub)}
+.wed-note{margin-top:24px;font-size:14px;color:var(--dark-sub)}
 
-/* 예약 */
-.hours{width:100%;border-collapse:collapse;margin-bottom:20px;font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.hours th,.hours td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
-.hours th{width:34%;font-weight:700}
-.hours tr:last-child th,.hours tr:last-child td{border-bottom:0}
-.off td{color:#8A4B3C;font-weight:700}
-.book-btns{display:grid;gap:10px;margin-top:20px}
+/* 예약 안내 */
+.hours{width:100%;border-collapse:collapse;border-top:1px solid var(--ink)}
+.hours th,.hours td{text-align:left;padding:16px 0;border-bottom:1px solid var(--line2);font-size:16px}
+.hours th{width:38%;font-weight:600}
+.hours tr.off td{color:var(--mute)}
+.book-side{display:grid;gap:16px;align-content:start}
+.book-side p{font-size:15px;color:var(--sub)}
+.book-side .btns{grid-template-columns:1fr;margin-top:8px}
 
 /* 오시는 길 */
-.map-ph{aspect-ratio:16/10;margin-bottom:20px}
-.info-list{display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:8px}
-.info-list div{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:16px}
-.info-list div:last-child{border-bottom:0}
-.info-list b{flex:0 0 72px}
+.route{border:1px solid var(--line2);padding:28px 20px;background:var(--paper)}
+.route-line{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin:8px 0 22px}
+.route-line .pt{font-size:14px;font-weight:600;white-space:nowrap}
+.route-line .ln{position:relative;height:1px;background:var(--ink)}
+.route-line .ln::before,.route-line .ln::after{content:"";position:absolute;top:-3px;width:7px;height:7px;border:1px solid var(--ink);background:var(--paper);border-radius:50%}
+.route-line .ln::before{left:-4px} .route-line .ln::after{right:-4px;background:var(--acc);border-color:var(--acc)}
+.route-meta{display:flex;justify-content:center;gap:10px;font-size:13px;color:var(--mute);margin-top:-12px;margin-bottom:22px}
+.route .addr{font-size:17px;font-weight:600;border-top:1px solid var(--line);padding-top:18px}
+.info dl{border-top:1px solid var(--ink)}
+.info div{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--line2);font-size:15px}
+.info dt{color:var(--mute);font-size:13px;letter-spacing:.05em;padding-top:2px}
 
 /* FAQ */
-details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
-summary{cursor:pointer;list-style:none;padding:16px 44px 16px 16px;font-size:17px;font-weight:700;position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:16px;top:13px;font-size:22px;font-weight:400}
-details[open] summary::after{content:"−"}
-details p{padding:0 16px 16px;font-size:16px;color:var(--ink2)}
+.faq{border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line2)}
+.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:28px 1fr 20px;gap:10px;align-items:center;padding:20px 0;font-size:16.5px;font-weight:600;line-height:1.5}
+.faq summary::-webkit-details-marker{display:none}
+.faq .q{color:var(--acc-d);font-weight:600}
+.faq .pm{position:relative;width:14px;height:14px;justify-self:end}
+.faq .pm::before,.faq .pm::after{content:"";position:absolute;background:var(--ink)}
+.faq .pm::before{left:0;right:0;top:6.25px;height:1.5px}
+.faq .pm::after{top:0;bottom:0;left:6.25px;width:1.5px;transition:transform .2s}
+.faq details[open] .pm::after{transform:scaleY(0)}
+.faq details p{padding:0 0 22px 38px;font-size:15px;color:var(--sub)}
 
-/* 마지막 CTA */
-.final{background:var(--ink);color:#F6F1E8;text-align:center;border-top:0}
-.final h2{font-size:26px;margin-bottom:10px}
-.final p{color:#D6CFC2;margin-bottom:24px;font-size:16px}
-.final .btn-sub{background:transparent;color:#F6F1E8;border-color:#F6F1E8}
-.final .btn-main{background:#7D8B78}
+/* 최종 CTA */
+.final h2{margin-bottom:14px}
+.final .lead{margin-bottom:30px}
+.final .btns{max-width:460px}
 
-footer{background:#22211F;color:#B9B2A6;font-size:14px;line-height:1.8;padding:32px 0 40px}
-footer b{color:#F6F1E8;font-size:16px}
+/* 푸터 */
+footer{background:#1A1411;color:var(--dark-sub);font-size:13.5px;line-height:1.7;padding:48px 0 32px}
+.foot-grid{display:grid;gap:28px}
+.foot-grid .micro{color:#8C7A6D;letter-spacing:.12em;font-size:11px;margin-bottom:8px}
+.foot-grid b{display:block;color:var(--dark-ink);font-size:16px;font-weight:600;margin-bottom:6px}
+.copy{margin-top:36px;padding-top:18px;border-top:1px solid var(--dark-line);font-size:12px;color:#8C7A6D}
 
-/* 모바일 하단 고정 바 */
-.fixbar{position:fixed;left:0;right:0;bottom:0;height:56px;display:grid;grid-template-columns:1fr 1fr;z-index:30;background:var(--ink);transition:transform .2s}
-.fixbar a{display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff}
-.fixbar a+a{background:var(--sage)}
+/* 하단 고정 바 */
+.fixbar{position:fixed;left:0;right:0;bottom:0;height:56px;display:grid;grid-template-columns:1fr 1fr;z-index:80;background:var(--ink);transition:transform .2s}
+.fixbar a{display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:var(--paper)}
+.fixbar a+a{background:var(--acc-d)}
 .fixbar.hide{transform:translateY(100%)}
-body{padding-bottom:56px}
+
+/* 등장 모션 */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 /* 시안 워터마크 */
-.po-mark{position:fixed;right:12px;bottom:68px;z-index:25;background:rgba(43,42,40,.82);color:#fff;font-size:12px;padding:5px 9px;border-radius:4px;pointer-events:none}
-.po-diag{position:fixed;inset:0;z-index:24;pointer-events:none;overflow:hidden}
+.po-mark{position:fixed;right:12px;bottom:68px;z-index:85;background:var(--ink);color:var(--paper);font-size:11px;letter-spacing:.06em;padding:5px 9px;border-radius:1px;pointer-events:none;opacity:.85}
+.po-diag{position:fixed;inset:0;z-index:84;pointer-events:none;overflow:hidden}
 .po-diag div{position:absolute;left:-50%;top:-50%;width:200%;height:200%;transform:rotate(-28deg);display:flex;flex-wrap:wrap;align-content:flex-start;gap:90px 120px;padding:40px}
-.po-diag span{font-size:22px;font-weight:700;color:rgba(43,42,40,.06);white-space:nowrap}
-
-/* 잠금 화면 */
-.po-lock{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
+.po-diag span{font-size:22px;font-weight:600;color:rgba(31,25,22,.05);white-space:nowrap}
+.po-lock{position:fixed;inset:0;z-index:200;background:var(--base);display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
 .po-lock h2{font-size:22px;margin-bottom:10px}
-.po-lock p{color:var(--ink2);font-size:16px}
-.po-lock a{display:inline-block;margin-top:20px;color:var(--sage-ink);font-weight:700;text-decoration:underline}
+.po-lock p{color:var(--sub)}
+.po-lock a{display:inline-block;margin-top:20px;font-weight:600;border-bottom:1px solid var(--ink)}
 
 @media (min-width:768px){
+  section{padding:112px 0}
+  .sec-head{grid-template-columns:1fr 340px;align-items:end;gap:48px;margin-bottom:44px}
+  .sec-head h2{max-width:780px}
+  .hero{padding:96px 0 112px}
+  .hero-grid{grid-template-columns:1.06fr .94fr;gap:60px;align-items:end}
+  .split{grid-template-columns:.8fr 1.2fr;gap:60px}
+  .split.book{grid-template-columns:1.12fr .88fr}
+  .menu-grid{grid-template-columns:1fr 1fr;gap:60px}
+  .menu-grid .ptable.full{grid-column:1/-1}
+  .foot-grid{grid-template-columns:1.6fr 1fr 1.1fr;gap:44px}
+  .route{padding:40px}
+}
+@media (min-width:901px){
+  :root{--head:76px}
+  html{scroll-padding-top:88px}
+  section[id]{scroll-margin-top:88px}
   body{padding-bottom:0}
-  .fixbar,.po-mark{display:none}
-  .hero h1{font-size:42px}
-  .sec-title{font-size:32px}
-  .points{grid-template-columns:1fr 1fr}
-  .wed-grid{grid-template-columns:1fr 1fr}
-  .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
-  .hero-ph{margin-top:0}
-  .menu-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-  .book-btns{grid-template-columns:1fr 1fr}
-  nav{justify-content:flex-end;gap:28px;padding:0}
-  .head{display:contents}
-  .head-in{display:flex;align-items:center;gap:28px;min-height:68px}
-  .head-in .brand{order:1}
-  .head-in nav{order:2;justify-content:flex-end;gap:28px;padding:0;margin-left:auto}
-  .head-in .head-btn{order:3}
+  .gnb{display:flex}
+  .head-btn{display:flex;min-height:44px;padding:0 18px;font-size:15px}
+  .burger,.fixbar,.po-mark{display:none}
 }
 </style>
 </head>
 <body oncontextmenu="return false">
+<script>document.documentElement.classList.add('js')</script>
 
-<div class="po-lock" id="poLock">
-  <div>
-    <h2>지금은 볼 수 없는 시안이에요</h2>
-    <p>확인 기간이 끝났거나 비공개로 바뀐 페이지예요.</p>
-    <a href="https://pageon-kr.github.io/">페이지온 홈페이지로 가기</a>
-  </div>
-</div>
+<div class="po-lock" id="poLock"><div>
+  <h2>지금은 볼 수 없는 시안이에요</h2>
+  <p>확인 기간이 끝났거나 비공개로 바뀐 페이지예요.</p>
+  <a href="https://pageon-kr.github.io/">페이지온 홈페이지로 가기</a>
+</div></div>
 
 <div class="po-bar" data-po-preview>PAGEON · 결제 전 무료 시안 (72시간 확인용)<a href="https://pageon-kr.github.io/">pageon-kr.github.io</a></div>
 
 <header>
-  <div class="wrap head-in">
-    <div class="head">
-      <div class="brand">빠나쉐 피부앤바디<span>일산탄현점</span></div>
-      <a class="head-btn" href="https://m.place.naver.com/place/1264984695/ticket">네이버 예약</a>
-    </div>
-    <nav>
-      <a href="#menu">관리 메뉴</a>
-      <a href="#wedding">웨딩케어</a>
-      <a href="#booking">예약 안내</a>
-      <a href="#location">오시는 길</a>
+  <div class="wrap head">
+    <a class="brand" href="#top">빠나쉐 피부앤바디<span>일산탄현점</span></a>
+    <nav class="gnb">
+      <a href="#menu">관리 메뉴</a><a href="#wedding">웨딩케어</a><a href="#booking">예약 안내</a><a href="#location">오시는 길</a><a href="#faq">자주 묻는 질문</a>
     </nav>
+    <a class="btn btn-ink head-btn" href="https://m.place.naver.com/place/1264984695/ticket">네이버 예약</a>
+    <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 
-<main>
-<!-- 1. 히어로 -->
-<section class="hero">
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="dim" data-close></div>
+  <div class="panel">
+    <button class="close" aria-label="메뉴 닫기" data-close></button>
+    <nav>
+      <a href="#menu" data-close>관리 메뉴와 가격</a>
+      <a href="#wedding" data-close>웨딩케어</a>
+      <a href="#booking" data-close>예약 안내</a>
+      <a href="#location" data-close>오시는 길</a>
+      <a href="#faq" data-close>자주 묻는 질문</a>
+    </nav>
+    <a class="btn btn-ink" href="https://m.place.naver.com/place/1264984695/ticket">네이버 예약</a>
+  </div>
+</div>
+
+<main id="top">
+<!-- 히어로 -->
+<section class="hero bg-base">
   <div class="wrap hero-grid">
-    <div>
-      <div class="hero-place">탄현역 2번 출구 도보 5분</div>
+    <div class="rv">
+      <div class="eyebrow">탄현 · 1인 프라이빗 케어샵</div>
       <h1>한 사람만을 위한<br>1인 프라이빗 에스테틱</h1>
-      <p>기계보다 섬세한 손길로 관리하는 수기 테라피 중심 케어샵이에요. 1인실에서 우선 예약제로 한 분씩 모십니다.</p>
-      <div class="rating"><b>4.99</b><span>네이버 플레이스 별점 · 리뷰 840개</span></div>
+      <p class="lead">기계보다 섬세한 손길로 관리하는 수기 테라피 중심 케어샵이에요. 1인실에서 우선 예약제로 한 분씩 모십니다.</p>
       <div class="btns">
-        <a class="btn btn-sub" href="tel:010-5795-0421">전화하기</a>
-        <a class="btn btn-main" href="https://m.place.naver.com/place/1264984695/ticket">네이버 예약</a>
+        <a class="btn btn-line" href="tel:010-5795-0421">전화하기</a>
+        <a class="btn btn-ink" href="https://m.place.naver.com/place/1264984695/ticket">네이버 예약</a>
       </div>
     </div>
-    <div class="ph hero-ph">매장 대표 사진 자리<br>(사진 받으면 교체)</div>
-  </div>
-</section>
-
-<!-- 2. 강점 -->
-<section>
-  <div class="wrap">
-    <h2 class="sec-title">빠나쉐 피부앤바디를 찾는 이유</h2>
-    <p class="sec-sub">방문하신 분들이 리뷰에서 가장 많이 말씀하신 것들이에요.</p>
-    <div class="points">
-      <div class="point"><h3>수기 테라피 중심</h3><p>손으로 직접 풀어드리는 관리가 기본이에요. 목, 어깨, 허리가 편해졌다는 후기가 많아요.</p></div>
-      <div class="point"><h3>1:1 프라이빗 1인실</h3><p>한 번에 한 분만 관리해요. 다른 손님과 마주칠 일 없이 편하게 받으실 수 있어요.</p></div>
-      <div class="point"><h3>웨딩케어</h3><p>윤곽 비대칭, 쇄골, 등까지 함께 관리해요. 웨딩 촬영과 본식을 앞두고 많이 찾으세요.</p></div>
-      <div class="point"><h3>스킨부터 속눈썹까지</h3><p>스킨케어, 바디케어, 여드름·홍조 관리, 네일, 패디, 속눈썹펌을 한 곳에서 받을 수 있어요.</p></div>
-    </div>
-    <div class="keywords">
-      <h3>방문자 리뷰 키워드</h3>
-      <div class="kw"><span>친절해요</span><b>90</b></div>
-      <div class="kw"><span>관리 효과가 좋아요</span><b>88</b></div>
-      <div class="kw"><span>맞춤 케어를 잘해줘요</span><b>83</b></div>
-      <div class="kw"><span>시술이 꼼꼼해요</span><b>69</b></div>
-      <div class="kw"><span>분위기가 편안해요</span><b>50</b></div>
-      <p class="small">네이버 플레이스 방문자 리뷰 기준</p>
+    <div class="score rv">
+      <div class="score-top">
+        <span class="big num">4.99</span>
+        <p>네이버 플레이스 별점<br>방문자 리뷰 기준</p>
+      </div>
+      <dl class="metrics">
+        <div><dt>리뷰</dt><dd class="num">840개</dd></div>
+        <div><dt>문을 연 해</dt><dd class="num">2024년</dd></div>
+        <div><dt>관리실</dt><dd>1인실</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- 3. 메뉴 & 가격 -->
-<section id="menu">
-  <div class="wrap">
-    <h2 class="sec-title">관리 메뉴와 가격</h2>
-    <p class="sec-sub">네이버 플레이스에 등록된 가격이에요.</p>
-    <div class="menu-wrap">
-      <div class="menu-group">
-        <h3>스킨케어</h3>
-        <div class="row"><span class="name">웨딩케어<span class="desc">윤곽비대칭, 쇄골, 등관리</span></span><span class="price">150,000원</span></div>
-        <div class="row"><span class="name">윤곽 비대칭 관리</span><span class="price">100,000원</span></div>
-        <div class="row"><span class="name">여드름·홍조 관리</span><span class="price">60,000원</span></div>
-        <div class="row"><span class="name">아로마 스킨케어</span><span class="price">50,000원</span></div>
-        <div class="row"><span class="name">아로마 스킨케어 + 등관리</span><span class="price">70,000원부터</span></div>
-      </div>
-      <div class="menu-group">
-        <h3>바디케어</h3>
-        <div class="row"><span class="name">전신 아로마<span class="desc">얼굴 미포함</span></span><span class="price">150,000원</span></div>
-        <div class="row"><span class="name">상체 슬리밍 관리</span><span class="price">90,000원</span></div>
-        <div class="row"><span class="name">하체 순환 관리</span><span class="price">80,000원</span></div>
-        <div class="row"><span class="name">등 통증 관리</span><span class="price">50,000원</span></div>
-        <div class="row"><span class="name">아로마 등관리</span><span class="price">50,000원부터</span></div>
-      </div>
-      <div class="menu-group">
-        <h3>속눈썹</h3>
-        <div class="row"><span class="name">속눈썹펌</span><span class="price">30,000원</span></div>
-        <div class="row"><span class="name">속눈썹펌 4회권</span><span class="price">100,000원</span></div>
+<!-- 강점 / 키워드 -->
+<section class="bg-paper">
+  <div class="wrap split">
+    <div class="rv">
+      <div class="eyebrow">찾는 이유</div>
+      <h2>손으로 직접,<br>한 분에게만 집중해요</h2>
+      <p class="lead" style="margin-top:16px">방문하신 분들이 리뷰에서 가장 많이 이야기한 것들이에요.</p>
+      <div class="kw-block">
+        <h3>방문자 리뷰 키워드</h3>
+        <p class="micro" style="margin-bottom:14px">네이버 플레이스 · 121회 참여</p>
+        <div class="kw-row"><span>친절해요</span><b class="num">90</b><div class="track"><i style="width:100%"></i></div></div>
+        <div class="kw-row"><span>관리 효과가 좋아요</span><b class="num">88</b><div class="track"><i style="width:97.8%"></i></div></div>
+        <div class="kw-row"><span>맞춤 케어를 잘해줘요</span><b class="num">83</b><div class="track"><i style="width:92.2%"></i></div></div>
+        <div class="kw-row"><span>시술이 꼼꼼해요</span><b class="num">69</b><div class="track"><i style="width:76.7%"></i></div></div>
+        <div class="kw-row"><span>분위기가 편안해요</span><b class="num">50</b><div class="track"><i style="width:55.6%"></i></div></div>
       </div>
     </div>
-    <p class="notice">가격은 변동될 수 있어요. 정확한 금액은 예약 전에 확인해 주세요.</p>
-  </div>
-</section>
-
-<!-- 4. 웨딩케어 -->
-<section class="wedding" id="wedding">
-  <div class="wrap">
-    <h2 class="sec-title">웨딩 촬영, 본식을 앞두고 계신다면</h2>
-    <p class="sec-sub">얼굴 윤곽부터 쇄골, 등 라인까지 드레스 입었을 때 보이는 곳을 함께 관리해요.</p>
-    <div class="wed-grid">
-      <div class="wed-card"><h3>웨딩케어</h3><div class="p">150,000원</div><p>윤곽 비대칭, 쇄골, 등관리를 한 번에 받는 관리예요.</p></div>
-      <div class="wed-card"><h3>윤곽 비대칭 관리</h3><div class="p">100,000원</div><p>얼굴 좌우 균형과 윤곽을 수기로 관리해요.</p></div>
-    </div>
-    <p class="small">관리 시작 시기와 횟수는 예약하실 때 매장에 문의해 주세요.</p>
-  </div>
-</section>
-
-<!-- 5. 공간·운영 -->
-<section>
-  <div class="wrap">
-    <h2 class="sec-title">이렇게 운영해요</h2>
-    <p class="sec-sub">한 분 한 분에게 집중하려고 정한 방식이에요.</p>
-    <div class="space-list">
-      <div class="space-item"><i class="dot"></i><div><b>1인실</b><span>관리받는 동안 다른 손님과 공간을 나누지 않아요.</span></div></div>
-      <div class="space-item"><i class="dot"></i><div><b>우선 예약제</b><span>예약하신 분을 먼저 모셔요. 방문 전 예약을 부탁드려요.</span></div></div>
-      <div class="space-item"><i class="dot"></i><div><b>라스트 예약은 영업 종료 2시간 전</b><span>관리 시간을 충분히 드리려고 마지막 예약 시간을 정해 두었어요.</span></div></div>
-      <div class="space-item"><i class="dot"></i><div><b>편의 시설</b><span>무선 인터넷, 남녀 화장실 구분, 무료 주차, 휠체어 출입 가능</span></div></div>
-    </div>
-    <div class="ph space-ph">관리실 사진 자리<br>(사진 받으면 교체)</div>
-  </div>
-</section>
-
-<!-- 6. 예약 안내 -->
-<section id="booking">
-  <div class="wrap">
-    <h2 class="sec-title">예약 안내</h2>
-    <p class="sec-sub">네이버 예약이나 전화로 예약하실 수 있어요.</p>
-    <table class="hours">
-      <tr><th>화, 목, 금</th><td>오전 10시 ~ 오후 10시</td></tr>
-      <tr><th>수</th><td>오전 10시 ~ 오후 4시</td></tr>
-      <tr><th>토</th><td>오전 10시 ~ 오후 7시</td></tr>
-      <tr class="off"><th>일, 월</th><td>정기 휴무</td></tr>
-    </table>
-    <p class="notice">라스트 예약은 영업 종료 2시간 전이에요. 12월 25일 성탄절, 1월 1일 새해 첫날은 쉬어요.</p>
-    <p class="small">네이버 예약에서 비회원 예약, 회원 예약, 회원권 결제, 수기관리 원데이 클래스 예약을 하실 수 있어요.</p>
-    <div class="book-btns">
-      <a class="btn btn-main" href="https://m.place.naver.com/place/1264984695/ticket">네이버 예약하기</a>
-      <a class="btn btn-sub" href="tel:010-5795-0421">전화 010-5795-0421</a>
+    <div class="hl-list rv">
+      <div class="hl-item"><i class="mark"></i><div><h3>수기 테라피 중심</h3><p>손으로 직접 풀어드리는 관리가 기본이에요. 목, 어깨, 허리가 편해졌다는 후기가 많아요.</p></div></div>
+      <div class="hl-item"><i class="mark"></i><div><h3>1:1 프라이빗 1인실</h3><p>한 번에 한 분만 관리해요. 다른 손님과 마주칠 일 없이 편하게 받으실 수 있어요.</p></div></div>
+      <div class="hl-item"><i class="mark"></i><div><h3>웨딩케어</h3><p>윤곽 비대칭, 쇄골, 등까지 함께 관리해요. 웨딩 촬영과 본식을 앞두고 많이 찾으세요.</p></div></div>
+      <div class="hl-item"><i class="mark"></i><div><h3>스킨부터 속눈썹까지 한 곳에서</h3><p>스킨케어, 바디케어, 여드름·홍조 관리, 네일, 패디, 속눈썹펌을 함께 받을 수 있어요.</p></div></div>
     </div>
   </div>
 </section>
 
-<!-- 7. 오시는 길 -->
-<section id="location">
+<!-- 메뉴 & 가격 -->
+<section class="bg-tint" id="menu">
   <div class="wrap">
-    <h2 class="sec-title">오시는 길</h2>
-    <p class="sec-sub">탄현역 2번 출구에서 걸어서 5분(약 870m)이에요.</p>
-    <div class="ph map-ph">지도 자리<br>(네이버 지도 연결 예정)</div>
-    <div class="info-list">
-      <div><b>주소</b><span>경기 고양시 일산서구 일현로 29 예일프라자 5층 505호</span></div>
-      <div><b>지하철</b><span>탄현역 2번 출구 도보 5분</span></div>
-      <div><b>주차</b><span>건물 주차 가능. 탄현제1 공영주차장 이용 시 주차비를 지원해 드려요.</span></div>
-      <div><b>결제</b><span>지역화폐(카드형), 네이버페이</span></div>
+    <div class="sec-head rv">
+      <div><div class="eyebrow">관리 메뉴</div><h2>관리 메뉴와 가격</h2></div>
+      <p class="note">네이버 플레이스와 당근에 공개된 가격이에요. 가격은 변동될 수 있어요.</p>
+    </div>
+    <div class="menu-grid rv">
+      <table class="ptable">
+        <caption>스킨케어</caption>
+        <thead><tr><th>관리</th><th>가격</th></tr></thead>
+        <tbody>
+          <tr class="hi"><td>웨딩케어<small>윤곽비대칭, 쇄골, 등관리</small></td><td class="num">150,000원</td></tr>
+          <tr><td>윤곽 비대칭 관리</td><td class="num">100,000원</td></tr>
+          <tr><td>여드름·홍조 관리</td><td class="num">60,000원</td></tr>
+          <tr><td>아로마 스킨케어</td><td class="num">50,000원</td></tr>
+          <tr><td>아로마 스킨케어 + 등관리</td><td class="num">70,000원부터</td></tr>
+        </tbody>
+      </table>
+      <table class="ptable">
+        <caption>바디케어</caption>
+        <thead><tr><th>관리</th><th>가격</th></tr></thead>
+        <tbody>
+          <tr class="hi"><td>전신 아로마<small>얼굴 미포함</small></td><td class="num">150,000원</td></tr>
+          <tr><td>상체 슬리밍 관리</td><td class="num">90,000원</td></tr>
+          <tr><td>하체 순환 관리</td><td class="num">80,000원</td></tr>
+          <tr><td>등 통증 관리</td><td class="num">50,000원</td></tr>
+          <tr><td>아로마 등관리</td><td class="num">50,000원부터</td></tr>
+        </tbody>
+      </table>
+      <table class="ptable full">
+        <caption>속눈썹</caption>
+        <thead><tr><th>관리</th><th>가격</th></tr></thead>
+        <tbody>
+          <tr><td>속눈썹펌</td><td class="num">30,000원</td></tr>
+          <tr><td>속눈썹펌 4회권</td><td class="num">100,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="menu-foot">정확한 금액은 예약하실 때 매장에 확인해 주세요.</p>
+  </div>
+</section>
+
+<!-- 웨딩케어 (다크) -->
+<section class="bg-dark" id="wedding">
+  <div class="wrap split">
+    <div class="rv">
+      <div class="eyebrow">웨딩케어</div>
+      <h2>웨딩 촬영과 본식을<br>앞두고 계신다면</h2>
+      <p class="lead" style="margin-top:16px">얼굴 윤곽부터 쇄골, 등 라인까지 드레스를 입었을 때 보이는 곳을 함께 관리해요.</p>
+    </div>
+    <div class="rv">
+      <div class="wed-rows">
+        <div class="wed-row"><h3>웨딩케어</h3><span class="p num">150,000원</span><p>윤곽 비대칭, 쇄골, 등관리를 한 번에 받는 관리예요.</p></div>
+        <div class="wed-row"><h3>윤곽 비대칭 관리</h3><span class="p num">100,000원</span><p>얼굴 좌우 균형과 윤곽을 수기로 관리해요.</p></div>
+      </div>
+      <p class="wed-note">관리 시작 시기와 횟수는 예약하실 때 매장에 문의해 주세요.</p>
     </div>
   </div>
 </section>
 
-<!-- 8. FAQ -->
-<section>
+<!-- 운영 방식 -->
+<section class="bg-base">
   <div class="wrap">
-    <h2 class="sec-title">자주 묻는 질문</h2>
-    <p class="sec-sub">&nbsp;</p>
-    <details><summary>예약 없이 가도 되나요?</summary><p>1인실 우선 예약제라 예약하신 분을 먼저 모셔요. 네이버 예약이나 전화로 먼저 예약해 주세요.</p></details>
-    <details><summary>몇 시까지 예약할 수 있나요?</summary><p>라스트 예약은 영업 종료 2시간 전이에요. 화·목·금은 오후 8시, 수요일은 오후 2시, 토요일은 오후 5시까지예요.</p></details>
-    <details><summary>주차할 수 있나요?</summary><p>건물에 주차할 수 있어요. 탄현제1 공영주차장을 이용하시면 주차비를 지원해 드려요.</p></details>
-    <details><summary>쉬는 날은 언제인가요?</summary><p>일요일과 월요일은 정기 휴무예요. 12월 25일, 1월 1일도 쉬어요.</p></details>
-    <details><summary>어떤 결제 수단을 쓸 수 있나요?</summary><p>지역화폐(카드형)와 네이버페이를 쓸 수 있어요.</p></details>
-    <details><summary>휠체어로 방문할 수 있나요?</summary><p>네, 휠체어로 출입할 수 있어요.</p></details>
+    <div class="sec-head rv">
+      <div><div class="eyebrow">운영 방식</div><h2>한 분씩, 예약한 순서대로</h2></div>
+      <p class="note">관리하는 동안 한 분에게만 집중하려고 정한 방식이에요.</p>
+    </div>
+    <div class="hl-list rv">
+      <div class="hl-item"><i class="mark"></i><div><h3>1인실</h3><p>관리받는 동안 다른 손님과 공간을 나누지 않아요.</p></div></div>
+      <div class="hl-item"><i class="mark"></i><div><h3>우선 예약제</h3><p>예약하신 분을 먼저 모셔요. 방문 전에 예약을 부탁드려요.</p></div></div>
+      <div class="hl-item"><i class="mark"></i><div><h3>라스트 예약은 영업 종료 2시간 전</h3><p>관리 시간을 충분히 드리려고 마지막 예약 시간을 정해 두었어요.</p></div></div>
+      <div class="hl-item"><i class="mark"></i><div><h3>편의 시설</h3><p>무선 인터넷, 남녀 화장실 구분, 무료 주차, 휠체어 출입 가능</p></div></div>
+    </div>
   </div>
 </section>
 
-<!-- 9. CTA -->
-<section class="final">
+<!-- 예약 안내 -->
+<section class="bg-tint" id="booking">
+  <div class="wrap split book">
+    <div class="rv">
+      <div class="eyebrow">예약 안내</div>
+      <h2 style="margin-bottom:30px">영업시간</h2>
+      <table class="hours">
+        <tr><th>화, 목, 금</th><td class="num">오전 10시 ~ 오후 10시</td></tr>
+        <tr><th>수</th><td class="num">오전 10시 ~ 오후 4시</td></tr>
+        <tr><th>토</th><td class="num">오전 10시 ~ 오후 7시</td></tr>
+        <tr class="off"><th>일, 월</th><td>정기 휴무</td></tr>
+      </table>
+    </div>
+    <div class="book-side rv">
+      <p><b style="color:var(--ink)">라스트 예약은 영업 종료 2시간 전이에요.</b><br>12월 25일 성탄절, 1월 1일 새해 첫날은 쉬어요.</p>
+      <p>네이버 예약에서 비회원 예약, 회원 예약, 회원권 결제, 수기관리 원데이 클래스 예약을 하실 수 있어요.</p>
+      <div class="btns">
+        <a class="btn btn-ink" href="https://m.place.naver.com/place/1264984695/ticket">네이버 예약하기</a>
+        <a class="btn btn-line" href="tel:010-5795-0421">전화 010-5795-0421</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 오시는 길 -->
+<section class="bg-base" id="location">
   <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="eyebrow">오시는 길</div><h2>탄현역에서 걸어서 5분</h2></div>
+      <p class="note">건물에 주차할 수 있고, 공영주차장 주차비도 지원해 드려요.</p>
+    </div>
+    <div class="split" style="align-items:start">
+      <div class="route rv">
+        <div class="route-line"><span class="pt">탄현역 2번 출구</span><span class="ln"></span><span class="pt">빠나쉐 피부앤바디</span></div>
+        <div class="route-meta num"><span>도보 5분</span><span>약 870m</span></div>
+        <p class="addr">경기 고양시 일산서구 일현로 29 예일프라자 5층 505호</p>
+      </div>
+      <div class="info rv">
+        <dl>
+          <div><dt>지하철</dt><dd>탄현역 2번 출구 도보 5분</dd></div>
+          <div><dt>주차</dt><dd>건물 주차 가능. 탄현제1 공영주차장 이용 시 주차비 지원</dd></div>
+          <div><dt>결제</dt><dd>지역화폐(카드형), 네이버페이</dd></div>
+          <div><dt>휴무</dt><dd>일요일, 월요일</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="bg-tint" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="eyebrow">자주 묻는 질문</div><h2>방문 전에 많이 물어보세요</h2></div>
+      <p class="note">더 궁금한 점은 전화로 문의해 주세요.</p>
+    </div>
+    <div class="faq rv">
+      <details><summary><span class="q">Q</span>예약 없이 가도 되나요?<i class="pm"></i></summary><p>1인실 우선 예약제라 예약하신 분을 먼저 모셔요. 네이버 예약이나 전화로 먼저 예약해 주세요.</p></details>
+      <details><summary><span class="q">Q</span>몇 시까지 예약할 수 있나요?<i class="pm"></i></summary><p>라스트 예약은 영업 종료 2시간 전이에요. 화·목·금은 오후 8시, 수요일은 오후 2시, 토요일은 오후 5시까지예요.</p></details>
+      <details><summary><span class="q">Q</span>주차할 수 있나요?<i class="pm"></i></summary><p>건물에 주차할 수 있어요. 탄현제1 공영주차장을 이용하시면 주차비를 지원해 드려요.</p></details>
+      <details><summary><span class="q">Q</span>쉬는 날은 언제인가요?<i class="pm"></i></summary><p>일요일과 월요일은 정기 휴무예요. 12월 25일, 1월 1일도 쉬어요.</p></details>
+      <details><summary><span class="q">Q</span>어떤 결제 수단을 쓸 수 있나요?<i class="pm"></i></summary><p>지역화폐(카드형)와 네이버페이를 쓸 수 있어요.</p></details>
+      <details><summary><span class="q">Q</span>휠체어로 방문할 수 있나요?<i class="pm"></i></summary><p>네, 휠체어로 출입할 수 있어요.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 최종 CTA (다크) -->
+<section class="bg-dark final">
+  <div class="wrap rv">
+    <div class="eyebrow">예약</div>
     <h2>편한 시간에 예약하세요</h2>
-    <p>화·목·금 오전 10시 ~ 오후 10시 · 수 오후 4시까지 · 토 오후 7시까지</p>
+    <p class="lead">화, 목, 금 오전 10시부터 오후 10시까지. 수요일은 오후 4시, 토요일은 오후 7시까지 문을 열어요.</p>
     <div class="btns">
-      <a class="btn btn-sub" href="tel:010-5795-0421">전화하기</a>
-      <a class="btn btn-main" href="https://m.place.naver.com/place/1264984695/ticket">네이버 예약</a>
+      <a class="btn btn-line" href="tel:010-5795-0421">전화하기</a>
+      <a class="btn btn-ink" href="https://m.place.naver.com/place/1264984695/ticket">네이버 예약</a>
     </div>
   </div>
 </section>
@@ -359,10 +482,12 @@ body{padding-bottom:56px}
 
 <footer id="footer">
   <div class="wrap">
-    <b>빠나쉐 피부앤바디 일산탄현점</b><br>
-    주소 경기 고양시 일산서구 일현로 29 예일프라자 5층 505호<br>
-    전화 010-5795-0421<br>
-    <span style="display:block;margin-top:12px">© 빠나쉐 피부앤바디</span>
+    <div class="foot-grid">
+      <div><p class="micro">매장</p><b>빠나쉐 피부앤바디 일산탄현점</b>수기 테라피 중심 1인 프라이빗 에스테틱</div>
+      <div><p class="micro">연락처</p>전화 010-5795-0421<br>경기 고양시 일산서구 일현로 29 예일프라자 5층 505호</div>
+      <div><p class="micro">이용 안내</p>1인실 · 우선 예약제<br>라스트 예약은 영업 종료 2시간 전</div>
+    </div>
+    <p class="copy">© 빠나쉐 피부앤바디</p>
   </div>
 </footer>
 
@@ -377,7 +502,6 @@ body{padding-bottom:56px}
 <script data-po-status data-shop="panacher">
 (function(){
   var shop = document.currentScript.getAttribute('data-shop');
-  // 대각 워터마크 채우기
   var d = document.getElementById('poDiag');
   if (d) { var h=''; for (var i=0;i<80;i++) h+='<span>PAGEON 시안</span>'; d.innerHTML=h; }
   function apply(st){
@@ -395,30 +519,35 @@ body{padding-bottom:56px}
     .then(function(j){
       if (!j || !j.shops) return;
       var v = j.shops[shop];
-      apply(typeof v === 'object' && v ? v.status : v);
-    })
-    .catch(function(){});
-  // 시안 단계: 폼 전송 차단
+      apply(v && typeof v === 'object' ? v.status : v);
+    }).catch(function(){});
   document.addEventListener('submit', function(e){
     if (window.__poTransferred) return;
-    e.preventDefault();
-    alert('시안 단계라 실제로 전송되지 않아요.');
+    e.preventDefault(); alert('시안 단계라 실제로 전송되지 않아요.');
   }, true);
 })();
 </script>
 
 <script>
-// 하단 바: 예약 안내·푸터가 화면에 들어오면 숨김
 (function(){
-  var bar = document.getElementById('fixbar');
-  var targets = [document.getElementById('booking'), document.getElementById('footer')];
-  var seen = new Set();
-  if (!('IntersectionObserver' in window)) return;
+  // 드로어
+  var dr = document.getElementById('drawer'), bg = document.getElementById('burger');
+  function setOpen(o){ dr.classList.toggle('open', o); dr.setAttribute('aria-hidden', !o); bg.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; }
+  bg.addEventListener('click', function(){ setOpen(true); });
+  dr.querySelectorAll('[data-close]').forEach(function(el){ el.addEventListener('click', function(){ setOpen(false); }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setOpen(false); });
+
+  if (!('IntersectionObserver' in window)) { document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); }); return; }
+  // 등장 모션
+  var ro = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target); } }); }, {threshold:0.12});
+  document.querySelectorAll('.rv').forEach(function(el){ ro.observe(el); });
+  // 하단 바: 예약 안내·푸터 진입 시 숨김
+  var bar = document.getElementById('fixbar'), seen = new Set();
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){ e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
     bar.classList.toggle('hide', seen.size > 0);
-  }, {threshold:0.15});
-  targets.forEach(function(t){ if (t) io.observe(t); });
+  }, {threshold:0.1});
+  ['booking','footer'].forEach(function(id){ var t = document.getElementById(id); if (t) io.observe(t); });
 })();
 </script>
 </body>
