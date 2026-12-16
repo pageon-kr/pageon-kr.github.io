@@ -122,7 +122,7 @@ html.lenis,html.lenis body{height:auto}
 .panel__in{position:relative;width:100%;max-width:1160px;margin:0 auto;z-index:1}
 .panel--center{text-align:center}
 .panel--center .panel__in{margin:0 auto}
-.panel--narrow .panel__in{max-width:640px;margin-left:0}
+.panel--narrow .panel__in{max-width:600px;margin-left:0}
 /* 글자 뒤 소프트 스크림 — 3D는 살리고 타입만 떼어내기 */
 .panel::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0}
 .panel--center::before{
@@ -847,7 +847,7 @@ const KEYS = [
   { p:0.55, pos:[ 3.15, 3.30, 5.20], look:[-1.25, 0.02, 0.00], fov:47, key:3.10, rim:2.20, warm:26, exp:0.86, obj:[ 0.00, 0.00] },
   { p:0.67, pos:[ 2.40, 5.20, 7.20], look:[-0.65,-0.70, 0.00], fov:48, key:3.20, rim:1.95, warm:22, exp:0.40, obj:[ 0.00,-0.20] },
   { p:0.81, pos:[ 0.70, 2.10, 7.80], look:[-0.20, 0.00, 0.00], fov:44, key:2.75, rim:2.10, warm:26, exp:0.22, obj:[ 0.00,-0.60] },
-  { p:1.00, pos:[ 0.00, 0.40, 7.60], look:[ 0.00,-0.10, 0.00], fov:42, key:3.45, rim:2.40, warm:36, exp:0.08, obj:[ 0.20,-2.95] }
+  { p:1.00, pos:[ 0.00, 0.40, 7.60], look:[ 0.00,-0.10, 0.00], fov:42, key:3.45, rim:2.40, warm:36, exp:0.08, obj:[ 0.20,-3.25] }
 ];
 
 const easeInOut = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
