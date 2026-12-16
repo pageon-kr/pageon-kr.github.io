@@ -159,8 +159,11 @@ body{padding-bottom:56px}
   .menu-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
   .book-btns{grid-template-columns:1fr 1fr}
   nav{justify-content:flex-end;gap:28px;padding:0}
-  .head{height:68px}
-  .head-in{display:flex;align-items:center;justify-content:space-between}
+  .head{display:contents}
+  .head-in{display:flex;align-items:center;gap:28px;min-height:68px}
+  .head-in .brand{order:1}
+  .head-in nav{order:2;justify-content:flex-end;gap:28px;padding:0;margin-left:auto}
+  .head-in .head-btn{order:3}
 }
 </style>
 </head>
