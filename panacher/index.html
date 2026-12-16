@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>빠나쉐 피부앤바디 일산탄현점 | 1인 프라이빗 에스테틱</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#F6F1E8;        /* 웜 아이보리 */
+  --bg2:#EDE5D8;       /* 크림 */
+  --card:#FBF8F2;
+  --ink:#2B2A28;       /* 딥 차콜 */
+  --ink2:#55524C;
+  --line:#DCD3C4;
+  --sage:#5E6B5A;      /* 세이지 진한 톤(버튼, 흰 글자 대비 확보) */
+  --sage-soft:#DDE2D6;
+  --sage-ink:#3F4A3C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Pretendard,"Noto Sans KR",-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:700;line-height:1.35;letter-spacing:-0.02em}
+em,i{font-style:normal}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.sec-title{font-size:26px;margin-bottom:8px}
+.sec-sub{color:var(--ink2);font-size:16px;margin-bottom:28px}
+
+/* 시안 안내 바 */
+.po-bar{background:var(--ink);color:#F6F1E8;font-size:14px;line-height:1.5;padding:9px 20px;text-align:center}
+.po-bar a{text-decoration:underline;color:#F6F1E8;font-weight:700;margin-left:6px}
+
+/* 헤더 */
+header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.head{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-size:19px;font-weight:700;letter-spacing:-0.02em}
+.brand span{font-weight:400;color:var(--ink2);font-size:15px;margin-left:4px}
+.head-btn{background:var(--sage);color:#fff;font-size:15px;font-weight:700;padding:9px 16px;border-radius:6px}
+nav{display:flex;justify-content:space-between;gap:8px;padding:0 0 10px}
+nav a{font-size:15px;font-weight:700;color:var(--ink2);padding:4px 0}
+
+/* 히어로 */
+.hero{padding:48px 0 56px;border-top:0}
+.hero-place{font-size:15px;color:var(--sage-ink);font-weight:700;margin-bottom:12px}
+.hero h1{font-size:30px;margin-bottom:16px}
+.hero p{color:var(--ink2);font-size:17px;margin-bottom:24px}
+.rating{display:flex;align-items:baseline;gap:10px;margin-bottom:28px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.rating b{font-size:26px}
+.rating span{font-size:15px;color:var(--ink2)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;height:54px;border-radius:8px;font-size:17px;font-weight:700}
+.btn-main{background:var(--sage);color:#fff}
+.btn-sub{background:var(--card);color:var(--ink);border:1.5px solid var(--ink)}
+.ph{background:var(--bg2);border:1px dashed #BFB4A2;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#857C6E;font-size:14px;text-align:center;padding:12px}
+.hero-ph{aspect-ratio:4/3;margin-top:32px}
+
+/* 강점 */
+.points{display:grid;gap:12px}
+.point{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+.point h3{font-size:19px;margin-bottom:6px}
+.point p{font-size:16px;color:var(--ink2)}
+.keywords{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+.keywords h3{font-size:17px;margin-bottom:12px}
+.kw{display:flex;justify-content:space-between;font-size:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.kw:last-child{border-bottom:0}
+.kw b{color:var(--sage-ink)}
+.small{font-size:14px;color:var(--ink2);margin-top:10px}
+
+/* 가격 */
+.menu-group{margin-bottom:28px}
+.menu-group h3{font-size:20px;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:4px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .name{font-size:17px;font-weight:700}
+.row .desc{display:block;font-size:14px;color:var(--ink2);font-weight:400}
+.row .price{font-size:17px;font-weight:700;white-space:nowrap}
+.notice{font-size:15px;color:var(--ink2);background:var(--bg2);padding:12px 14px;border-radius:6px}
+
+/* 웨딩케어 */
+.wedding{background:var(--sage-soft)}
+.wed-grid{display:grid;gap:12px}
+.wed-card{background:var(--card);border-radius:8px;padding:22px;border:1px solid #C9D0C1}
+.wed-card h3{font-size:20px;margin-bottom:4px}
+.wed-card .p{font-size:22px;font-weight:700;color:var(--sage-ink);margin-bottom:10px}
+.wed-card p{font-size:16px;color:var(--ink2)}
+
+/* 공간 */
+.space-list{display:grid;gap:10px}
+.space-item{display:flex;gap:14px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.dot{flex:0 0 8px;height:8px;margin-top:11px;border-radius:50%;background:var(--sage)}
+.space-item b{display:block;font-size:17px}
+.space-item span{font-size:15px;color:var(--ink2)}
+.space-ph{aspect-ratio:16/9;margin-top:20px}
+
+/* 예약 */
+.hours{width:100%;border-collapse:collapse;margin-bottom:20px;font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.hours th,.hours td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
+.hours th{width:34%;font-weight:700}
+.hours tr:last-child th,.hours tr:last-child td{border-bottom:0}
+.off td{color:#8A4B3C;font-weight:700}
+.book-btns{display:grid;gap:10px;margin-top:20px}
+
+/* 오시는 길 */
+.map-ph{aspect-ratio:16/10;margin-bottom:20px}
+.info-list{display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.info-list div{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:16px}
+.info-list div:last-child{border-bottom:0}
+.info-list b{flex:0 0 72px}
+
+/* FAQ */
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+summary{cursor:pointer;list-style:none;padding:16px 44px 16px 16px;font-size:17px;font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:16px;top:13px;font-size:22px;font-weight:400}
+details[open] summary::after{content:"−"}
+details p{padding:0 16px 16px;font-size:16px;color:var(--ink2)}
+
+/* 마지막 CTA */
+.final{background:var(--ink);color:#F6F1E8;text-align:center;border-top:0}
+.final h2{font-size:26px;margin-bottom:10px}
+.final p{color:#D6CFC2;margin-bottom:24px;font-size:16px}
+.final .btn-sub{background:transparent;color:#F6F1E8;border-color:#F6F1E8}
+.final .btn-main{background:#7D8B78}
+
+footer{background:#22211F;color:#B9B2A6;font-size:14px;line-height:1.8;padding:32px 0 40px}
+footer b{color:#F6F1E8;font-size:16px}
+
+/* 모바일 하단 고정 바 */
+.fixbar{position:fixed;left:0;right:0;bottom:0;height:56px;display:grid;grid-template-columns:1fr 1fr;z-index:30;background:var(--ink);transition:transform .2s}
+.fixbar a{display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff}
+.fixbar a+a{background:var(--sage)}
+.fixbar.hide{transform:translateY(100%)}
+body{padding-bottom:56px}
+
+/* 시안 워터마크 */
+.po-mark{position:fixed;right:12px;bottom:68px;z-index:25;background:rgba(43,42,40,.82);color:#fff;font-size:12px;padding:5px 9px;border-radius:4px;pointer-events:none}
+.po-diag{position:fixed;inset:0;z-index:24;pointer-events:none;overflow:hidden}
+.po-diag div{position:absolute;left:-50%;top:-50%;width:200%;height:200%;transform:rotate(-28deg);display:flex;flex-wrap:wrap;align-content:flex-start;gap:90px 120px;padding:40px}
+.po-diag span{font-size:22px;font-weight:700;color:rgba(43,42,40,.06);white-space:nowrap}
+
+/* 잠금 화면 */
+.po-lock{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
+.po-lock h2{font-size:22px;margin-bottom:10px}
+.po-lock p{color:var(--ink2);font-size:16px}
+.po-lock a{display:inline-block;margin-top:20px;color:var(--sage-ink);font-weight:700;text-decoration:underline}
+
+@media (min-width:768px){
+  body{padding-bottom:0}
+  .fixbar,.po-mark{display:none}
+  .hero h1{font-size:42px}
+  .sec-title{font-size:32px}
+  .points{grid-template-columns:1fr 1fr}
+  .wed-grid{grid-template-columns:1fr 1fr}
+  .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+  .hero-ph{margin-top:0}
+  .menu-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .book-btns{grid-template-columns:1fr 1fr}
+  nav{justify-content:flex-end;gap:28px;padding:0}
+  .head{height:68px}
+  .head-in{display:flex;align-items:center;justify-content:space-between}
+}
+</style>
+</head>
+<body oncontextmenu="return false">
+
+<div class="po-lock" id="poLock">
+  <div>
+    <h2>지금은 볼 수 없는 시안이에요</h2>
+    <p>확인 기간이 끝났거나 비공개로 바뀐 페이지예요.</p>
+    <a href="https://pageon-kr.github.io/">페이지온 홈페이지로 가기</a>
+  </div>
+</div>
+
+<div class="po-bar" data-po-preview>PAGEON · 결제 전 무료 시안 (72시간 확인용)<a href="https://pageon-kr.github.io/">pageon-kr.github.io</a></div>
+
+<header>
+  <div class="wrap head-in">
+    <div class="head">
+      <div class="brand">빠나쉐 피부앤바디<span>일산탄현점</span></div>
+      <a class="head-btn" href="https://m.place.naver.com/place/1264984695/ticket">네이버 예약</a>
+    </div>
+    <nav>
+      <a href="#menu">관리 메뉴</a>
+      <a href="#wedding">웨딩케어</a>
+      <a href="#booking">예약 안내</a>
+      <a href="#location">오시는 길</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- 1. 히어로 -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-place">탄현역 2번 출구 도보 5분</div>
+      <h1>한 사람만을 위한<br>1인 프라이빗 에스테틱</h1>
+      <p>기계보다 섬세한 손길로 관리하는 수기 테라피 중심 케어샵이에요. 1인실에서 우선 예약제로 한 분씩 모십니다.</p>
+      <div class="rating"><b>4.99</b><span>네이버 플레이스 별점 · 리뷰 840개</span></div>
+      <div class="btns">
+        <a class="btn btn-sub" href="tel:010-5795-0421">전화하기</a>
+        <a class="btn btn-main" href="https://m.place.naver.com/place/1264984695/ticket">네이버 예약</a>
+      </div>
+    </div>
+    <div class="ph hero-ph">매장 대표 사진 자리<br>(사진 받으면 교체)</div>
+  </div>
+</section>
+
+<!-- 2. 강점 -->
+<section>
+  <div class="wrap">
+    <h2 class="sec-title">빠나쉐 피부앤바디를 찾는 이유</h2>
+    <p class="sec-sub">방문하신 분들이 리뷰에서 가장 많이 말씀하신 것들이에요.</p>
+    <div class="points">
+      <div class="point"><h3>수기 테라피 중심</h3><p>손으로 직접 풀어드리는 관리가 기본이에요. 목, 어깨, 허리가 편해졌다는 후기가 많아요.</p></div>
+      <div class="point"><h3>1:1 프라이빗 1인실</h3><p>한 번에 한 분만 관리해요. 다른 손님과 마주칠 일 없이 편하게 받으실 수 있어요.</p></div>
+      <div class="point"><h3>웨딩케어</h3><p>윤곽 비대칭, 쇄골, 등까지 함께 관리해요. 웨딩 촬영과 본식을 앞두고 많이 찾으세요.</p></div>
+      <div class="point"><h3>스킨부터 속눈썹까지</h3><p>스킨케어, 바디케어, 여드름·홍조 관리, 네일, 패디, 속눈썹펌을 한 곳에서 받을 수 있어요.</p></div>
+    </div>
+    <div class="keywords">
+      <h3>방문자 리뷰 키워드</h3>
+      <div class="kw"><span>친절해요</span><b>90</b></div>
+      <div class="kw"><span>관리 효과가 좋아요</span><b>88</b></div>
+      <div class="kw"><span>맞춤 케어를 잘해줘요</span><b>83</b></div>
+      <div class="kw"><span>시술이 꼼꼼해요</span><b>69</b></div>
+      <div class="kw"><span>분위기가 편안해요</span><b>50</b></div>
+      <p class="small">네이버 플레이스 방문자 리뷰 기준</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 메뉴 & 가격 -->
+<section id="menu">
+  <div class="wrap">
+    <h2 class="sec-title">관리 메뉴와 가격</h2>
+    <p class="sec-sub">네이버 플레이스에 등록된 가격이에요.</p>
+    <div class="menu-wrap">
+      <div class="menu-group">
+        <h3>스킨케어</h3>
+        <div class="row"><span class="name">웨딩케어<span class="desc">윤곽비대칭, 쇄골, 등관리</span></span><span class="price">150,000원</span></div>
+        <div class="row"><span class="name">윤곽 비대칭 관리</span><span class="price">100,000원</span></div>
+        <div class="row"><span class="name">여드름·홍조 관리</span><span class="price">60,000원</span></div>
+        <div class="row"><span class="name">아로마 스킨케어</span><span class="price">50,000원</span></div>
+        <div class="row"><span class="name">아로마 스킨케어 + 등관리</span><span class="price">70,000원부터</span></div>
+      </div>
+      <div class="menu-group">
+        <h3>바디케어</h3>
+        <div class="row"><span class="name">전신 아로마<span class="desc">얼굴 미포함</span></span><span class="price">150,000원</span></div>
+        <div class="row"><span class="name">상체 슬리밍 관리</span><span class="price">90,000원</span></div>
+        <div class="row"><span class="name">하체 순환 관리</span><span class="price">80,000원</span></div>
+        <div class="row"><span class="name">등 통증 관리</span><span class="price">50,000원</span></div>
+        <div class="row"><span class="name">아로마 등관리</span><span class="price">50,000원부터</span></div>
+      </div>
+      <div class="menu-group">
+        <h3>속눈썹</h3>
+        <div class="row"><span class="name">속눈썹펌</span><span class="price">30,000원</span></div>
+        <div class="row"><span class="name">속눈썹펌 4회권</span><span class="price">100,000원</span></div>
+      </div>
+    </div>
+    <p class="notice">가격은 변동될 수 있어요. 정확한 금액은 예약 전에 확인해 주세요.</p>
+  </div>
+</section>
+
+<!-- 4. 웨딩케어 -->
+<section class="wedding" id="wedding">
+  <div class="wrap">
+    <h2 class="sec-title">웨딩 촬영, 본식을 앞두고 계신다면</h2>
+    <p class="sec-sub">얼굴 윤곽부터 쇄골, 등 라인까지 드레스 입었을 때 보이는 곳을 함께 관리해요.</p>
+    <div class="wed-grid">
+      <div class="wed-card"><h3>웨딩케어</h3><div class="p">150,000원</div><p>윤곽 비대칭, 쇄골, 등관리를 한 번에 받는 관리예요.</p></div>
+      <div class="wed-card"><h3>윤곽 비대칭 관리</h3><div class="p">100,000원</div><p>얼굴 좌우 균형과 윤곽을 수기로 관리해요.</p></div>
+    </div>
+    <p class="small">관리 시작 시기와 횟수는 예약하실 때 매장에 문의해 주세요.</p>
+  </div>
+</section>
+
+<!-- 5. 공간·운영 -->
+<section>
+  <div class="wrap">
+    <h2 class="sec-title">이렇게 운영해요</h2>
+    <p class="sec-sub">한 분 한 분에게 집중하려고 정한 방식이에요.</p>
+    <div class="space-list">
+      <div class="space-item"><i class="dot"></i><div><b>1인실</b><span>관리받는 동안 다른 손님과 공간을 나누지 않아요.</span></div></div>
+      <div class="space-item"><i class="dot"></i><div><b>우선 예약제</b><span>예약하신 분을 먼저 모셔요. 방문 전 예약을 부탁드려요.</span></div></div>
+      <div class="space-item"><i class="dot"></i><div><b>라스트 예약은 영업 종료 2시간 전</b><span>관리 시간을 충분히 드리려고 마지막 예약 시간을 정해 두었어요.</span></div></div>
+      <div class="space-item"><i class="dot"></i><div><b>편의 시설</b><span>무선 인터넷, 남녀 화장실 구분, 무료 주차, 휠체어 출입 가능</span></div></div>
+    </div>
+    <div class="ph space-ph">관리실 사진 자리<br>(사진 받으면 교체)</div>
+  </div>
+</section>
+
+<!-- 6. 예약 안내 -->
+<section id="booking">
+  <div class="wrap">
+    <h2 class="sec-title">예약 안내</h2>
+    <p class="sec-sub">네이버 예약이나 전화로 예약하실 수 있어요.</p>
+    <table class="hours">
+      <tr><th>화, 목, 금</th><td>오전 10시 ~ 오후 10시</td></tr>
+      <tr><th>수</th><td>오전 10시 ~ 오후 4시</td></tr>
+      <tr><th>토</th><td>오전 10시 ~ 오후 7시</td></tr>
+      <tr class="off"><th>일, 월</th><td>정기 휴무</td></tr>
+    </table>
+    <p class="notice">라스트 예약은 영업 종료 2시간 전이에요. 12월 25일 성탄절, 1월 1일 새해 첫날은 쉬어요.</p>
+    <p class="small">네이버 예약에서 비회원 예약, 회원 예약, 회원권 결제, 수기관리 원데이 클래스 예약을 하실 수 있어요.</p>
+    <div class="book-btns">
+      <a class="btn btn-main" href="https://m.place.naver.com/place/1264984695/ticket">네이버 예약하기</a>
+      <a class="btn btn-sub" href="tel:010-5795-0421">전화 010-5795-0421</a>
+    </div>
+  </div>
+</section>
+
+<!-- 7. 오시는 길 -->
+<section id="location">
+  <div class="wrap">
+    <h2 class="sec-title">오시는 길</h2>
+    <p class="sec-sub">탄현역 2번 출구에서 걸어서 5분(약 870m)이에요.</p>
+    <div class="ph map-ph">지도 자리<br>(네이버 지도 연결 예정)</div>
+    <div class="info-list">
+      <div><b>주소</b><span>경기 고양시 일산서구 일현로 29 예일프라자 5층 505호</span></div>
+      <div><b>지하철</b><span>탄현역 2번 출구 도보 5분</span></div>
+      <div><b>주차</b><span>건물 주차 가능. 탄현제1 공영주차장 이용 시 주차비를 지원해 드려요.</span></div>
+      <div><b>결제</b><span>지역화폐(카드형), 네이버페이</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section>
+  <div class="wrap">
+    <h2 class="sec-title">자주 묻는 질문</h2>
+    <p class="sec-sub">&nbsp;</p>
+    <details><summary>예약 없이 가도 되나요?</summary><p>1인실 우선 예약제라 예약하신 분을 먼저 모셔요. 네이버 예약이나 전화로 먼저 예약해 주세요.</p></details>
+    <details><summary>몇 시까지 예약할 수 있나요?</summary><p>라스트 예약은 영업 종료 2시간 전이에요. 화·목·금은 오후 8시, 수요일은 오후 2시, 토요일은 오후 5시까지예요.</p></details>
+    <details><summary>주차할 수 있나요?</summary><p>건물에 주차할 수 있어요. 탄현제1 공영주차장을 이용하시면 주차비를 지원해 드려요.</p></details>
+    <details><summary>쉬는 날은 언제인가요?</summary><p>일요일과 월요일은 정기 휴무예요. 12월 25일, 1월 1일도 쉬어요.</p></details>
+    <details><summary>어떤 결제 수단을 쓸 수 있나요?</summary><p>지역화폐(카드형)와 네이버페이를 쓸 수 있어요.</p></details>
+    <details><summary>휠체어로 방문할 수 있나요?</summary><p>네, 휠체어로 출입할 수 있어요.</p></details>
+  </div>
+</section>
+
+<!-- 9. CTA -->
+<section class="final">
+  <div class="wrap">
+    <h2>편한 시간에 예약하세요</h2>
+    <p>화·목·금 오전 10시 ~ 오후 10시 · 수 오후 4시까지 · 토 오후 7시까지</p>
+    <div class="btns">
+      <a class="btn btn-sub" href="tel:010-5795-0421">전화하기</a>
+      <a class="btn btn-main" href="https://m.place.naver.com/place/1264984695/ticket">네이버 예약</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="footer">
+  <div class="wrap">
+    <b>빠나쉐 피부앤바디 일산탄현점</b><br>
+    주소 경기 고양시 일산서구 일현로 29 예일프라자 5층 505호<br>
+    전화 010-5795-0421<br>
+    <span style="display:block;margin-top:12px">© 빠나쉐 피부앤바디</span>
+  </div>
+</footer>
+
+<div class="fixbar" id="fixbar">
+  <a href="tel:010-5795-0421">전화하기</a>
+  <a href="https://m.place.naver.com/place/1264984695/ticket">네이버 예약</a>
+</div>
+
+<div class="po-mark" data-po-preview>PAGEON 시안</div>
+<div class="po-diag" data-po-preview aria-hidden="true"><div id="poDiag"></div></div>
+
+<script data-po-status data-shop="panacher">
+(function(){
+  var shop = document.currentScript.getAttribute('data-shop');
+  // 대각 워터마크 채우기
+  var d = document.getElementById('poDiag');
+  if (d) { var h=''; for (var i=0;i<80;i++) h+='<span>PAGEON 시안</span>'; d.innerHTML=h; }
+  function apply(st){
+    if (st === 'private') {
+      document.getElementById('poLock').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    } else if (st === 'transferred') {
+      document.querySelectorAll('[data-po-preview]').forEach(function(el){ el.remove(); });
+      document.body.removeAttribute('oncontextmenu');
+      window.__poTransferred = true;
+    }
+  }
+  fetch('../status.json', {cache:'no-store'})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){
+      if (!j || !j.shops) return;
+      var v = j.shops[shop];
+      apply(typeof v === 'object' && v ? v.status : v);
+    })
+    .catch(function(){});
+  // 시안 단계: 폼 전송 차단
+  document.addEventListener('submit', function(e){
+    if (window.__poTransferred) return;
+    e.preventDefault();
+    alert('시안 단계라 실제로 전송되지 않아요.');
+  }, true);
+})();
+</script>
+
+<script>
+// 하단 바: 예약 안내·푸터가 화면에 들어오면 숨김
+(function(){
+  var bar = document.getElementById('fixbar');
+  var targets = [document.getElementById('booking'), document.getElementById('footer')];
+  var seen = new Set();
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
+    bar.classList.toggle('hide', seen.size > 0);
+  }, {threshold:0.15});
+  targets.forEach(function(t){ if (t) io.observe(t); });
+})();
+</script>
+</body>
+</html>

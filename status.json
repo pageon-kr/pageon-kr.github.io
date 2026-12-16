@@ -1,13 +1,14 @@
 {
-  "updated_at": "2026-12-16T01:44:00+09:00",
+  "updated_at": "2026-12-16T16:08:00+09:00",
   "shops": {
-    "hanastage": "private",
+    "hanastage": "transferred",
     "gyeoldam": "public",
     "rnskinlab": "public",
     "pilateslogic": "public",
     "aurainterior": "public",
     "themarblanc": "public",
     "byeolnan": "public",
-    "sssu-flower": "public"
+    "sssu-flower": "public",
+    "panacher": "public"
   }
 }
