@@ -137,22 +137,66 @@ html:not(.gl-on) .hero-glow{opacity:1}
 .hero-h .hl{display:block;overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em}
 .hero-h .hl>span{display:inline-block;will-change:transform}
 .hero-h .em{color:var(--gold-d)}
-.hero-stage{position:relative;width:100%;max-width:520px;aspect-ratio:1/1;margin:6px auto 4px;justify-self:center}
-#heroGL{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.1s ease;pointer-events:none;z-index:1}
-#heroGL.on{opacity:1}
-.stage-fallback{position:absolute;inset:0;display:grid;place-items:center;z-index:0;transition:opacity .8s ease}
-html.gl-on .stage-fallback{opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
-.orb{position:relative;width:74%;aspect-ratio:1;transform:translate3d(calc(var(--px,0) * 10px),calc(var(--py,0) * 8px),0);transition:transform .5s ease-out}
-.orb-ring{position:absolute;inset:6% 14% 10% 8%;border-radius:50%;background:conic-gradient(from 205deg,#F6EBD8,#C9A97A 22%,#FFFDF8 40%,#E3CDAB 55%,#A68453 70%,#F1E4CE 86%,#F6EBD8);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 54px),#000 calc(100% - 53px));mask:radial-gradient(farthest-side,transparent calc(100% - 54px),#000 calc(100% - 53px));filter:drop-shadow(0 26px 26px rgba(94,74,48,.22));transform:rotate(-18deg);animation:orbSpin 26s linear infinite}
-.orb-ring::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
-.orb-lens{position:absolute;left:4%;top:56%;width:27%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 27%,#FFFFFF 0%,#F4E9D7 34%,#D9BE95 72%,#A68453 100%);box-shadow:0 14px 24px -10px rgba(94,74,48,.42),inset 0 0 0 1px rgba(255,255,255,.5);opacity:.94}
-.orb-pearl{position:absolute;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFFFFF 0%,#F0E3CE 38%,#C6A678 100%);box-shadow:0 10px 18px -8px rgba(74,56,34,.5)}
-.orb-pearl.p1{right:12%;bottom:22%;width:9%;aspect-ratio:1}
-.orb-pearl.p2{right:24%;top:12%;width:5%;aspect-ratio:1}
-.orb-orbit{position:absolute;inset:2% 6% 4% 4%;border-radius:50%;border:1px solid rgba(184,150,104,.55);transform:rotate(-14deg) scaleY(.86)}
-@keyframes orbSpin{to{transform:rotate(342deg)}}
-.stage-cap{position:absolute;left:0;bottom:4px;z-index:2;display:inline-flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.06em;color:var(--sub);line-height:1.4;background:rgba(250,247,242,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:5px 9px;border:1px solid var(--line)}
-.stage-cap::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none}
+/* v3: 컬 비교 체험 카드 (장식 3D 제거 → 시술 전후 비교 체험) */
+.hero-compare{position:relative;z-index:1;width:100%;background:var(--paper);border:1px solid var(--ink);display:flex;flex-direction:column;margin:16px 0 4px}
+.cmp-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.cmp-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;font-weight:600;color:var(--gold-d);line-height:1.3}
+.cmp-kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,#E3CDAB,#8E6F45);flex:none}
+.cmp-idx{font-size:11.5px;color:var(--mute);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.cmp-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.cmp-tab{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-height:54px;padding:9px 12px 10px;border:0;border-top:1px solid var(--line);border-left:1px solid var(--line);background:transparent;font:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:background .2s,color .2s}
+.cmp-tab:nth-child(1),.cmp-tab:nth-child(2){border-top:0}
+.cmp-tab:nth-child(odd){border-left:0}
+.cmp-trow{display:flex;justify-content:space-between;align-items:baseline;gap:6px;line-height:1.2}
+.cmp-tno{font-family:var(--serif);font-size:11px;font-weight:600;color:var(--gold-d);letter-spacing:.08em}
+.cmp-tp{font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.cmp-tn{font-size:14px;font-weight:600;letter-spacing:-.02em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-tab:hover{background:#F7F2EA}
+.cmp-tab[aria-checked="true"]{background:var(--ink);color:var(--porcelain)}
+.cmp-tab[aria-checked="true"] .cmp-tno{color:var(--gold)}
+.cmp-tab[aria-checked="true"] .cmp-tp{color:var(--gold-l)}
+.cmp-tab:focus-visible{outline:2px solid var(--gold-d);outline-offset:-2px}
+
+.cmp-stage{position:relative;aspect-ratio:584/338;background:#F1E5D3;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;--pos:50}
+.cmp-stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;box-shadow:inset 0 0 0 1px rgba(21,19,17,.08),inset 0 0 70px rgba(70,48,24,.14)}
+.cmp-art{position:absolute;inset:0;z-index:1}
+.cmp-art svg{display:block;width:100%;height:100%}
+.cmp-after{clip-path:inset(0 0 0 calc(var(--pos) * 1%));z-index:2}
+#cmpA{filter:drop-shadow(1.5px 2.5px 1px rgba(20,14,8,.28))}
+.cmp-stage.anim .cmp-after{transition:clip-path .62s cubic-bezier(.22,.7,.12,1)}
+.cmp-stage.anim .cmp-divider{transition:left .62s cubic-bezier(.22,.7,.12,1)}
+.cmp-divider{position:absolute;top:0;bottom:0;left:calc(var(--pos) * 1%);width:0;z-index:5;pointer-events:none}
+.cmp-divider::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:rgba(255,254,251,.94);box-shadow:0 0 0 1px rgba(21,19,17,.22),0 0 14px rgba(21,19,17,.22)}
+.cmp-knob{position:absolute;left:calc(var(--pos) * 1%);top:50%;transform:translate(-50%,-50%);width:46px;height:46px;padding:0;border-radius:50%;background:var(--porcelain);border:1px solid var(--ink);box-shadow:0 8px 18px rgba(21,19,17,.28);display:flex;align-items:center;justify-content:center;cursor:ew-resize;pointer-events:auto;touch-action:none;z-index:6}
+.cmp-knob svg{display:block;width:22px;height:16px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cmp-knob:focus-visible{outline:2px solid var(--gold-d);outline-offset:3px}
+.cmp-tag{position:absolute;top:11px;z-index:4;display:inline-flex;align-items:baseline;gap:6px;font-size:10.5px;font-weight:600;letter-spacing:.02em;line-height:1.3;padding:5px 8px;background:rgba(250,247,242,.86);border:1px solid rgba(21,19,17,.14);color:var(--ink);pointer-events:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.cmp-tag b{font-family:var(--serif);font-size:10px;letter-spacing:.12em;font-weight:700}
+.cmp-tag.b{left:11px}
+.cmp-tag.b b{color:var(--gold-d)}
+.cmp-tag.a{right:11px;background:rgba(18,17,16,.84);color:var(--por-ink);border-color:rgba(226,201,160,.42)}
+.cmp-tag.a b{color:var(--gold-l)}
+.cmp-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:4;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(18,17,16,.82);color:var(--por-ink);font-size:11.5px;font-weight:600;letter-spacing:.01em;line-height:1.3;white-space:nowrap;pointer-events:none;transition:opacity .35s ease}
+.cmp-hint i{font-style:normal;color:var(--gold-l)}
+.cmp-stage.used .cmp-hint{opacity:0}
+@media (prefers-reduced-motion:no-preference){.cmp-hint i{animation:cmpNudge 1.9s ease-in-out infinite}}
+@keyframes cmpNudge{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
+
+.cmp-info{padding:15px 14px 14px;display:flex;flex-direction:column}
+.cmp-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cmp-row h3{font-size:clamp(21px,5.4vw,24px);line-height:1.25;letter-spacing:-.025em}
+.cmp-price{font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cmp-desc{margin-top:6px;font-size:13.5px;line-height:1.62;color:var(--sub);min-height:4.86em}
+.cmp-style{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.4}
+.cmp-style span{color:var(--gold-d);font-weight:600;letter-spacing:.06em;font-size:11px;margin-right:7px}
+.cmp-style b{color:var(--ink);font-weight:600}
+.cmp-act{display:flex;align-items:center;gap:12px;margin-top:12px}
+.cmp-mem{display:flex;flex-direction:column;gap:1px;line-height:1.25;flex:none}
+.cmp-mem small{font-size:10.5px;letter-spacing:.06em;color:var(--mute);font-weight:600}
+.cmp-mem b{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--gold-d);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.cmp-cta{flex:1;min-height:48px;font-size:15px;padding:0 14px}
+.cmp-note{display:flex;gap:7px;align-items:flex-start;padding:10px 14px 11px;border-top:1px solid var(--line);background:#FCFAF5;font-size:11.5px;line-height:1.5;color:var(--mute);letter-spacing:.01em}
+.cmp-note::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none;margin-top:5px}
 .hero-foot{padding-top:8px}
 .hero-foot .lead{margin-bottom:0}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-top:26px}
@@ -182,8 +226,8 @@ html.gl-on .stage-fallback{opacity:0;visibility:hidden;transition:opacity .8s ea
 .fx .hero.on .hero-h .hl:nth-child(1)>span{transition-delay:.1s}
 .fx .hero.on .hero-h .hl:nth-child(2)>span{transition-delay:.22s}
 .fx .hero.on .hero-h .hl>span{transform:none}
-.fx .hero-stage{opacity:0;transform:scale(.962);transition:opacity 1.2s ease .12s,transform 1.5s cubic-bezier(.22,.72,.12,1) .12s}
-.fx .hero.on .hero-stage{opacity:1;transform:none}
+.fx .hero-compare{opacity:0;transform:translateY(18px) scale(.985);transition:opacity 1s ease .14s,transform 1.25s cubic-bezier(.22,.72,.12,1) .14s}
+.fx .hero.on .hero-compare{opacity:1;transform:none}
 .fx .hero-foot>*{opacity:0;transform:translateY(14px);transition:opacity .85s ease,transform .85s ease}
 .fx .hero.on .hero-foot>*{opacity:1;transform:none}
 .fx .hero.on .hero-foot>.lead{transition-delay:.4s}
@@ -427,6 +471,7 @@ footer{background:var(--porcelain);border-top:1px solid var(--ink);color:var(--s
   .foot-grid{grid-template-columns:1.5fr 1.2fr .9fr;gap:40px}
   .route{padding:34px}
   .hero-grid{padding-top:30px}
+  .hero-compare{max-width:640px}
 }
 @media (min-width:901px){
   :root{--head:82px}
@@ -438,7 +483,16 @@ footer{background:var(--porcelain);border-top:1px solid var(--ink);color:var(--s
   .hero-grid{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);column-gap:44px;grid-template-rows:auto 1fr;padding-top:34px;padding-bottom:44px;align-items:start}
   .hero-h{grid-column:1;grid-row:1;font-size:clamp(46px,4.4vw,64px)}
   .hero-foot{grid-column:1;grid-row:2;padding-top:26px}
-  .hero-stage{grid-column:2;grid-row:1 / span 2;max-width:none;align-self:center;margin:0}
+  .hero-compare{grid-column:2;grid-row:1 / span 2;align-self:start;margin:0;max-width:none}
+  .cmp-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cmp-tab{border-top:0;border-left:1px solid var(--line);padding:10px 10px 11px}
+  .cmp-tab:nth-child(1){border-left:0}
+  .cmp-tab:nth-child(odd){border-left:1px solid var(--line)}
+  .cmp-tab:nth-child(1){border-left:0}
+  .cmp-tn{font-size:12.5px;letter-spacing:-.03em;white-space:normal}
+  .cmp-info{padding:18px 20px 16px}
+  .cmp-desc{min-height:3.3em}
+  .cmp-note{padding:11px 20px 12px}
   .stats{grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:0}
   .stat{padding:15px 0 4px 20px;border-left:1px solid var(--line)}
   .stat:nth-child(n+3){border-top:0}
@@ -460,10 +514,10 @@ footer{background:var(--porcelain);border-top:1px solid var(--ink);color:var(--s
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .fx .rv,.fx .hero-topline,.fx .hero-stage,.fx .hero-foot>*,.fx .hero-index{opacity:1!important;transform:none!important;transition:none!important;clip-path:none!important}
+  .fx .rv,.fx .hero-topline,.fx .hero-compare,.fx .hero-foot>*,.fx .hero-index{opacity:1!important;transform:none!important;transition:none!important;clip-path:none!important}
   .fx .hero-h .hl>span{transform:none!important;transition:none!important}
-  .orb-ring{animation:none!important}
-  .orb{transform:none!important}
+  .cmp-stage.anim .cmp-after,.cmp-stage.anim .cmp-divider{transition:none!important}
+  .cmp-hint i{animation:none!important}
   *{animation-duration:.001ms!important;animation-iteration-count:1!important}
   .js .panel-box .pn{transition:none!important;transform:none!important}
 }
@@ -538,18 +592,182 @@ footer{background:var(--porcelain);border-top:1px solid var(--ink);color:var(--s
       <span class="hl"><span>화장을 하지 않아도,</span></span>
       <span class="hl"><span class="em">눈매는 또렷하게.</span></span>
     </h1>
-    <div class="hero-stage" id="stage" aria-hidden="true">
-      <div class="stage-fallback">
-        <div class="orb">
-          <span class="orb-orbit"></span>
-          <span class="orb-ring"></span>
-          <span class="orb-lens"></span>
-          <span class="orb-pearl p1"></span>
-          <span class="orb-pearl p2"></span>
+    <section class="hero-compare" id="cmp" aria-label="컬 비교 체험">
+      <div class="cmp-head">
+        <span class="cmp-kicker">컬 비교 체험</span>
+        <span class="cmp-idx num" id="cmpIdx">01 / 04</span>
+      </div>
+      <div class="cmp-tabs" role="radiogroup" aria-label="체험할 시술 선택">
+        <button class="cmp-tab" type="button" role="radio" aria-checked="true" tabindex="0" data-treat="dew">
+          <span class="cmp-trow"><span class="cmp-tno num">01</span><span class="cmp-tp num">35,000원</span></span>
+          <span class="cmp-tn">노글루 수분펌</span>
+        </button>
+        <button class="cmp-tab" type="button" role="radio" aria-checked="false" tabindex="-1" data-treat="ink">
+          <span class="cmp-trow"><span class="cmp-tno num">02</span><span class="cmp-tp num">40,000원</span></span>
+          <span class="cmp-tn">블랙마스카라펌</span>
+        </button>
+        <button class="cmp-tab" type="button" role="radio" aria-checked="false" tabindex="-1" data-treat="keratin">
+          <span class="cmp-trow"><span class="cmp-tno num">03</span><span class="cmp-tp num">40,000원</span></span>
+          <span class="cmp-tn">스런케라틴펌</span>
+        </button>
+        <button class="cmp-tab" type="button" role="radio" aria-checked="false" tabindex="-1" data-treat="premium">
+          <span class="cmp-trow"><span class="cmp-tno num">04</span><span class="cmp-tp num">45,000원</span></span>
+          <span class="cmp-tn">프리미엄 블랙틴팅</span>
+        </button>
+      </div>
+      <div class="cmp-stage" id="cmpStage" data-treat="dew" style="--pos:50">
+        <div class="cmp-art cmp-before" aria-hidden="true"><svg viewBox="28 34 584 338" preserveAspectRatio="xMidYMid slice" role="img" aria-label="시술 전 자연 눈매 스타일 시뮬레이션">
+
+<defs>
+  <linearGradient id="bskin" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBF6ED"/>
+    <stop offset=".52" stop-color="#F4E9D8"/>
+    <stop offset="1" stop-color="#E7D5BC"/>
+  </linearGradient>
+  <radialGradient id="bglow" cx=".28" cy=".18" r=".72">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".78"/>
+    <stop offset=".55" stop-color="#FFFFFF" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="bcheek" cx=".82" cy=".96" r=".72">
+    <stop offset="0" stop-color="#C8A57C" stop-opacity=".5"/>
+    <stop offset=".55" stop-color="#D5B690" stop-opacity=".2"/>
+    <stop offset="1" stop-color="#D5B690" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="bbrowG" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#4E3B2B" stop-opacity=".28"/>
+    <stop offset=".22" stop-color="#4E3B2B" stop-opacity=".78"/>
+    <stop offset=".72" stop-color="#4E3B2B" stop-opacity=".8"/>
+    <stop offset="1" stop-color="#4E3B2B" stop-opacity=".32"/>
+  </linearGradient>
+  <linearGradient id="blidShade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#8A6A49" stop-opacity="0"/>
+    <stop offset="1" stop-color="#8A6A49" stop-opacity=".30"/>
+  </linearGradient>
+  <radialGradient id="beyeGlow" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="bsoft1" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur stdDeviation="1.1"/>
+  </filter>
+  <filter id="bsoft3" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur stdDeviation="3.2"/>
+  </filter>
+  <filter id="bgrain">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .2  0 0 0 .55 0"/>
+    <feComposite operator="in" in2="SourceGraphic"/>
+  </filter>
+  <clipPath id="bframe"><rect x="0" y="0" width="640" height="400" rx="2"/></clipPath>
+</defs>
+
+<g clip-path="url(#bframe)">
+
+  <rect width="640" height="400" fill="url(#bskin)"/>
+  <rect width="640" height="400" fill="url(#bglow)"/>
+  <rect width="640" height="400" fill="url(#bcheek)"/>
+  <!-- 눈썹 -->
+  <path d="M 58 92 C 196 34, 464 28, 622 84 C 600 70, 560 60, 520 56 C 380 42, 220 52, 78 98 Z" fill="url(#bbrowG)"/>
+  <path d="M 76 96 C 214 42, 462 36, 606 82" fill="none" stroke="#3F2F22" stroke-width="3.4" stroke-linecap="round" opacity=".55" filter="url(#bsoft1)"/>
+  <!-- 눈꺼풀 주름 -->
+  <path d="M 96 206 C 214 130, 444 128, 588 184" fill="none" stroke="#A9835C" stroke-width="2.6" stroke-linecap="round" opacity=".42" filter="url(#bsoft1)"/>
+  <!-- 눈두덩 하이라이트 -->
+  <ellipse cx="316" cy="212" rx="205" ry="46" fill="url(#beyeGlow)" opacity=".6"/>
+  <!-- 처진 아랫눈꺼풀 라인 -->
+  <path d="M 122 286 C 270 338, 438 330, 560 252" fill="none" stroke="#C09A74" stroke-width="1.8" stroke-linecap="round" opacity=".5"/>
+
+  <path d="M58.0 246.0 L72.5 252.2 L87.9 258.0 L103.9 263.3 L120.6 268.1 L138.0 272.5 L155.9 276.4 L174.3 279.8 L193.3 282.6 L212.6 284.9 L232.3 286.7 L252.3 287.9 L272.6 288.5 L293.1 288.6 L313.8 288.0 L334.5 286.8 L355.4 285.0 L376.2 282.6 L397.1 279.5 L417.8 275.8 L438.4 271.4 L458.8 266.2 L478.9 260.4 L498.8 253.9 L518.3 246.6 L537.5 238.6 L556.2 229.9 L574.4 220.3 L592.0 210.0" fill="none" stroke="#4A382A" stroke-width="2.3" stroke-linecap="round" opacity=".78"/>
+  <g id="cmpB"></g>
+  <rect width="640" height="400" filter="url(#bgrain)" opacity=".16"/>
+</g>
+</svg></div>
+        <div class="cmp-art cmp-after" aria-hidden="true"><svg viewBox="28 34 584 338" preserveAspectRatio="xMidYMid slice" role="img" aria-label="시술 후 눈매 스타일 시뮬레이션">
+
+<defs>
+  <linearGradient id="askin" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBF6ED"/>
+    <stop offset=".52" stop-color="#F4E9D8"/>
+    <stop offset="1" stop-color="#E7D5BC"/>
+  </linearGradient>
+  <radialGradient id="aglow" cx=".28" cy=".18" r=".72">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".78"/>
+    <stop offset=".55" stop-color="#FFFFFF" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="acheek" cx=".82" cy=".96" r=".72">
+    <stop offset="0" stop-color="#C8A57C" stop-opacity=".5"/>
+    <stop offset=".55" stop-color="#D5B690" stop-opacity=".2"/>
+    <stop offset="1" stop-color="#D5B690" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="abrowG" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#4E3B2B" stop-opacity=".28"/>
+    <stop offset=".22" stop-color="#4E3B2B" stop-opacity=".78"/>
+    <stop offset=".72" stop-color="#4E3B2B" stop-opacity=".8"/>
+    <stop offset="1" stop-color="#4E3B2B" stop-opacity=".32"/>
+  </linearGradient>
+  <linearGradient id="alidShade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#8A6A49" stop-opacity="0"/>
+    <stop offset="1" stop-color="#8A6A49" stop-opacity=".30"/>
+  </linearGradient>
+  <radialGradient id="aeyeGlow" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="asoft1" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur stdDeviation="1.1"/>
+  </filter>
+  <filter id="asoft3" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur stdDeviation="3.2"/>
+  </filter>
+  <filter id="agrain">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .2  0 0 0 .55 0"/>
+    <feComposite operator="in" in2="SourceGraphic"/>
+  </filter>
+  <clipPath id="aframe"><rect x="0" y="0" width="640" height="400" rx="2"/></clipPath>
+</defs>
+
+<g clip-path="url(#aframe)">
+
+  <rect width="640" height="400" fill="url(#askin)"/>
+  <rect width="640" height="400" fill="url(#aglow)"/>
+  <rect width="640" height="400" fill="url(#acheek)"/>
+  <!-- 눈썹 -->
+  <path d="M 58 92 C 196 34, 464 28, 622 84 C 600 70, 560 60, 520 56 C 380 42, 220 52, 78 98 Z" fill="url(#abrowG)"/>
+  <path d="M 76 96 C 214 42, 462 36, 606 82" fill="none" stroke="#3F2F22" stroke-width="3.4" stroke-linecap="round" opacity=".55" filter="url(#asoft1)"/>
+  <!-- 눈꺼풀 주름 -->
+  <path d="M 96 206 C 214 130, 444 128, 588 184" fill="none" stroke="#A9835C" stroke-width="2.6" stroke-linecap="round" opacity=".42" filter="url(#asoft1)"/>
+  <!-- 눈두덩 하이라이트 -->
+  <ellipse cx="316" cy="212" rx="205" ry="46" fill="url(#aeyeGlow)" opacity=".6"/>
+  <!-- 처진 아랫눈꺼풀 라인 -->
+  <path d="M 122 286 C 270 338, 438 330, 560 252" fill="none" stroke="#C09A74" stroke-width="1.8" stroke-linecap="round" opacity=".5"/>
+
+  <path d="M 58 246 C 190 306, 430 310, 592 210 L 592 196 C 430 292, 190 288, 58 232 Z" fill="url(#alidShade)" opacity=".95"/>
+  <path d="M58.0 246.0 L72.5 252.2 L87.9 258.0 L103.9 263.3 L120.6 268.1 L138.0 272.5 L155.9 276.4 L174.3 279.8 L193.3 282.6 L212.6 284.9 L232.3 286.7 L252.3 287.9 L272.6 288.5 L293.1 288.6 L313.8 288.0 L334.5 286.8 L355.4 285.0 L376.2 282.6 L397.1 279.5 L417.8 275.8 L438.4 271.4 L458.8 266.2 L478.9 260.4 L498.8 253.9 L518.3 246.6 L537.5 238.6 L556.2 229.9 L574.4 220.3 L592.0 210.0" fill="none" stroke="#0B0908" stroke-width="4.4" stroke-linecap="round"/>
+  <g id="cmpA"></g>
+  <rect width="640" height="400" filter="url(#agrain)" opacity=".16"/>
+</g>
+</svg></div>
+        <div class="cmp-divider" aria-hidden="true"></div>
+        <button class="cmp-knob" id="cmpKnob" type="button" role="slider" aria-label="시술 전후 비교 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M9 3 L4 8 L9 13"/><path d="M15 3 L20 8 L15 13"/></svg>
+        </button>
+        <span class="cmp-tag b" aria-hidden="true"><b>BEFORE</b>시술 전</span>
+        <span class="cmp-tag a" aria-hidden="true"><b>AFTER</b><span id="cmpWord">소프트 C컬</span></span>
+        <span class="cmp-hint" aria-hidden="true"><i>&larr;</i>밀어서 전후 비교<i>&rarr;</i></span>
+      </div>
+      <div class="cmp-info">
+        <div class="cmp-row"><h3 id="cmpName">노글루 수분펌</h3><span class="cmp-price num" id="cmpPrice">35,000원</span></div>
+        <p class="cmp-desc" id="cmpDesc">글루 없이 수분으로 컬을 잡는 펌. 자연스러운 C컬과 촉촉한 결을 원할 때 잘 맞아요.</p>
+        <p class="cmp-style"><span>시술 후</span><b id="cmpStyle">자연스러운 C컬 · 촉촉한 결</b></p>
+        <div class="cmp-act">
+          <p class="cmp-mem"><small>회원권 적용 시</small><b class="num" id="cmpMem">31,500원</b></p>
+          <a class="btn btn-ink cmp-cta" href="https://m.place.naver.com/place/1750750198/home" target="_blank" rel="noopener">이 시술로 예약하기</a>
         </div>
       </div>
-      <div class="stage-cap" role="note">무드 비주얼 · 실제 시술 사진으로 교체 예정</div>
-    </div>
+      <p class="cmp-note">시술 이해를 돕기 위한 스타일 시뮬레이션 · 실제 시술 사진 교체 예정</p>
+    </section>
     <div class="hero-foot">
       <p class="lead">주엽역 5번 출구에서 도보 415m, 동부썬프라자 상가동 1동 2층. 글루 없이 결을 살리는 속눈썹펌부터 민낯을 살리는 블랙틴팅까지, 100% 예약제로 예약하신 시간에 맞춰 정성껏 시술합니다.</p>
       <div class="stats" aria-label="당근 평점 5.0, 단골 557명, 네이버 리뷰 167개, 상가 주차 2시간 무료">
@@ -927,8 +1145,7 @@ footer{background:var(--porcelain);border-top:1px solid var(--ink);color:var(--s
   var rm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var desk = matchMedia('(min-width:901px)');
   var fineQ = matchMedia('(hover:hover) and (pointer:fine)');
-  var V = window.__srun = window.__srun || {webgl:false, frames:0, canvas:null, reason:'pending', atropos:0};
-  var HI = window.__heroIn = window.__heroIn || {x:0, y:0, s:0};
+  var V = window.__srun = window.__srun || {atropos:0};
 
   // 드로어
   var dr = document.getElementById('drawer'), bg = document.getElementById('burger');
@@ -1072,28 +1289,204 @@ footer{background:var(--porcelain);border-top:1px solid var(--ink);color:var(--s
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhance); else enhance();
 
-  // 히어로 마우스/스크롤 패럴랙스 (WebGL·CSS 폴백 공용)
-  var hero = document.getElementById('hero');
-  var tx = 0, ty = 0, cx = 0, cy = 0, run = false;
-  function loop(){
-    cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
-    HI.x = cx; HI.y = cy;
-    hero.style.setProperty('--px', cx.toFixed(3)); hero.style.setProperty('--py', cy.toFixed(3));
-    if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) requestAnimationFrame(loop); else run = false;
-  }
-  function kick(){ if (!run) { run = true; requestAnimationFrame(loop); } }
-  if (fineQ.matches && hero) {
-    hero.addEventListener('pointermove', function(e){
-      var r = hero.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width - 0.5) * 2; ty = ((e.clientY - r.top) / r.height - 0.5) * 2; kick();
-    }, {passive:true});
-    hero.addEventListener('pointerleave', function(){ tx = 0; ty = 0; kick(); }, {passive:true});
-  }
-  addEventListener('scroll', function(){
-    if (!hero) return;
-    var rr = hero.getBoundingClientRect();
-    HI.s = Math.max(0, Math.min(1, -rr.top / Math.max(1, rr.height)));
-  }, {passive:true});
+  // ── v3: 컬 비교 체험기 (Before/After 드래그 + 시술 4종 전환) ──
+  (function(){
+    var stage = document.getElementById('cmpStage');
+    if (!stage) return;
+    var afterG = document.getElementById('cmpA'), beforeG = document.getElementById('cmpB');
+    var knob = document.getElementById('cmpKnob');
+    var tabs = [].slice.call(document.querySelectorAll('.cmp-tab'));
+    var DATA = {
+      dew: {name:'노글루 수분펌', price:'35,000원', mem:'31,500원', word:'소프트 C컬',
+        desc:'글루 없이 수분으로 컬을 잡는 펌. 자연스러운 C컬과 촉촉한 결을 원할 때 잘 맞아요.',
+        style:'자연스러운 C컬 · 촉촉한 결'},
+      ink: {name:'블랙마스카라펌', price:'40,000원', mem:'36,000원', word:'마스카라 결',
+        desc:'블랙 틴팅을 더해 마스카라를 바른 듯 또렷한 눈매. 힘 있는 눈매를 좋아하신다면 이 시술부터 보세요.',
+        style:'마스카라 효과 · 또렷한 눈매'},
+      keratin: {name:'스런케라틴펌', price:'40,000원', mem:'36,000원', word:'딥 C컬',
+        desc:'케라틴 케어를 더한 펌. 손상된 모질이나 유지력이 고민일 때 잘 맞아요.',
+        style:'케라틴 케어 · 탄탄한 컬'},
+      premium: {name:'프리미엄 블랙틴팅', price:'45,000원', mem:'40,500원', word:'블랙 틴팅',
+        desc:'민낯에도 선명한 눈매를 남기는 프리미엄 블랙틴팅. 화장을 최소화하고 싶은 날에 잘 맞아요.',
+        style:'선명한 블랙 · 민낯 눈매'}
+    };
+
+    // 스타일 시뮬레이션용 절차적 속눈썹 (실제 고객 사진이 아님을 하단에 명시)
+    var LP = [[58,246],[190,306],[430,310],[592,210]];   // 윗 속눈썹 라인
+    var LL = [[118,284],[270,338],[438,328],[560,250]];  // 아랫 속눈썹 라인
+    function cubic(p, t){
+      var mt = 1 - t, a = mt*mt*mt, b = 3*mt*mt*t, c = 3*mt*t*t, d = t*t*t;
+      return [a*p[0][0]+b*p[1][0]+c*p[2][0]+d*p[3][0], a*p[0][1]+b*p[1][1]+c*p[2][1]+d*p[3][1]];
+    }
+    function rng(seed){
+      return function(){
+        seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+        var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+    // 루트 R에서 a(위=0°, 시계방향 +) 방향으로 뻗는 C컬 속눈썹 한 올의 패스.
+    // bow>0 이면 바깥쪽으로 휘고, 루트 굵기 w0에서 팁으로 갈수록 가늘어진다.
+    function lash(R, L, ang, bow, w0, nseg){
+      var a = ang*Math.PI/180, dx = Math.sin(a), dy = -Math.cos(a), px = -dy, py = dx;
+      var p1x = R[0]+dx*L*0.56+px*L*bow, p1y = R[1]+dy*L*0.56+py*L*bow;
+      var p2x = R[0]+dx*L*0.94, p2y = R[1]+dy*L*0.94;
+      var left = [], right = [], mid = [], i, s, mt, x, y, tx, ty, tl, nx, ny, w;
+      for (i = 0; i <= nseg; i++){
+        s = i/nseg; mt = 1-s;
+        x = mt*mt*R[0] + 2*mt*s*p1x + s*s*p2x;
+        y = mt*mt*R[1] + 2*mt*s*p1y + s*s*p2y;
+        tx = 2*mt*(p1x-R[0]) + 2*s*(p2x-p1x);
+        ty = 2*mt*(p1y-R[1]) + 2*s*(p2y-p1y);
+        tl = Math.sqrt(tx*tx+ty*ty) || 1; nx = -ty/tl; ny = tx/tl;
+        w = w0*Math.pow(1-s, 0.78)*(0.86 + 0.14*Math.sin(Math.PI*Math.min(1, s*2.2)));
+        left.push([x+nx*w/2, y+ny*w/2]); right.push([x-nx*w/2, y-ny*w/2]);
+        mid.push({x:x, y:y, nx:nx, ny:ny, w:w, s:s});
+      }
+      var d = 'M';
+      for (i = 0; i < left.length; i++) d += (i ? ' L' : '') + left[i][0].toFixed(2) + ' ' + left[i][1].toFixed(2);
+      for (i = right.length-2; i >= 0; i--) d += ' L' + right[i][0].toFixed(2) + ' ' + right[i][1].toFixed(2);
+      return [d + ' Z', mid];
+    }
+    function fan(t){ return -26 + 56*t; }
+    function boost(t){ return 0.66 + 0.56*Math.sin(Math.PI*Math.pow(Math.min(1, t*1.06), 0.92)) + 0.12*t; }
+    function upper(cfg, seed){
+      var r = rng(seed), out = [], gloss = [], i, t, R, prof, L, ang, bow, w0, op, res, gp;
+      for (i = 0; i < cfg.n; i++){
+        t = (i + 0.5)/cfg.n + (r()-0.5)*2*cfg.jt; t = Math.min(0.995, Math.max(0.005, t));
+        R = cubic(LP, t); prof = boost(t);
+        L = cfg.len*prof*(1 + (r()-0.5)*2*cfg.jl);
+        ang = cfg.ang(t) + (r()-0.5)*2*cfg.ja;
+        bow = cfg.bow + (r()-0.5)*0.04;
+        w0 = cfg.w*(0.86 + 0.2*Math.sin(Math.PI*t))*(0.9 + r()*0.22);
+        op = cfg.op0 + cfg.op1*r();
+        res = lash(R, L, ang, bow, w0, 9);
+        out.push('<path d="'+res[0]+'" fill="'+cfg.col+'" opacity="'+op.toFixed(2)+'"/>');
+        if (cfg.gloss && i % 2 === 0){
+          gp = res[1].filter(function(p){ return p.s >= 0.2 && p.s <= 0.82; });
+          if (gp.length > 1){
+            gloss.push('<path d="M' + gp.map(function(p){
+              return (p.x - p.nx*p.w*0.2).toFixed(1) + ' ' + (p.y - p.ny*p.w*0.2).toFixed(1);
+            }).join(' L') + '" fill="none" stroke="#FFF6E4" stroke-width="' + Math.max(0.55, w0*0.26).toFixed(2) + '" stroke-linecap="round" opacity=".5"/>');
+          }
+        }
+      }
+      return out.join('') + gloss.join('');
+    }
+    function lower(n, seed, mul, col, op, w0){
+      var r = rng(seed), out = [], i, t, R, L, ang;
+      for (i = 0; i < n; i++){
+        t = (i + 0.5)/n + (r()-0.5)*0.024; t = Math.min(0.99, Math.max(0.01, t));
+        R = cubic(LL, t);
+        L = (8.5 + 5.5*Math.sin(Math.PI*t))*mul*(0.8 + r()*0.4);
+        ang = 180 + (-14 + 26*t) + (r()-0.5)*14;
+        out.push('<path d="'+lash(R, L, ang, 0.07, w0*(0.85 + r()*0.3), 5)[0]+'" fill="'+col+'" opacity="'+op+'"/>');
+      }
+      return out.join('');
+    }
+    var CFG = {
+      dew:     {n:40, len:50.16, bow:0.22, w:1.95, col:'#231A12', gloss:true,  jt:0.004, jl:0.15, ja:4.2, op0:0.90, op1:0.10, ang:fan, low:[22, 1.05, '#3A2C20', 0.58, 1.08]},
+      ink:     {n:54, len:58.96, bow:0.42, w:3.15, col:'#070606', gloss:false, jt:0.004, jl:0.10, ja:2.8, op0:0.92, op1:0.08, ang:fan, low:[22, 1.14, '#1D1611', 0.76, 1.08]},
+      keratin: {n:46, len:56.76, bow:0.48, w:2.35, col:'#1A130D', gloss:true,  jt:0.004, jl:0.11, ja:3.0, op0:0.90, op1:0.10, ang:fan, low:[22, 1.08, '#2E2219', 0.64, 1.08]},
+      premium: {n:50, len:60.72, bow:0.34, w:2.85, col:'#050505', gloss:false, jt:0.004, jl:0.09, ja:2.4, op0:0.94, op1:0.06, ang:fan, low:[22, 1.18, '#120E0B', 0.84, 1.08]}
+    };
+    var BEFORE = {n:44, len:34.0, bow:0.10, w:1.52, col:'#5A4635', gloss:false, jt:0.006, jl:0.17, ja:8.0, op0:0.56, op1:0.18,
+      ang:function(t){ return 180 + fan(t)*0.52; }};
+    function seedOf(k){ var n = 0, i; for (i = 0; i < k.length; i++) n += k.charCodeAt(i); return n; }
+    function renderAfter(key){
+      var c = CFG[key], sd = 100 + seedOf(key);
+      return upper(c, sd) + lower(c.low[0], sd + 7, c.low[1], c.low[2], c.low[3], c.low[4]);
+    }
+    if (beforeG) beforeG.innerHTML = upper(BEFORE, 11) + lower(20, 11, 0.92, '#6B5644', 0.44, 1.0);
+
+    var pos = 50, cur = 'dew', animT = 0, dragging = false;
+    var S = window.__srun = window.__srun || {};
+    S.cmp = {treat: cur, pos: pos, ready: false};
+
+    function applyPos(v, animate){
+      pos = Math.max(0, Math.min(100, v));
+      stage.classList.toggle('anim', !!animate);
+      clearTimeout(animT);
+      if (animate) animT = setTimeout(function(){ stage.classList.remove('anim'); }, 720);
+      stage.style.setProperty('--pos', pos.toFixed(1));
+      knob.setAttribute('aria-valuenow', String(Math.round(pos)));
+      S.cmp.pos = Math.round(pos);
+    }
+    function reveal(to){
+      if (rm) { applyPos(to, false); return; }
+      applyPos(94, false);
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ applyPos(to, true); }); });
+    }
+    function select(key, sweep){
+      var d = DATA[key]; if (!d) return;
+      var changed = key !== cur, activeIdx = 0;
+      cur = key;
+      tabs.forEach(function(b, i){
+        var on = b.getAttribute('data-treat') === key;
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+        if (on) activeIdx = i;
+      });
+      stage.setAttribute('data-treat', key);
+      afterG.innerHTML = renderAfter(key);
+      document.getElementById('cmpName').textContent = d.name;
+      document.getElementById('cmpPrice').textContent = d.price;
+      document.getElementById('cmpMem').textContent = d.mem;
+      document.getElementById('cmpDesc').textContent = d.desc;
+      document.getElementById('cmpStyle').textContent = d.style;
+      document.getElementById('cmpWord').textContent = d.word;
+      document.getElementById('cmpIdx').textContent = '0' + (activeIdx + 1) + ' / 04';
+      S.cmp.treat = key;
+      if (sweep && changed && !rm){ stage.classList.add('used'); reveal(44); }
+    }
+
+    function pctFromX(clientX){
+      var r = stage.getBoundingClientRect();
+      return r.width ? (clientX - r.left)/r.width*100 : pos;
+    }
+    stage.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragging = true; stage.classList.add('used');
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      applyPos(pctFromX(e.clientX), false);
+    });
+    stage.addEventListener('pointermove', function(e){
+      if (!dragging) return;
+      applyPos(pctFromX(e.clientX), false);
+    });
+    function stopDrag(e){
+      if (!dragging) return;
+      dragging = false;
+      try { stage.releasePointerCapture(e.pointerId); } catch (err) {}
+    }
+    stage.addEventListener('pointerup', stopDrag);
+    stage.addEventListener('pointercancel', stopDrag);
+    knob.addEventListener('keydown', function(e){
+      var k = e.key, d = 0;
+      if (k === 'ArrowLeft' || k === 'ArrowDown') d = -4;
+      else if (k === 'ArrowRight' || k === 'ArrowUp') d = 4;
+      else if (k === 'Home') d = -pos - 1;
+      else if (k === 'End') d = 101;
+      else if (k === 'PageUp') d = 12;
+      else if (k === 'PageDown') d = -12;
+      if (d){ e.preventDefault(); stage.classList.add('used'); applyPos(pos + d, false); }
+    });
+    tabs.forEach(function(b, i){
+      b.addEventListener('click', function(){ select(b.getAttribute('data-treat'), true); });
+      b.addEventListener('keydown', function(e){
+        var k = e.key, j = -1;
+        if (k === 'ArrowRight' || k === 'ArrowDown') j = (i + 1) % tabs.length;
+        else if (k === 'ArrowLeft' || k === 'ArrowUp') j = (i - 1 + tabs.length) % tabs.length;
+        else if (k === 'Home') j = 0; else if (k === 'End') j = tabs.length - 1;
+        if (j > -1){ e.preventDefault(); select(tabs[j].getAttribute('data-treat'), true); tabs[j].focus(); }
+      });
+    });
+    select('dew', false);
+    applyPos(50, false);
+    S.cmp.ready = true;
+  })();
+
 
   if (!('IntersectionObserver' in window)) return;
   var heroEl = document.getElementById('hero');
@@ -1131,316 +1524,5 @@ footer{background:var(--porcelain);border-top:1px solid var(--ink);color:var(--s
 })();
 </script>
 
-<script type="module">
-// 히어로 3D 글래스·샴페인 크리스탈 오브제 (Three.js MeshPhysicalMaterial)
-// 저전력·reduced-motion·WebGL 실패·과도한 프레임 저하 시 우아한 CSS 글래스 폴백 유지
-const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js';
-const V = window.__srun || (window.__srun = {webgl:false, frames:0, canvas:null, reason:'pending'});
-const HI = window.__heroIn || (window.__heroIn = {x:0, y:0, s:0});
-const stage = document.getElementById('stage');
-const rootEl = document.documentElement;
-const rmq = matchMedia('(prefers-reduced-motion: reduce)');
-let THREE = null, st = null, booting = false;
-const why = (r) => { V.webgl = false; V.reason = r; };
-
-async function boot(){
-  if (st || booting) return;
-  if (!stage) return why('no-stage');
-  if (rmq.matches) return why('reduced-motion');
-  const conn = navigator.connection;
-  if (conn && conn.saveData) return why('save-data');
-  if ((navigator.hardwareConcurrency || 4) <= 1) return why('low-cpu');
-  try {
-    const probe = document.createElement('canvas');
-    const pctx = probe.getContext('webgl2') || probe.getContext('webgl');
-    if (!pctx) return why('webgl-unavailable');
-    const lose = pctx.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
-  } catch (e) { return why('webgl-unavailable'); }
-  booting = true;
-  try {
-    if (!THREE) {
-      try { THREE = await import(THREE_URL); }
-      catch (e) { return why('three-load-failed'); }
-    }
-    if (rmq.matches) return why('reduced-motion');
-    init();
-  } finally { booting = false; }
-}
-
-function makeEnvTexture(){
-  const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
-  const x = c.getContext('2d');
-  const g = x.createLinearGradient(0, 0, 0, 512);
-  g.addColorStop(0, '#FFFDF8'); g.addColorStop(.36, '#F5ECDD'); g.addColorStop(.5, '#DCCBB0');
-  g.addColorStop(.57, '#8F7C63'); g.addColorStop(1, '#3A3128');
-  x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
-  const blob = (cx, cy, rx, ry, col, a) => {
-    x.save(); x.translate(cx, cy); x.scale(rx, ry);
-    const rg = x.createRadialGradient(0, 0, 0, 0, 0, 1);
-    rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(255,255,255,0)');
-    x.globalAlpha = a; x.fillStyle = rg; x.beginPath(); x.arc(0, 0, 1, 0, Math.PI * 2); x.fill(); x.restore();
-  };
-  // 스튜디오 소프트박스 (흰 하이라이트)
-  blob(250, 120, 260, 120, '#FFFFFF', 1);
-  blob(760, 150, 95, 220, '#FFFFFF', 1);
-  blob(520, 70, 170, 66, '#FFFFFF', .95);
-  // 샴페인 반사광
-  blob(470, 310, 300, 80, '#EDD2A2', .6);
-  blob(900, 300, 180, 90, '#F5E2C4', .55);
-  // 바닥 어두운 밴드 · 어두운 측면 (글래스 대비 강화)
-  x.fillStyle = 'rgba(40,32,24,.55)'; x.fillRect(0, 330, 1024, 44);
-  x.fillStyle = 'rgba(58,48,37,.42)'; x.fillRect(0, 210, 120, 130);
-  x.fillStyle = 'rgba(58,48,37,.35)'; x.fillRect(910, 230, 114, 110);
-  return c;
-}
-
-function makeBackdropTexture(){
-  const s = 1024;
-  const c = document.createElement('canvas'); c.width = s; c.height = s;
-  const x = c.getContext('2d');
-  x.fillStyle = '#FAF7F2'; x.fillRect(0, 0, s, s);
-  // 가장자리(#FAF7F2)로 완전히 잠기는 중앙 샴페인 광
-  // 플레인(8×8)에서 보이는 창은 이미지 반지름의 약 0.82배 → 그 안에서 #FAF7F2 로 완전히 잠겨야 이음새가 없다
-  const rg = x.createRadialGradient(s * .5, s * .47, 0, s * .5, s * .47, s * .5);
-  rg.addColorStop(0, '#F3E7D4'); rg.addColorStop(.36, '#F7EFE2'); rg.addColorStop(.7, '#FAF7F2'); rg.addColorStop(1, '#FAF7F2');
-  x.fillStyle = rg; x.fillRect(0, 0, s, s);
-  // 바닥 소프트 섀도
-  x.save(); x.translate(s * .5, s * .77); x.scale(1, .17);
-  const sg = x.createRadialGradient(0, 0, 0, 0, 0, s * .3);
-  sg.addColorStop(0, 'rgba(92,74,51,.30)'); sg.addColorStop(.55, 'rgba(92,74,51,.10)'); sg.addColorStop(1, 'rgba(92,74,51,0)');
-  x.fillStyle = sg; x.beginPath(); x.arc(0, 0, s * .3, 0, Math.PI * 2); x.fill(); x.restore();
-  return c;
-}
-
-function init(){
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, powerPreference:'high-performance'});
-    if (!renderer.getContext()) throw new Error('no-context');
-  } catch (e) { return why('webgl-failed'); }
-
-  const gl = renderer.getContext();
-  let swiftshader = false;
-  try {
-    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
-    const rn = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : '';
-    swiftshader = /swiftshader|llvmpipe|software/i.test(String(rn));
-  } catch (e) {}
-
-  const coarse = matchMedia('(pointer: coarse)').matches;
-  const lowPower = coarse || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2;
-  const hiSeg = !lowPower;
-
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1.35 : 1.75));
-  renderer.setClearColor(0xFAF7F2, 1);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.toneMappingExposure = 1.0;
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
-  camera.position.set(0, 0.12, 8.1);
-  camera.lookAt(0, 0, 0);
-
-  // 환경맵 (프로시저럴 스튜디오)
-  const envSrc = new THREE.CanvasTexture(makeEnvTexture());
-  envSrc.mapping = THREE.EquirectangularReflectionMapping;
-  envSrc.colorSpace = THREE.SRGBColorSpace;
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envRT = pmrem.fromEquirectangular(envSrc);
-  scene.environment = envRT.texture;
-  envSrc.dispose(); pmrem.dispose();
-
-  // 배경 플레인 (페이지 배경 #FAF7F2 와 이음새 없음)
-  const bgTex = new THREE.CanvasTexture(makeBackdropTexture());
-  bgTex.colorSpace = THREE.SRGBColorSpace;
-  const backdrop = new THREE.Mesh(
-    new THREE.PlaneGeometry(8, 8),
-    new THREE.MeshBasicMaterial({map: bgTex, toneMapped: false, depthWrite: false})
-  );
-  backdrop.position.z = -4.2;
-  scene.add(backdrop);
-
-  // 조명
-  const key = new THREE.DirectionalLight(0xfff3df, 2.1); key.position.set(3.5, 4.5, 5); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffffff, 1.1); rim.position.set(-4, 2.5, -3); scene.add(rim);
-  const warm = new THREE.PointLight(0xE9CFA3, 14, 14, 2); warm.position.set(-2.4, -1.4, 3); scene.add(warm);
-
-  // 재질
-  const glassA = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, metalness: 0, roughness: 0.04,
-    transmission: 1, thickness: 1.35, ior: 1.5,
-    attenuationColor: new THREE.Color(0xEEDBB9), attenuationDistance: 3.6,
-    clearcoat: 1, clearcoatRoughness: 0.04,
-    iridescence: 0.18, iridescenceIOR: 1.3, iridescenceThicknessRange: [120, 420],
-    dispersion: 3.0, envMapIntensity: 1.45, specularIntensity: 1
-  });
-  const glassB = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, metalness: 0, roughness: 0.03,
-    transmission: 1, thickness: 0.9, ior: 1.52,
-    attenuationColor: new THREE.Color(0xF4E5CC), attenuationDistance: 3.2,
-    clearcoat: 1, clearcoatRoughness: 0.03,
-    dispersion: 3.6, envMapIntensity: 1.5
-  });
-  const lensMat = new THREE.MeshPhysicalMaterial({
-    color: 0xFFFBF4, metalness: 0, roughness: 0.03,
-    transmission: 1, thickness: 0.6, ior: 1.5,
-    attenuationColor: new THREE.Color(0xF4E4CC), attenuationDistance: 2.6,
-    clearcoat: 1, clearcoatRoughness: 0.03,
-    dispersion: 4.0, envMapIntensity: 1.5
-  });
-  const pearlMat = new THREE.MeshPhysicalMaterial({
-    color: 0xEAD8BB, metalness: 0.38, roughness: 0.2,
-    clearcoat: 1, clearcoatRoughness: 0.1,
-    sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color(0xFFF4E0),
-    envMapIntensity: 1.15
-  });
-  const goldMat = new THREE.MeshStandardMaterial({ color: 0xB89668, metalness: 1, roughness: 0.24, envMapIntensity: 1.2 });
-
-  // 조각 구성
-  const root = new THREE.Group();
-  root.rotation.z = -0.08;
-  scene.add(root);
-
-  const dish = new THREE.Group();        // 기울어진 전시 접시
-  dish.rotation.x = 0.46;
-  root.add(dish);
-
-  const spin = new THREE.Group();        // 접시 법선 축 회전
-  dish.add(spin);
-
-  const ringA = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.31, hiSeg ? 56 : 36, hiSeg ? 190 : 120), glassA);
-  ringA.rotation.x = Math.PI / 2;
-  spin.add(ringA);
-
-  const ringB = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.2, hiSeg ? 44 : 30, hiSeg ? 150 : 96), glassB);
-  ringB.rotation.x = 0.42;
-  spin.add(ringB);
-
-  const lens = new THREE.Mesh(new THREE.SphereGeometry(0.4, hiSeg ? 56 : 34, hiSeg ? 40 : 26), lensMat);
-  lens.scale.set(1, 1, 0.32);
-  lens.position.set(-1.12, 0.16, 0.62);
-  lens.rotation.set(0.3, -0.5, 0.4);
-  spin.add(lens);
-
-  const pearl1 = new THREE.Mesh(new THREE.SphereGeometry(0.23, hiSeg ? 40 : 26, hiSeg ? 30 : 20), pearlMat);
-  pearl1.position.set(1.3, 0.02, 0.28);
-  spin.add(pearl1);
-
-  const pearl2 = new THREE.Mesh(new THREE.SphereGeometry(0.12, hiSeg ? 32 : 20, hiSeg ? 24 : 16), pearlMat);
-  pearl2.position.set(-0.5, 0.2, -1.18);
-  spin.add(pearl2);
-
-  const pearl3 = new THREE.Mesh(new THREE.SphereGeometry(0.075, 24, 16), pearlMat);
-  pearl3.position.set(0.82, -0.2, -1.05);
-  spin.add(pearl3);
-
-  const orbit = new THREE.Mesh(new THREE.TorusGeometry(1.66, 0.011, 10, hiSeg ? 220 : 128), goldMat);
-  orbit.rotation.x = Math.PI / 2;
-  spin.add(orbit);
-
-  stage.appendChild(renderer.domElement);
-  renderer.domElement.id = 'heroGL';
-  renderer.domElement.setAttribute('aria-hidden', 'true');
-  V.canvas = renderer.domElement;
-
-  function resize(){
-    const w = stage.clientWidth, h = stage.clientHeight;
-    if (!w || !h) return;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  }
-  resize();
-  const ro = new ResizeObserver(resize);
-  ro.observe(stage);
-
-  let visible = true, running = false, alive = true;
-  const t0 = performance.now();
-  let px = 0, py = 0, ps = 0;
-  let frameCount = 0, slowWins = 0, downgraded = false, lastNow = 0, acc = 0, accN = 0;
-
-  function frame(now){
-    if (!alive) return;
-    if (!visible || document.hidden) { running = false; return; }
-    const dt = lastNow ? (now - lastNow) : 16.7; lastNow = now;
-    const t = (now - t0) / 1000;
-    px += ((HI.x || 0) - px) * 0.055; py += ((HI.y || 0) - py) * 0.055; ps += ((HI.s || 0) - ps) * 0.06;
-
-    spin.rotation.y = t * 0.24 + px * 0.35;
-    dish.rotation.x = 0.46 + Math.sin(t * 0.21) * 0.05 + py * 0.1 - ps * 0.12;
-    root.rotation.y = px * 0.2;
-    root.rotation.x = -py * 0.13;
-    ringB.rotation.z = Math.sin(t * 0.32) * 0.12;
-    pearl1.position.y = 0.02 + Math.sin(t * 0.8) * 0.035;
-    pearl2.position.y = 0.2 + Math.sin(t * 0.9 + 1.2) * 0.04;
-    lens.rotation.z = 0.4 + Math.sin(t * 0.25) * 0.18;
-    orbit.rotation.z = t * 0.05;
-
-    try { renderer.render(scene, camera); }
-    catch (e) { teardown(); return why('render-failed'); }
-
-    V.frames++;
-    if (V.frames === 1) {
-      V.webgl = true; V.reason = 'ok';
-      rootEl.classList.add('gl-on');
-      requestAnimationFrame(() => renderer.domElement.classList.add('on'));
-    }
-
-    // 적응형 품질: 소프트웨어 렌더러(테스트 환경)가 아니면 느린 기기를 감지해 해상도 낮춤 → 폴백
-    if (!swiftshader && frameCount > 30) {
-      acc += dt; accN++;
-      if (accN >= 40) {
-        const avg = acc / accN; acc = 0; accN = 0;
-        if (avg > 30) slowWins++; else slowWins = 0;
-        if (slowWins >= 2) {
-          slowWins = 0;
-          if (!downgraded) {
-            downgraded = true;
-            renderer.setPixelRatio(1);
-            resize();
-          } else { teardown(); why('perf-fallback'); return; }
-        }
-      }
-    }
-    frameCount++;
-    requestAnimationFrame(frame);
-  }
-  function start(){ if (alive && !running && visible && !document.hidden) { running = true; lastNow = 0; requestAnimationFrame(frame); } }
-
-  const io = new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting; start(); }, {threshold: 0.01});
-  io.observe(stage);
-  const onVis = () => start();
-  document.addEventListener('visibilitychange', onVis);
-  renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); teardown(); why('context-lost'); });
-
-  function teardown(){
-    if (!alive) return;
-    alive = false; running = false;
-    ro.disconnect(); io.disconnect();
-    document.removeEventListener('visibilitychange', onVis);
-    rootEl.classList.remove('gl-on');
-    const cv = renderer.domElement; if (cv && cv.parentNode) cv.parentNode.removeChild(cv);
-    scene.traverse((o) => {
-      if (o.geometry) o.geometry.dispose();
-      if (o.material) {
-        const ms = Array.isArray(o.material) ? o.material : [o.material];
-        ms.forEach((m) => { if (m.map) m.map.dispose(); m.dispose(); });
-      }
-    });
-    envRT.dispose(); renderer.dispose();
-    V.canvas = null; V.webgl = false; st = null;
-  }
-  st = {teardown};
-  start();
-}
-
-function onChange(){
-  if (rmq.matches) { if (st) st.teardown(); why('reduced-motion'); }
-  else if (!st) boot();
-}
-if (rmq.addEventListener) rmq.addEventListener('change', onChange);
-boot();
-</script>
 </body>
 </html>
