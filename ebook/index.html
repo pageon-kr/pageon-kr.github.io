@@ -842,5 +842,54 @@ html:not(.js) .slide{margin-bottom:10px}
   }
 })();
 </script>
+<script>
+/* 계측(0원) — hits.sh 공개 카운터: https://hits.sh/pageon-kr.github.io/ebook/e8-<이벤트>-<유입원>-<캠페인>.svg
+   이벤트: visit(페이지 로드) · cta(포스타입 링크 클릭) — 세션당 1회. 개인정보 없음. */
+(function(){
+  var BASE = 'https://hits.sh/pageon-kr.github.io/ebook/';
+  var K = 'ebook_src_v1';
+  function clean(v){ return String(v || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 16); }
+  function resolve(){
+    var p = new URLSearchParams(location.search);
+    var s = clean(p.get('utm_source'));
+    if (!s && document.referrer) {
+      try {
+        var h = new URL(document.referrer).hostname;
+        if (/threads|instagram/.test(h)) { s = 'threads'; }
+        else if (/blogspot|blogger/.test(h)) { s = 'blog'; }
+        else if (/google\./.test(h)) { s = 'search'; }
+        else if (/(^|\.)(x\.com|t\.co|twitter\.com)$/.test(h)) { s = 'x'; }
+      } catch(e){}
+    }
+    var c = clean(p.get('utm_campaign'));
+    if (s) { try { sessionStorage.setItem(K, s); } catch(e){} }
+    else { try { s = sessionStorage.getItem(K); } catch(e){} }
+    if (c) { try { sessionStorage.setItem(K + '_c', c); } catch(e){} }
+    else { try { c = sessionStorage.getItem(K + '_c'); } catch(e){} }
+    return { src: s || 'direct', camp: c || 'none' };
+  }
+  var S = resolve();
+  var sent = {};
+  try { sent = JSON.parse(sessionStorage.getItem(K + '_sent') || '{}'); } catch(e){ sent = {}; }
+  function hit(name){
+    if (sent[name]) { return; }
+    sent[name] = 1;
+    try { sessionStorage.setItem(K + '_sent', JSON.stringify(sent)); } catch(e){}
+    try {
+      var img = new Image();
+      img.src = BASE + 'e8-' + name + '-' + S.src + '-' + S.camp + '.svg?n=' + Date.now();
+      img.alt = ''; img.width = 1; img.height = 1;
+      img.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
+      (document.body || document.documentElement).appendChild(img);
+    } catch(e){}
+  }
+  window.EBOOK_METRICS = { src: S.src, camp: S.camp, hit: hit };
+  hit('visit');
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="postype.com/@pageonkorea/post/23909887"]') : null;
+    if (a) hit('cta');
+  }, true);
+})();
+</script>
 </body>
 </html>
