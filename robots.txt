@@ -10,6 +10,7 @@ Disallow: /stage-leedohyun/
 Disallow: /hanastage/
 Disallow: /sssu-flower/
 Disallow: /panacher/
+Disallow: /studiosrun/
 
 Disallow: /ops/
 Disallow: /hanastage/admin/

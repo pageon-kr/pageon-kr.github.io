@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T16:08:00+09:00",
+  "updated_at": "2026-12-18T14:43:00+09:00",
   "shops": {
     "hanastage": "transferred",
     "gyeoldam": "public",
@@ -9,6 +9,7 @@
     "themarblanc": "public",
     "byeolnan": "public",
     "sssu-flower": "public",
-    "panacher": "public"
+    "panacher": "public",
+    "studiosrun": "public"
   }
 }
