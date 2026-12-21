@@ -153,9 +153,10 @@ h3{line-height:1.42}
 .hero h1{margin-bottom:18px}
 .hero h1 span{display:block}
 .hero .lead{color:var(--sub);font-size:16.5px;line-height:1.68;margin-bottom:22px}
-.hero .btns{margin-bottom:10px}
+.hero .btns{margin-bottom:12px}
+.hero-note{font-size:13.5px;color:var(--sub);line-height:1.55}
 .hero-fig{position:relative}
-.hero-fig img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 58%;background:var(--tint-2)}
+.hero-fig img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 58%;background:var(--tint-2)}
 .hero-fig figcaption{margin-top:10px;font-size:13px;color:var(--mute);line-height:1.5}
 .hero-fig figcaption b{font-weight:600;color:var(--ink-2)}
 .facts{display:grid;grid-template-columns:1fr 1fr;margin-top:30px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
@@ -300,8 +301,8 @@ footer{background:var(--tint);border-top:1px solid var(--line);padding:42px 0 32
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(247,244,239,.96);border-top:1px solid var(--line-2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;border-radius:2px;font-size:15px;font-weight:600;line-height:1.25;text-align:center}
 .mbar a small{font-size:11.5px;font-weight:500;opacity:.85;letter-spacing:0;margin-top:1px}
-.mbar .tel{background:var(--ink);color:var(--paper)}
-.mbar .sms{border:1px solid var(--ink);color:var(--ink);background:var(--white)}
+.mbar .sms{background:var(--ink);color:var(--paper)}
+.mbar .tel{border:1px solid var(--ink);color:var(--ink);background:var(--white)}
 body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 
 /* ── 미디어 쿼리 ── */
@@ -409,8 +410,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       <a href="#faq" data-close>자주 묻는 질문</a>
     </nav>
     <div class="dr-tel">
-      <a class="pri" href="tel:01056262944">전화 상담 010-5626-2944</a>
-      <a class="line js-sms" href="sms:01056262944&amp;body=" data-sms>사진 견적 문자 보내기</a>
+      <a class="pri js-sms" href="sms:01056262944&amp;body=" data-sms>사진 견적 문자 보내기</a>
+      <a class="line" href="tel:01056262944">전화 상담 010-5626-2944</a>
     </div>
     <p class="dr-note">서울·인천·경기 시공 가능. 시공 예약은 최소 2주 전에 문의해 주세요.</p>
   </div>
@@ -427,9 +428,10 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
           <h1><span>뜯어낼 필요 없습니다.</span><span>필름으로, 새집처럼.</span></h1>
           <p class="lead">13년 이상, 직접 시공 5,000건 이상. 싱크대, 샷시, 방문, 붙박이장, 현관부터 상가 방염까지 철거 없이 1~3일이면 마무리하고, 무상 A/S 3년으로 책임집니다.</p>
           <div class="btns">
-            <a class="btn btn-ink" href="tel:01056262944"><span>전화 상담</span><small>010-5626-2944</small></a>
-            <a class="btn btn-line js-sms" href="sms:01056262944&amp;body=" data-sms><span>사진 견적 문자</span><small>사진 보내고 견적 받기</small></a>
+            <a class="btn btn-ink js-sms" href="sms:01056262944&amp;body=" data-sms><span>사진 견적 문자</span><small>사진 보내고 견적 받기</small></a>
+            <a class="btn btn-line" href="tel:01056262944"><span>전화 상담</span><small>010-5626-2944</small></a>
           </div>
+          <p class="hero-note">시공 부위 전체와 가까이 찍은 사진 2~3장을 문자로 보내주시면 됩니다.</p>
         </div>
         <figure class="hero-fig">
           <img src="assets/hero.webp" width="966" height="966" alt="인천 힐스테이트검단웰카운티 싱크대와 붙박이장을 화이트와 우드톤 인테리어필름으로 시공한 주방" fetchpriority="high">
@@ -454,15 +456,15 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
         <p>가구와 창호를 새로 사지 않아도 됩니다. 기존 틀과 구조는 그대로 두고 표면만 바꿉니다. 아래 사진은 모두 바름 인테리어필름이 실제로 시공한 현장입니다.</p>
       </div>
       <div class="svc-grid">
-        <a class="svc" href="https://blog.naver.com/barum92/224466638845" target="_blank" rel="noopener">
+        <a class="svc" href="#compare">
           <figure><img src="assets/svc-sink.webp" width="966" height="1288" loading="lazy" alt="인천 아파트 주방 싱크대를 화이트 인테리어필름으로 시공한 모습"></figure>
           <div class="svc-body">
             <h3>싱크대·주방 가구</h3>
             <p>어두운 우드나 하이그로시 싱크대도 구조는 그대로. 상부장, 하부장, 아일랜드장, 냉장고장까지 원하는 색으로 통일합니다.</p>
-            <span class="more">시공 사례 보기</span>
+            <span class="more">시공 전후 보기</span>
           </div>
         </a>
-        <a class="svc" href="https://blog.naver.com/barum92/224452653220" target="_blank" rel="noopener">
+        <a class="svc" href="#case-dietre">
           <figure><img src="assets/svc-sash.webp" width="966" height="1288" loading="lazy" alt="일산 아파트 시스템 샷시를 크림 화이트 필름으로 시공한 창틀"></figure>
           <div class="svc-body">
             <h3>샷시·창틀</h3>
@@ -470,7 +472,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
             <span class="more">시공 사례 보기</span>
           </div>
         </a>
-        <a class="svc" href="https://blog.naver.com/barum92/224458923479" target="_blank" rel="noopener">
+        <a class="svc" href="#case-dmc">
           <figure><img src="assets/svc-door.webp" width="966" height="1288" loading="lazy" alt="일산 디엠시티스카이뷰 방문을 크림 화이트 필름으로 시공한 모습"></figure>
           <div class="svc-body">
             <h3>방문·문틀</h3>
@@ -478,7 +480,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
             <span class="more">시공 사례 보기</span>
           </div>
         </a>
-        <a class="svc" href="https://blog.naver.com/barum92/224447134679" target="_blank" rel="noopener">
+        <a class="svc" href="#case-pungmu">
           <figure><img src="assets/svc-closet.webp" width="966" height="1288" loading="lazy" alt="김포 풍무동 아파트 붙박이장을 화이트 필름으로 리폼한 모습"></figure>
           <div class="svc-body">
             <h3>붙박이장·수납장</h3>
@@ -486,7 +488,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
             <span class="more">시공 사례 보기</span>
           </div>
         </a>
-        <a class="svc" href="https://blog.naver.com/barum92/224291606488" target="_blank" rel="noopener">
+        <a class="svc" href="#cases">
           <figure><img src="assets/svc-entry.webp" width="966" height="1288" loading="lazy" alt="김포 풍무 푸르지오 현관 수납장과 문을 무광 화이트 필름으로 시공한 모습"></figure>
           <div class="svc-body">
             <h3>현관문·신발장</h3>
@@ -494,7 +496,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
             <span class="more">시공 사례 보기</span>
           </div>
         </a>
-        <a class="svc" href="https://blog.naver.com/barum92/224313101834" target="_blank" rel="noopener">
+        <a class="svc" href="#flame">
           <figure><img src="assets/svc-shop.webp" width="966" height="966" loading="lazy" alt="마곡 네일샵 대기 벤치와 수납장에 방염 인테리어필름을 시공한 모습"></figure>
           <div class="svc-body">
             <h3>상가·관공서 방염</h3>
@@ -585,8 +587,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
           <h3>사진만 보내주시면<br>바뀔 모습과 견적을<br>함께 안내합니다</h3>
           <p>평수만으로는 비용을 정하기 어렵습니다. 시공 부위 사진을 문자로 보내주시면 확인 후 연락드립니다.</p>
           <div class="ba-cta-btns">
-            <a class="btn btn-ink" href="tel:01056262944"><span>전화 상담</span><small>010-5626-2944</small></a>
-            <a class="btn btn-line js-sms" href="sms:01056262944&amp;body=" data-sms><span>사진 견적 문자</span><small>사진 보내고 견적 받기</small></a>
+            <a class="btn btn-ink js-sms" href="sms:01056262944&amp;body=" data-sms><span>사진 견적 문자</span><small>사진 보내고 견적 받기</small></a>
+            <a class="btn btn-line" href="tel:01056262944"><span>전화 상담</span><small>010-5626-2944</small></a>
           </div>
           <p class="ba-cta-note">시공 예약은 최소 2주 전에 문의해 주세요.</p>
         </aside>
@@ -606,7 +608,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
         <p>아래 현장 외에도 블로그에 시공 사례가 계속 올라옵니다.</p>
       </div>
       <div class="case-grid">
-        <article class="case">
+        <article class="case" id="case-hills">
           <figure><img src="assets/case-hills.webp" width="966" height="966" loading="lazy" alt="인천 힐스테이트검단웰카운티 화이트 수납장과 신발장 시공 모습"></figure>
           <p class="loc">인천 검단</p>
           <h3>힐스테이트검단웰카운티</h3>
@@ -614,7 +616,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
           <p class="film">현대L&amp;C S176 화이트, SPW95 우드</p>
           <a class="link" href="https://blog.naver.com/barum92/223772172251" target="_blank" rel="noopener">시공 사례 보기</a>
         </article>
-        <article class="case">
+        <article class="case" id="case-dietre">
           <figure><img src="assets/case-dietre.webp" width="966" height="966" loading="lazy" alt="파주 운정신도시 디에트르 에듀타운 화이트 샷시 시공 모습"></figure>
           <p class="loc">파주 운정신도시</p>
           <h3>디에트르 에듀타운</h3>
@@ -622,7 +624,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
           <p class="film">예림 HP522 화이트</p>
           <a class="link" href="https://blog.naver.com/barum92/223767954799" target="_blank" rel="noopener">시공 사례 보기</a>
         </article>
-        <article class="case">
+        <article class="case" id="case-epyeon">
           <figure><img src="assets/case-epyeon.webp" width="966" height="1288" loading="lazy" alt="인천 e편한세상부평그랑힐스 주방 가구와 벽면을 화이트 필름으로 시공한 모습"></figure>
           <p class="loc">인천 부평</p>
           <h3>e편한세상부평그랑힐스</h3>
@@ -630,7 +632,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
           <p class="film">예림 HP540 화이트</p>
           <a class="link" href="https://blog.naver.com/barum92/224495298165" target="_blank" rel="noopener">시공 사례 보기</a>
         </article>
-        <article class="case">
+        <article class="case" id="case-dmc">
           <figure><img src="assets/case-dmc.webp" width="966" height="1288" loading="lazy" alt="일산 디엠시티스카이뷰 크림 화이트 방문 시공 모습"></figure>
           <p class="loc">고양 일산서구</p>
           <h3>디엠시티스카이뷰</h3>
@@ -638,7 +640,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
           <p class="film">크림 화이트 필름</p>
           <a class="link" href="https://blog.naver.com/barum92/224458923479" target="_blank" rel="noopener">시공 사례 보기</a>
         </article>
-        <article class="case">
+        <article class="case" id="case-pungmu">
           <figure><img src="assets/case-pungmu.webp" width="966" height="1288" loading="lazy" alt="김포 풍무동 아파트 주방 싱크대와 수납장을 무광 화이트로 시공한 모습"></figure>
           <p class="loc">김포 풍무동</p>
           <h3>풍무동 아파트</h3>
@@ -646,7 +648,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
           <p class="film">무광 화이트 필름</p>
           <a class="link" href="https://blog.naver.com/barum92/224447134679" target="_blank" rel="noopener">시공 사례 보기</a>
         </article>
-        <article class="case">
+        <article class="case" id="case-city">
           <figure><img src="assets/case-cityofc1.webp" width="966" height="725" loading="lazy" alt="인천 학익동 씨티오씨엘 1단지 주방과 수납장을 밝은 필름으로 시공한 모습"></figure>
           <p class="loc">인천 학익동</p>
           <h3>씨티오씨엘 1단지</h3>
@@ -656,7 +658,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
         </article>
       </div>
 
-      <div class="flame">
+      <div class="flame" id="flame">
         <div class="flame-media">
           <figure><img src="assets/flame-nail.webp" width="966" height="966" loading="lazy" alt="마곡 네일샵 아치 진열장과 수납장 방염 인테리어필름 시공 모습"></figure>
           <figure><img src="assets/flame-kepco.webp" width="966" height="714" loading="lazy" alt="김포 한국전력공사 회의실 방염 필름 시공 후 모습"></figure>
@@ -812,8 +814,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </footer>
 
 <nav class="mbar" aria-label="빠른 연락">
-  <a class="tel" href="tel:01056262944">전화 상담<small>010-5626-2944</small></a>
   <a class="sms js-sms" href="sms:01056262944&amp;body=" data-sms>사진 견적 문자<small>사진 보내고 견적 받기</small></a>
+  <a class="tel" href="tel:01056262944">전화 상담<small>010-5626-2944</small></a>
 </nav>
 
 <script data-po-status data-shop="barumfilm">
