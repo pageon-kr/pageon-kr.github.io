@@ -11,6 +11,7 @@ Disallow: /hanastage/
 Disallow: /sssu-flower/
 Disallow: /panacher/
 Disallow: /studiosrun/
+Disallow: /barumfilm/
 
 Disallow: /ops/
 Disallow: /hanastage/admin/
