@@ -13,6 +13,7 @@ Disallow: /panacher/
 Disallow: /studiosrun/
 Disallow: /barumfilm/
 Disallow: /unjeong-pilates/
+Disallow: /hwanhuifilm/
 
 Disallow: /ops/
 Disallow: /hanastage/admin/
